@@ -16,6 +16,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+def read_private_api_key():
+    """Consume launch-only secrets; never place them in argv or diagnostic JSON."""
+    own_key = os.environ.pop("SGLANG_API_KEY", None)
+    baseline_key = os.environ.pop("VLLM_API_KEY", None)
+    key = own_key or baseline_key
+    if not key:
+        raise RuntimeError("Set SGLANG_API_KEY or VLLM_API_KEY in the private launch environment")
+    if not key.isascii() or "\r" in key or "\n" in key:
+        raise ValueError("API key must be ASCII without line breaks")
+    return key
+
+
+def redact_server_args_readbacks(args_class):
+    """SGLang logs resolved_dict and exposes it via server_info; redact there only."""
+    original = args_class.resolved_dict
+    if getattr(original, "_ripple_secret_redacted", False):
+        return
+
+    @functools.wraps(original)
+    def redacted(self):
+        result = dict(original(self))
+        for name in ("api_key", "admin_api_key"):
+            if result.get(name) is not None:
+                result[name] = "[REDACTED]"
+        return result
+
+    redacted._ripple_secret_redacted = True
+    args_class.resolved_dict = redacted
+
+
 def verify_vendor_files():
     manifest = json.loads((ROOT / "source-manifest.json").read_text())
     for item in manifest["vendor_files"]:
@@ -27,8 +57,10 @@ def verify_vendor_files():
 def register_adapter():
     verify_vendor_files()
     from sglang.srt.models.registry import ModelRegistry
+    from sglang.srt.server_args import ServerArgs
     from model import RicursiveForCausalLM
     import ripple_format
+    redact_server_args_readbacks(ServerArgs)
     original_load = RicursiveForCausalLM.load_weights
     if not getattr(original_load, "_ripple_target_checked", False):
         @functools.wraps(original_load)
@@ -154,12 +186,17 @@ def main():
                       "memory_warning": "Static fraction is NOT a total-memory ceiling. External NVML guard required."}), flush=True)
     if a.print_args:
         return
+    api_key = read_private_api_key()
     os.environ.setdefault("SGLANG_FLASHINFER_USE_PAGED", "1")
     os.environ.setdefault("FLASHINFER_USE_CUDA_NORM", "1")
     register_adapter()
     from sglang.srt.entrypoints.http_server import launch_server
     from sglang.srt.server_args import prepare_server_args
-    launch_server(prepare_server_args(argv), run_scheduler_process_func=run_worker)
+    server_args = prepare_server_args(argv)
+    # prepare_server_args returns an unresolved record in pinned SGLang0.5.19.
+    # Set auth before launch's resolve_once; actual fields remain unredacted.
+    server_args.api_key = api_key
+    launch_server(server_args, run_scheduler_process_func=run_worker)
 
 
 # SGLang spawns tokenizer/server processes: parser registration must survive spawn.

@@ -1,4 +1,4 @@
-"""Resolve one immutable wheel into a hashed environment. Run on the Linux GPU host."""
+"""INITIAL RESOLUTION ONLY. Historical rebuilds must use rebuild_environment.py."""
 import datetime
 import email
 import hashlib
@@ -14,6 +14,7 @@ ENV = ROOT / 'venvs/vllm-cu132-2deea9af9'
 ART = ROOT / 'environment/vllm-cu132-2deea9af9'
 WHEEL_URL = 'https://wheels.vllm.ai/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm-0.34.0rc1.dev643%2Bg2deea9af9-cp38-abi3-manylinux_2_28_x86_64.whl'
 SHA = '2deea9af98f5d26334fa98cde44df2db4a09ba72'
+EXPECTED_WHEEL_SHA256 = '8e4e78e2a16b790ac7d7a966cc43184b46f1ddccd153c9c4815a9ecf10c4d73b'
 ART.mkdir(parents=True, exist_ok=True)
 state = {'vllm_source_commit': SHA, 'wheel_url': WHEEL_URL,
          'environment': str(ENV), 'started_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
@@ -36,6 +37,8 @@ try:
                 out.write(chunk)
         wheel.with_suffix('.partial').replace(wheel)
     digest = hashlib.file_digest(wheel.open('rb'), 'sha256').hexdigest()
+    if digest != EXPECTED_WHEEL_SHA256:
+        raise RuntimeError('Immutable wheel bytes do not match the recorded SHA256')
     with zipfile.ZipFile(wheel) as archive:
         meta_name = next(n for n in archive.namelist() if n.endswith('.dist-info/METADATA'))
         metadata_text = archive.read(meta_name).decode()

@@ -1,0 +1,84 @@
+{
+  "compressed_tensors_version": "0.18.0",
+  "exporter_version": "0.20.2.a20261102",
+  "quantization_args_parse": "passed",
+  "parsed": {
+    "group_0": {
+      "format": "float-quantized",
+      "targets": [
+        "re:.*self_attn\\..*"
+      ],
+      "weights": {
+        "num_bits": 8,
+        "type": "float",
+        "symmetric": true,
+        "group_size": null,
+        "strategy": "channel",
+        "block_structure": null,
+        "dynamic": false,
+        "actorder": null,
+        "scale_dtype": null,
+        "zp_dtype": null,
+        "observer": "memoryless_minmax",
+        "observer_kwargs": {}
+      },
+      "input_activations": {
+        "num_bits": 8,
+        "type": "float",
+        "symmetric": true,
+        "group_size": null,
+        "strategy": "token",
+        "block_structure": null,
+        "dynamic": true,
+        "actorder": null,
+        "scale_dtype": null,
+        "zp_dtype": null,
+        "observer": null,
+        "observer_kwargs": {}
+      }
+    },
+    "group_1": {
+      "format": "nvfp4-pack-quantized",
+      "targets": [
+        "re:.*mlp\\..*"
+      ],
+      "weights": {
+        "num_bits": 4,
+        "type": "float",
+        "symmetric": true,
+        "group_size": 16,
+        "strategy": "tensor_group",
+        "block_structure": null,
+        "dynamic": false,
+        "actorder": "static",
+        "scale_dtype": "torch.float8_e4m3fn",
+        "zp_dtype": null,
+        "observer": "nvfp4_expanded_imatrix",
+        "observer_kwargs": {}
+      },
+      "input_activations": {
+        "num_bits": 4,
+        "type": "float",
+        "symmetric": true,
+        "group_size": 16,
+        "strategy": "tensor_group",
+        "block_structure": null,
+        "dynamic": "local",
+        "actorder": null,
+        "scale_dtype": "torch.float8_e4m3fn",
+        "zp_dtype": null,
+        "observer": "static_minmax",
+        "observer_kwargs": {}
+      }
+    }
+  },
+  "sglang_config_parse": "passed",
+  "sglang_targets": [
+    "re:.*self_attn\\..*",
+    "re:.*mlp\\..*"
+  ],
+  "sglang_formats": {
+    "re:.*self_attn\\..*": "float-quantized",
+    "re:.*mlp\\..*": "nvfp4-pack-quantized"
+  }
+}

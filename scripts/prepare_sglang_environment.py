@@ -24,6 +24,9 @@ def run(args, timeout=1200):
 try:
     requirements='sglang==0.5.19\ntorch==2.13.0+cu130\ntransformers==5.12.1\nflashinfer-python==0.6.18\nninja==1.13.2\nnest_asyncio==1.6.0\nnvidia-ml-py==13.615.71\n'
     (ART/'requirements.in').write_text(requirements)
+    # NVIDIA publishes this pinned wheel on its own index; PyPI holds only a stub sdist.
+    with (ART/'requirements.in').open('a') as out:
+        out.write('cuda-tile @ https://pypi.nvidia.com/cuda-tile/cuda_tile-1.6.0rc5-cp312-cp312-manylinux2014_x86_64.whl#sha256=b74c20348210d2182cd998a0ecb60c518989a79b28592d72eb8294b38ddb93d7\n')
     if not (ENV/'bin/python').exists():
         run(['uv','venv','--python','/usr/bin/python3.12',str(ENV)],60)
     phase('resolving')
