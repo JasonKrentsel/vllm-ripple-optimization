@@ -1,12 +1,32 @@
 """Deterministic independent long contexts, measured with the actual local template."""
+from collections.abc import Mapping
+from numbers import Integral
 import random
 import string
 
 
 def template_token_count(tokenizer, messages):
     ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True)
-    if isinstance(ids, dict):
+    # Transformers BatchEncoding is a Mapping, not necessarily a dict. Counting
+    # its keys would silently report 2 instead of the actual sequence length.
+    if isinstance(ids, Mapping):
         ids = ids["input_ids"]
+    if callable(getattr(ids, "tolist", None)):
+        ids = ids.tolist()
+    if isinstance(ids, (str, bytes)):
+        raise TypeError("Token IDs must be integers, not text")
+    ids = list(ids)
+    if ids and not isinstance(ids[0], Integral):
+        if len(ids) != 1:
+            raise ValueError("Expected one conversation, received multiple token sequences")
+        ids = ids[0]
+        if callable(getattr(ids, "tolist", None)):
+            ids = ids.tolist()
+        if isinstance(ids, (str, bytes)):
+            raise TypeError("Token IDs must be integers, not text")
+        ids = list(ids)
+    if any(not isinstance(token, Integral) for token in ids):
+        raise TypeError("Expected a flat integer token sequence or a singleton batch")
     return len(ids)
 
 
@@ -38,7 +58,4 @@ def make_context(tokenizer, target_prompt_tokens, seed):
         count += target_prompt_tokens - actual
         if count <= 0 or count > len(ids):
             raise ValueError("Could not fit filler into token budget")
-    if actual > target_prompt_tokens:
-        raise ValueError("Template token budget exceeded after adjustment")
-    return {"messages": messages, "prompt_tokens": actual, "seed": seed,
-            "expected": "ANSWER=" + "|".join(values)}
+    raise ValueError(f"Could not fit template within 16 tokens of target after 12 adjustments: actual={actual}, target={target_prompt_tokens}")
