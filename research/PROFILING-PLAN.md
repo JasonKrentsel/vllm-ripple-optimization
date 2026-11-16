@@ -6,23 +6,24 @@ Pins: vLLM `2deea9af98f5d26334fa98cde44df2db4a09ba72`; SGLang `0bcd822377da7b571
 
 ## 1. Two bounded captures, with graphs enabled
 
-The primary should wrap a separate, recorded launch of the selected configuration in Nsight. Wrap the **server and its GPU-worker process tree**, not only the HTTP benchmark client. Warm compilation, graphs and autotune before requesting capture. Start capture after prefill finishes and a natural reasoning stream is advancing. Capture64 engine steps for the first view; use16–32 for the more intrusive kernel view. Steps are engine iterations, not output tokens.
+The primary should wrap a separate, recorded launch of the selected configuration in Nsight. **Put Nsight outside the existing memory guard:** `nsys profile ... python serve_guarded.py PROFILE_CONFIG.json`. Keep `PROFILE_CONFIG.command` as the actual engine command, so the guard owns the real server PID/group. Do not put Nsight inside `cfg.command`: that makes guard liveness depend on a profiler wrapper that can exit while the GPU server survives. This captures the guard's server/worker descendants, not merely an HTTP benchmark client. Warm compilation, graphs and autotune before requesting capture. Start capture after prefill finishes and a natural reasoning stream is advancing. Capture64 engine steps for the first view; use16–32 for the more intrusive kernel view. Steps are engine iterations, not output tokens.
 
-Launch template; substitute the existing pinned launcher and all its arguments without changing the serving tuple:
+Launch template; use the existing guard interpreter and a new recorded profile configuration. Redirect outer stdout/stderr to a durable log file, not a pipe owned by a short-lived parent:
 
 ```bash
 nsys profile --trace=cuda,nvtx \
   --sample=none --cpuctxsw=none \
   --cuda-graph-trace=graph \
   --capture-range=cudaProfilerApi \
-  --capture-range-end=stop-shutdown --kill=none \
+  --capture-range-end=stop --kill=none --wait=all \
   --output=/workspace/ripple-opt/profiles/UNIQUE-RUN-ID \
-  EXISTING_PINNED_SERVER_COMMAND_AND_ARGUMENTS
+  EXISTING_GUARD_PYTHON /workspace/ripple-opt/serve_guarded.py \
+  /workspace/ripple-opt/PROFILE-RUN-ID.json
 ```
 
 The first capture exposes graph launches, CUDA APIs, copies and idle gaps at lower overhead. A second launch/capture changes only `--cuda-graph-trace=node` to expose kernels inside graphs. Disable CPU sampling/context-switch tracing initially; add a short `osrt`/CPU diagnostic only if unexplained host gaps justify it. Do not enable memory tracing, stack capture, shape capture or a second CUPTI profiler simultaneously for this first pass. Nsight itself consumes resources; retain its peak memory separately from the uninstrumented baseline.
 
-`stop-shutdown` finishes the profiling session; explicit `--kill=none` keeps the application alive. The primary must continue tracking the actual server/worker PIDs after the Nsight wrapper exits, verify report creation and health, and retain responsibility for later lifecycle cleanup. Check `nsys profile --help` against these switches before launch. The [pinned vLLM guide](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/docs/contributing/profiling.md#L231) recommends `VLLM_WORKER_MULTIPROC_METHOD=spawn`. Preserve or record that setting. If worker traces are absent, diagnose process-tree capture first; `--trace-fork-before-exec=true` is an engine-doc workaround, but NVIDIA notes that tracing the fork-before-exec interval can cause crashes/deadlocks. Do not interpret a client-only trace as an empty GPU workload.
+`stop` ends collection without shutting down the Nsight session; `--wait=all` waits for the target and re-parented descendants. End this dedicated profile run through the existing `stop_run.py PROFILE-RUN-ID`, which validates and signals the actual guard; allow Nsight to finish exporting afterward. Sampling remains active before, during and after capture until owned server teardown. Even an unexpected Nsight exit must not terminate sampling merely because the profiler PID ended. The outer-wrapper layout provides that separation; see `PROFILING-LIFECYCLE.md`. Check `nsys profile --help` against these switches before launch. The [pinned vLLM guide](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/docs/contributing/profiling.md#L231) recommends `VLLM_WORKER_MULTIPROC_METHOD=spawn`. Preserve or record that setting. If worker traces are absent, diagnose process-tree capture first; `--trace-fork-before-exec=true` is an engine-doc workaround, but NVIDIA notes that tracing the fork-before-exec interval can cause crashes/deadlocks. Do not interpret a client-only trace as an empty GPU workload.
 
 ## 2. Exact engine controls and endpoint authentication
 
