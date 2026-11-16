@@ -33,6 +33,9 @@ env = {**os.environ, 'VLLM_API_KEY':key, 'VLLM_NO_USAGE_STATS':'1',
        'HF_HUB_OFFLINE':'1', 'HF_HOME':'/workspace/huggingface',
        'VLLM_CACHE_ROOT':'/workspace/ripple-opt/cache/vllm',
        'PYTHONUNBUFFERED':'1', **cfg.get('env',{})}
+# An absolute venv executable does not activate that environment's PATH.
+# FlashInfer discovers ninja via PATH, even when its Python package imports.
+env['PATH'] = str(Path(cfg['command'][0]).parent) + os.pathsep + env.get('PATH','')
 state={'run_id':cfg['run_id'],'phase':'starting','started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
        'supervisor_pid':os.getpid(),'sampled_peak_gpu_memory_bytes':0,'memory_limit_bytes':cfg['memory_limit_bytes']}
 def save():
