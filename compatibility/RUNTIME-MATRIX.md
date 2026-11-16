@@ -1,8 +1,8 @@
 # Runtime compatibility matrix
 
-This snapshot consolidates locally archived evidence through SGLang003. **There is no engine winner yet, and speculative acceleration remains unproven without matched no-speculation controls.** Positive verification/acceptance counts establish that speculation ran; they do not establish that it made generation faster.
+This snapshot consolidates locally archived evidence through the rejected SGLang004 XQA candidate. **There is no engine winner yet, and speculative acceleration remains unproven without matched no-speculation controls.** Positive verification/acceptance counts establish that speculation ran; they do not establish that it made generation faster.
 
-All four configurations use the exact Red Hat mixed attention-FP8 / MLP-NVFP4 checkpoint and FP8 target KV on the RTX PRO 6000 Blackwell SM120. Draft checkpoint weights remain BF16. The memory ceiling is 70,000,000,000 bytes, including the whole device. Reported peaks are sampled NVML whole-device measurements, not mathematical bounds on every transient allocation. Lower usage is not a speed score.
+All five archived configurations below use the exact Red Hat mixed attention-FP8 / MLP-NVFP4 checkpoint and FP8 target KV on the RTX PRO 6000 Blackwell SM120. Draft checkpoint weights remain BF16. The memory ceiling is 70,000,000,000 bytes, including the whole device. Reported peaks are sampled NVML whole-device measurements, not mathematical bounds on every transient allocation. Lower usage is not a speed score.
 
 Engines: vLLM `0.34.0rc1.dev643+g2deea9af9`; SGLang `0.5.19`, commit `0bcd822377da7b5718e674eaf9c870d349424dd1`, with the separately audited existing quantization-aware vendor adapter. This is not the older BF16-only adapter. Target/draft revision pins and exact launch commands are retained in each result directory's config/manifest.
 
@@ -14,6 +14,7 @@ Engines: vLLM `0.34.0rc1.dev643+g2deea9af9`; SGLang `0.5.19`, commit `0bcd822377
 | SGLang001 | BF16 / 8 queries | Target FlashInfer; draft Triton; eager; two slots; prefill2048 | 69,824,675,840 | 69.825 / 66,590.00 | Loading/authentication established; superseded before full qualification |
 | SGLang002 | FP8 / 8 queries | Same basic backends; eager; two slots; prefill2048; 16K compact draft history | 69,782,011,904 | 69.782 / 66,549.31 | Feature probes passed; rejected for two-request capacity failure |
 | SGLang003 | FP8 / 8 queries | Full target-verification and draft graphs; three scheduler slots; **two tested requests**; prefill1024; 16K compact draft history | 69,316,444,160 | 69.316 / 66,105.31 | Strongest SGLang qualification so far; stopped deliberately after tests |
+| SGLang004 XQA candidate | FP8 / 8 queries | FlashInfer prefill; `trtllm_mha` decode/verification; page64; Triton draft; graphs; static ragged-verify mode | 68,669,145,088 | 68.669 / 65,488.00 | **Rejected:**3/4 smoke checks failed; stopped before capacity testing |
 
 The SGLang supervisors were deliberately stopped by the primary agent. Their recorded exit `-9` does not itself indicate an unexpected crash. SGLang002's separate scheduler capacity abort is a real failed test. SGLang003's three scheduler slots provide allocation headroom; no three-request 128K capacity claim is made.
 
@@ -37,6 +38,12 @@ SGLang003's target loader records all **2003/2003 parameter names loaded**. Its 
 Feature smoke is not an exhaustive proof of every schema/tool/reasoning combination. The tool round trips exercise a real tool and replay assistant reasoning; they do not independently prove all historical reasoning survives rendering. vLLM's separate `/tokenize` sentinel probe made no generation calls and explicitly reports that it does not independently prove chat-completion normalization. Its both-alias cases passed all four retain/clear controls; the legacy-only tokenize alias behaves differently from the chat normalization path, as documented in `reasoning-history.md`.
 
 The optional vLLM thinking-parser plugin **v002 passed ten CPU parser/grammar checks** against the installed engine/tokenizer, including cross-token schema boundaries and default tool/reasoning parity. It was **not deployed or GPU-tested** in vLLM004 and cannot upgrade the baseline's runtime interaction status. Its CPU report is `environment/parser-cpu-report-002.json`; candidate SHA256 is `de648a550ca17f099b2cd23845c5b37a70ddade11b0babfaa9eabbfc8d165ec7`.
+
+### SGLang004 XQA regression
+
+The changed backend/page configuration loaded and stayed within the memory limit, but only the two-token `READY` stream passed. The nested-schema response was valid JSON with an incorrect first item name (`":"`); this is a semantic failure, not by itself proof that schema masking was absent. The conflicting-instruction schema case exhausted2048 output tokens with whitespace/repetition and incomplete JSON. The tool case emitted960 tokens of garbled content and no tool call. The combined smoke result was1/4, so this candidate was abandoned before capacity or performance qualification. These regressions reject **this configuration**; they do not erase SGLang003's passing feature tests.
+
+A bounded source inspection found no obvious wrong-architecture flag: the pinned TRTLLM MHA implementation explicitly supports SM120 XQA, sliding-window attention, FP8 scales and NHD layout. Ripple applies NoPE/RoPE before invoking the common attention backend. Cache-page mapping, graph/verification metadata, mixed-backend layout or FP8-scale handling remain possible failure locations, **not diagnosed causes**. No fix, model port or additional GPU test was performed. See `SG004-XQA-FAILURE.md`.
 
 ## Two-request capacity evidence
 
@@ -86,7 +93,7 @@ SGLang's reported proposed-draft denominator is configured width multiplied by v
 
 The earlier vLLM harness's `(N−1)/(last−first stream event)` value is an explicitly labeled estimate affected by multi-token SSE bursts. Do not compare it directly with the newer cumulative-token inner-phase rates above. Matched vLLM/no-spec runs with the frozen newer workload/measurement code remain necessary. Required quality, two-request capacity, memory and feature interactions remain qualification gates.
 
-Primary-reported next candidate: SGLang004 with XQA/page64 was launched after SGLang003 was stopped. It has no validated results in this matrix. The archive snapshot here is not an instruction to alter the currently running server.
+Primary-reported next run: unchanged vLLM005 was launched to obtain matched natural-reasoning measurements after the XQA rejection. Its results and no-speculation controls are not yet included in this matrix. SGLang003 remains the passing SGLang feature/capacity candidate. The archive snapshot here is not an instruction to alter the currently running server.
 
 ## Evidence locations
 
@@ -96,4 +103,5 @@ Paths below are relative to `outputs/ripple-inference/`. Local file hashes and e
 * `results/baseline-sglang-dflash-fp8kv-001/`: `state.json`, `config.json`, `auth-check.json`, and `server.log`.
 * `results/baseline-sglang-dflash-fp8kv-002/`: `state.json`, `config.json`, `ASSESSMENT.md`, `smoke/summary.json`, and `structured-reasoning/summary.json`.
 * `results/baseline-sglang-dflash-fp8kv-003/`: `state.json`, `config.json`, `server.log`, `smoke/summary.json`, `capacity-cold-001/{summary,capacity-evidence}.json`, `agentic-v2-c1/summary.json`, `agentic-v2-c2/summary.json`, `long-structured-reasoning/summary.json`, `reasoning-speed-c1/summary.json`, `reasoning-v2-speed-c1/summary.json`, and `evidence-post-all-tests/{snapshot.json,metrics.txt,server.log}`.
+* `results/candidate-sglang-xqa-fp8kv-004/`: `state.json`, `config.json`, `server.log`, `smoke/summary.json`, four smoke `response.json` files, and the before-test/rejected-smoke evidence snapshots.
 * `environment/parser-cpu-report-002.json`: CPU-only optional vLLM parser result.
