@@ -1,0 +1,62 @@
+{
+  "model": "ripple",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Synthetic prompt-rendering probe."
+    },
+    {
+      "role": "user",
+      "content": "Look up the example and then continue."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "RIPPLE_HISTORY_PROBE__TOOL_01",
+      "reasoning": "RIPPLE_HISTORY_PROBE__TOOL_01",
+      "tool_calls": [
+        {
+          "id": "call_probe_1",
+          "type": "function",
+          "function": {
+            "name": "probe_lookup",
+            "arguments": "{\"key\":\"example\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_probe_1",
+      "content": "{\"result\":\"found\"}"
+    }
+  ],
+  "chat_template_kwargs": {
+    "clear_thinking": false
+  },
+  "add_generation_prompt": true,
+  "continue_final_message": false,
+  "add_special_tokens": false,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "probe_lookup",
+        "description": "Look up a synthetic key.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      }
+    }
+  ]
+}

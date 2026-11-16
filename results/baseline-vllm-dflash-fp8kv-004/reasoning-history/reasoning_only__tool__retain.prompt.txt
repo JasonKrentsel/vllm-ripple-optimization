@@ -1,0 +1,31 @@
+<|im_start|>system
+Synthetic prompt-rendering probe.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "probe_lookup", "description": "Look up a synthetic key.", "parameters": {"additionalProperties": false, "properties": {"key": {"type": "string"}}, "required": ["key"], "type": "object"}, "strict": false}}
+</tools>
+
+For each function call, return exactly one valid JSON object with function name and arguments inside XML tool-call tags. The arguments field must be a JSON object, not a string, and strings must use valid JSON escaping:
+<tool_call>
+{"name": "execute_bash", "arguments": {"command": "pwd"}}
+</tool_call><|im_end|>
+<|im_start|>user
+Look up the example and then continue.<|im_end|>
+<|im_start|>assistant
+<think>
+RIPPLE_HISTORY_PROBE__TOOL_01
+</think>
+
+<tool_call>
+{"name": "probe_lookup", "arguments": {"key": "example"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+{"result":"found"}
+</tool_response><|im_end|>
+<|im_start|>assistant

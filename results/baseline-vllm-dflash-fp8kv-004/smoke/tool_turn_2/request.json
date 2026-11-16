@@ -1,0 +1,66 @@
+{
+  "model": "ripple",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Use the provided tool when asked for arithmetic. After receiving a tool result, return only the integer answer."
+    },
+    {
+      "role": "user",
+      "content": "Use add_numbers to calculate 23 plus 19."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "The user wants me to use the add_numbers tool to calculate 23 plus 19.",
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-bcce7244f0aa055c",
+          "type": "function",
+          "function": {
+            "name": "add_numbers",
+            "arguments": "{\"a\": 23, \"b\": 19}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-bcce7244f0aa055c",
+      "content": "{\"sum\": 42}"
+    }
+  ],
+  "max_tokens": 2048,
+  "temperature": 0,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "add_numbers",
+        "description": "Return the exact sum of two integers. Use this tool for arithmetic.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "integer"
+            },
+            "b": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

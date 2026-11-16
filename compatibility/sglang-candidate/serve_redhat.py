@@ -157,7 +157,7 @@ def make_argv(a):
         argv += [
             "--speculative-draft-model-path", str(a.draft), "--speculative-algorithm", "DFLASH",
             "--speculative-draft-model-quantization", "unquant",
-            "--speculative-draft-kv-cache-dtype", "bfloat16",
+            "--speculative-draft-kv-cache-dtype", a.draft_kv_cache_dtype,
             "--speculative-num-draft-tokens", str(a.draft_tokens),
             "--speculative-draft-window-size", "16384", "--speculative-draft-attention-backend", "triton",
         ]
@@ -171,6 +171,7 @@ def main():
     p.add_argument("--port", type=int, default=31000)
     p.add_argument("--mem-fraction-static", type=float, default=0.62)
     p.add_argument("--draft-tokens", type=int, default=8)
+    p.add_argument("--draft-kv-cache-dtype", choices=["bfloat16", "fp8_e4m3"], default="bfloat16")
     p.add_argument("--no-speculation", action="store_true")
     p.add_argument("--graphs", action="store_true")
     p.add_argument("--print-args", action="store_true")

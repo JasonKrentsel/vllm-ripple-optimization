@@ -1,0 +1,197 @@
+{
+  "mode": "capacity",
+  "pass": true,
+  "checks": {
+    "transport": true,
+    "near_limit_prompt_usage": true,
+    "required_output_completed": true,
+    "sampled_memory_within_limit": true,
+    "overlapping_decode_and_running_gauge": true,
+    "retrieval_answers": false
+  },
+  "concurrency": 2,
+  "context_tokens": 131072,
+  "prompt_target": 128992,
+  "reserved_generation_tokens": 2048,
+  "wall_s": 110.50303296395577,
+  "decode_intersection_s": 17.019209384918213,
+  "telemetry": {
+    "sample_count": 373,
+    "sampled_peak_gpu_memory_bytes": 67164438528,
+    "maximum_sampled_running_requests": 2.0,
+    "counter_deltas": {
+      "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"ripple\"}": 903.0,
+      "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"ripple\"}": 6321.0,
+      "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"ripple\"}": 3191.0,
+      "vllm:spec_decode_num_verified_tokens_total{engine=\"0\",model_name=\"ripple\"}": 6321.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 747.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 612.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 497.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 413.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 360.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 305.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 257.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 903.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 903.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 903.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 903.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 903.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 903.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 903.0,
+      "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+    },
+    "memory_note": "nvidia-smi whole-device samples, not an allocation hard cap; short transient peaks can be missed.",
+    "counter_note": "Server-wide deltas are interpretable only on an otherwise idle endpoint. Final async updates may require a later scrape.",
+    "server_samples": 373,
+    "gpu_samples": 373
+  },
+  "request_metrics": [
+    {
+      "wall_started_unix": 1794867084.999168,
+      "wall_finished_unix": 1794867195.487408,
+      "response_s": 110.48819646402262,
+      "first_output_delta_s": 87.34108127106447,
+      "first_content_delta_s": null,
+      "first_reasoning_delta_s": 87.34108127106447,
+      "first_tool_delta_s": null,
+      "tool_call_ready_s": null,
+      "last_output_delta_s": 110.47428579709958,
+      "output_chunk_count": 448,
+      "completion_tokens": 2048,
+      "completion_tokens_per_response_second": 18.535916645782827,
+      "generation_span_normalized_tps": 88.48752440225984,
+      "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+      "max_output_chunk_gap_s": 0.10615119803696871,
+      "usage": {
+        "prompt_tokens": 128992,
+        "total_tokens": 131040,
+        "completion_tokens": 2048,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2045
+        }
+      },
+      "finish_reason": "length",
+      "server_metrics": {
+        "speculative_decoding": {
+          "mean_acceptance_length": 4.5388026607538805,
+          "draft_acceptance_rate": 0.5055432372505543,
+          "acceptance_histogram": [
+            80,
+            67,
+            56,
+            38,
+            25,
+            36,
+            20,
+            129
+          ],
+          "num_spec_steps": 451,
+          "num_accepted_draft_tokens": 1596,
+          "num_draft_tokens": 3157,
+          "num_spec_tokens": 7,
+          "num_verified_draft_tokens": 3157
+        }
+      },
+      "speculative_decoding": {
+        "mean_acceptance_length": 4.5388026607538805,
+        "draft_acceptance_rate": 0.5055432372505543,
+        "acceptance_histogram": [
+          80,
+          67,
+          56,
+          38,
+          25,
+          36,
+          20,
+          129
+        ],
+        "num_spec_steps": 451,
+        "num_accepted_draft_tokens": 1596,
+        "num_draft_tokens": 3157,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 3157
+      },
+      "saw_done": true,
+      "error": null,
+      "retokenized_content_tokens": 0,
+      "retokenized_reasoning_tokens": 2045,
+      "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+    },
+    {
+      "wall_started_unix": 1794867084.9991226,
+      "wall_finished_unix": 1794867189.3751624,
+      "response_s": 104.37600296200253,
+      "first_output_delta_s": 42.738735486986116,
+      "first_content_delta_s": 102.08615577290766,
+      "first_reasoning_delta_s": 42.738735486986116,
+      "first_tool_delta_s": null,
+      "tool_call_ready_s": null,
+      "last_output_delta_s": 104.36033604491968,
+      "output_chunk_count": 452,
+      "completion_tokens": 2048,
+      "completion_tokens_per_response_second": 19.621368340245432,
+      "generation_span_normalized_tps": 33.21887100409722,
+      "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+      "max_output_chunk_gap_s": 0.8725325129926205,
+      "usage": {
+        "prompt_tokens": 128991,
+        "total_tokens": 131039,
+        "completion_tokens": 2048,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1805
+        }
+      },
+      "finish_reason": "length",
+      "server_metrics": {
+        "speculative_decoding": {
+          "mean_acceptance_length": 4.528761061946902,
+          "draft_acceptance_rate": 0.5041087231352718,
+          "acceptance_histogram": [
+            76,
+            68,
+            59,
+            46,
+            28,
+            19,
+            28,
+            128
+          ],
+          "num_spec_steps": 452,
+          "num_accepted_draft_tokens": 1595,
+          "num_draft_tokens": 3164,
+          "num_spec_tokens": 7,
+          "num_verified_draft_tokens": 3164
+        }
+      },
+      "speculative_decoding": {
+        "mean_acceptance_length": 4.528761061946902,
+        "draft_acceptance_rate": 0.5041087231352718,
+        "acceptance_histogram": [
+          76,
+          68,
+          59,
+          46,
+          28,
+          19,
+          28,
+          128
+        ],
+        "num_spec_steps": 452,
+        "num_accepted_draft_tokens": 1595,
+        "num_draft_tokens": 3164,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 3164
+      },
+      "saw_done": true,
+      "error": null,
+      "retokenized_content_tokens": 238,
+      "retokenized_reasoning_tokens": 1805,
+      "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+    }
+  ],
+  "retrieval_per_request": [
+    false,
+    true
+  ],
+  "scope": "Capacity stress forces output length via vLLM min_tokens/ignore_eos; long-quality separately evaluates natural completion. Memory is sampled, not allocation-level peak proof."
+}
