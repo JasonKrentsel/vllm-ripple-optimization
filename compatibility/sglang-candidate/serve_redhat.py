@@ -153,6 +153,10 @@ def make_argv(a):
     ]
     if a.graphs:
         argv += ["--cuda-graph-bs-decode", "1", "2"]
+    if a.decode_attention_backend:
+        argv += ["--prefill-attention-backend", "flashinfer", "--decode-attention-backend", a.decode_attention_backend]
+    if a.page_size:
+        argv += ["--page-size", str(a.page_size)]
     if not a.no_speculation:
         argv += [
             "--speculative-draft-model-path", str(a.draft), "--speculative-algorithm", "DFLASH",
@@ -176,6 +180,8 @@ def main():
     p.add_argument("--chunked-prefill-size", type=int, default=2048)
     p.add_argument("--no-speculation", action="store_true")
     p.add_argument("--graphs", action="store_true")
+    p.add_argument("--decode-attention-backend", choices=["flashinfer", "trtllm_mha"])
+    p.add_argument("--page-size", type=int, choices=[1, 16, 32, 64, 128])
     p.add_argument("--print-args", action="store_true")
     a = p.parse_args()
     if not a.no_speculation and a.draft is None:
