@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dataset_id": "ripple-natural-reasoning-v1",
+  "purpose": "Natural long reasoning and output-speed comparison; not length-forced generation.",
+  "tasks": [
+    {
+      "id": "reasoning_domino_profile",
+      "category": "reasoning",
+      "style": "combinatorial counting",
+      "max_tokens": 16384,
+      "temperature": 0,
+      "seed": 42,
+      "parameters": {"rows": 4, "columns": 10, "blocked": [[1, 3], [2, 5], [3, 6], [4, 8]], "vertical_required": 8},
+      "messages": [{"role": "user", "content": "A rectangular board has 4 rows and 10 columns. Rows are numbered 1 through 4 from top to bottom, and columns 1 through 10 from left to right. Remove exactly these four unit squares: (1,3), (2,5), (3,6), and (4,8). Tile every remaining square with nonoverlapping 1-by-2 dominoes, each horizontal or vertical. A vertical domino covers two squares in the same column; a horizontal domino covers two squares in the same row. Dominoes cannot cover removed squares or extend beyond the board. Two tilings are different when their covered pairs of squares differ; reflected or rotated tilings are not identified. Find (a) the total number of tilings, and (b) the number of tilings containing exactly 8 vertical dominoes. Give exact integer counts. Return your final answer as a JSON object with exactly the keys total_tilings and exactly_8_vertical, both integer-valued."}],
+      "answer_schema": {"type": "object", "required": ["total_tilings", "exactly_8_vertical"], "additionalProperties": false, "properties": {"total_tilings": {"type": "integer", "minimum": 0}, "exactly_8_vertical": {"type": "integer", "minimum": 0}}},
+      "oracle": {"kind": "domino", "method": "Exact cell-mask polynomial recursion, cross-checked by an independent column-profile transfer DP."}
+    },
+    {
+      "id": "reasoning_resource_schedule",
+      "category": "reasoning",
+      "style": "discrete scheduling and optimality",
+      "max_tokens": 16384,
+      "temperature": 0,
+      "seed": 42,
+      "parameters": {
+        "workers": 3,
+        "power_capacity": 4,
+        "jobs": [
+          {"id": "A", "duration": 3, "power": 2, "predecessors": []},
+          {"id": "B", "duration": 4, "power": 1, "predecessors": []},
+          {"id": "C", "duration": 2, "power": 2, "predecessors": []},
+          {"id": "D", "duration": 5, "power": 2, "predecessors": ["A"]},
+          {"id": "E", "duration": 3, "power": 1, "predecessors": ["A", "B"]},
+          {"id": "F", "duration": 4, "power": 2, "predecessors": ["B", "C"]},
+          {"id": "G", "duration": 2, "power": 1, "predecessors": ["C"]},
+          {"id": "H", "duration": 4, "power": 2, "predecessors": ["D", "E"]},
+          {"id": "I", "duration": 3, "power": 1, "predecessors": ["E", "F"]},
+          {"id": "J", "duration": 2, "power": 2, "predecessors": ["F", "G"]},
+          {"id": "K", "duration": 3, "power": 2, "predecessors": ["H", "I", "J"]}
+        ]
+      },
+      "messages": [{"role": "user", "content": "Schedule the following nonpreemptive jobs. There are 3 identical workers and a shared power supply of capacity 4. Every running job occupies exactly 1 worker and consumes the stated power continuously throughout its duration. Start times must be nonnegative integers. A job may start only when every predecessor has finished. A job starting at time s with duration d occupies the half-open interval [s,s+d), so a worker and its power are immediately available at the finishing time. Jobs cannot be interrupted. All jobs are available at time 0 subject to their predecessors, and every job must be completed.\n\nJob | Duration | Power | Predecessors\nA | 3 | 2 | none\nB | 4 | 1 | none\nC | 2 | 2 | none\nD | 5 | 2 | A\nE | 3 | 1 | A,B\nF | 4 | 2 | B,C\nG | 2 | 1 | C\nH | 4 | 2 | D,E\nI | 3 | 1 | E,F\nJ | 2 | 2 | F,G\nK | 3 | 2 | H,I,J\n\nFind the minimum possible completion time of all jobs, and give any schedule attaining it. Return your final answer as a JSON object with exactly the keys makespan and start_times. makespan must be an integer; start_times must map each of A through K to its integer start time. Any optimal feasible schedule is acceptable; there is no tie-breaking requirement."}],
+      "answer_schema": {"type": "object", "required": ["makespan", "start_times"], "additionalProperties": false, "properties": {"makespan": {"type": "integer", "minimum": 0}, "start_times": {"type": "object", "required": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"], "additionalProperties": false, "properties": {"A": {"type": "integer", "minimum": 0}, "B": {"type": "integer", "minimum": 0}, "C": {"type": "integer", "minimum": 0}, "D": {"type": "integer", "minimum": 0}, "E": {"type": "integer", "minimum": 0}, "F": {"type": "integer", "minimum": 0}, "G": {"type": "integer", "minimum": 0}, "H": {"type": "integer", "minimum": 0}, "I": {"type": "integer", "minimum": 0}, "J": {"type": "integer", "minimum": 0}, "K": {"type": "integer", "minimum": 0}}}}},
+      "oracle": {"kind": "schedule", "method": "Exact event-state dynamic programming for minimum makespan; separate interval/resource/predecessor validation accepts any optimal witness."}
+    },
+    {
+      "id": "reasoning_modular_minimum",
+      "category": "reasoning",
+      "style": "number theory and exhaustive minimum proof",
+      "max_tokens": 16384,
+      "temperature": 0,
+      "seed": 42,
+      "parameters": {"linear_modulus": 31, "linear_residue": 17, "square_congruences": [[43, 6], [47, 27], [53, 10], [59, 53]]},
+      "messages": [{"role": "user", "content": "Find the smallest positive integer n satisfying all five congruences below:\n\nn is congruent to 17 modulo 31;\nn squared is congruent to 6 modulo 43;\nn squared is congruent to 27 modulo 47;\nn squared is congruent to 10 modulo 53;\nn squared is congruent to 53 modulo 59.\n\nThe moduli 31, 43, 47, 53, and 59 are prime. Find the true smallest positive solution, not just any solution. As an additional check, count how many solutions there are in the interval 1 <= n <= 31*43*47*53*59. Return your final answer as a JSON object with exactly the keys smallest_n and solutions_in_period, both integer-valued."}],
+      "answer_schema": {"type": "object", "required": ["smallest_n", "solutions_in_period"], "additionalProperties": false, "properties": {"smallest_n": {"type": "integer", "minimum": 1}, "solutions_in_period": {"type": "integer", "minimum": 1}}},
+      "oracle": {"kind": "modular", "method": "Enumerate all square roots and combine by CRT; cross-check with an independent progression sieve."}
+    }
+  ]
+}
