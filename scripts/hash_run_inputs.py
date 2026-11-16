@@ -17,6 +17,7 @@ root=args.root.resolve()
 selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authenticated.py',root/'models.lock.json'}
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-expanded',['*.py','*.json']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
+                           ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
                            ('sglang-candidate',['*.py','*.json','*.jinja']),
                            ('environment',['**/requirements.lock','**/requirements.in','**/freeze.txt'])]:
