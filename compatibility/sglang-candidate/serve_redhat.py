@@ -149,7 +149,7 @@ def make_argv(a):
         "--disable-radix-cache", "--model-loader-extra-config", '{"enable_multithread_load":false}',
         "--json-model-override-args", '{"ripple_spark_kernels":"stock"}',
         "--grammar-backend", "xgrammar", "--reasoning-parser", "ripple", "--tool-call-parser", "ripple",
-        "--enable-metrics", "--random-seed", "42", "--watchdog-timeout", "1800",
+        "--enable-metrics", "--random-seed", "0", "--watchdog-timeout", "1800",
     ]
     if a.graphs:
         argv += ["--cuda-graph-bs-decode", "1", "2"]
