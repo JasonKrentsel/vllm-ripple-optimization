@@ -1,0 +1,90 @@
+[
+  {
+    "mode": "direct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compute 317 * 23 - 89 * 7. Return the final answer only as a JSON object with one integer field named answer."
+      }
+    ],
+    "extra": {
+      "chat_template_kwargs": {
+        "clear_thinking": false
+      },
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "structured_reasoning_probe",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "separate_reasoning": true,
+      "stream_reasoning": true
+    },
+    "max_tokens": 2048,
+    "context_tokens": 131072,
+    "expected": {
+      "answer": 6668
+    },
+    "local_prompt_tokens": 37
+  },
+  {
+    "mode": "thinking",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compute 317 * 23 - 89 * 7. Return the final answer only as a JSON object with one integer field named answer."
+      },
+      {
+        "role": "assistant",
+        "content": "<think>\n"
+      }
+    ],
+    "extra": {
+      "chat_template_kwargs": {
+        "clear_thinking": false,
+        "thinking": true
+      },
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "structured_reasoning_probe",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "separate_reasoning": true,
+      "stream_reasoning": true,
+      "continue_final_message": true
+    },
+    "max_tokens": 2048,
+    "context_tokens": 131072,
+    "expected": {
+      "answer": 6668
+    },
+    "local_prompt_tokens": 40
+  }
+]

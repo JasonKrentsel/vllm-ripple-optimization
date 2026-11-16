@@ -1,0 +1,24 @@
+{
+  "run_id": "baseline-sglang-dflash-fp8kv-002",
+  "base_url": "http://127.0.0.1:31000",
+  "memory_limit_bytes": 70000000000,
+  "startup_timeout_seconds": 1800,
+  "max_runtime_seconds": 7200,
+  "hypothesis": "Use supported FP8 draft KV to halve the full-index-space 5GiB BF16 draft cache, retaining BF16 draft weights and all target requirements.",
+  "command": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/sglang-candidate/serve_redhat.py",
+    "--target",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+    "--draft",
+    "/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2",
+    "--port",
+    "31000",
+    "--mem-fraction-static",
+    "0.62",
+    "--draft-tokens",
+    "8",
+    "--draft-kv-cache-dtype",
+    "fp8_e4m3"
+  ]
+}

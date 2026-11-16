@@ -1,0 +1,110 @@
+{
+  "mode": "direct",
+  "status": "fail",
+  "pass": false,
+  "checks": {
+    "normal_finish": true,
+    "valid_correct_final_json": false,
+    "nonempty_streamed_reasoning": false,
+    "active_verification": true,
+    "actual_reserved_token_window": true
+  },
+  "local_prompt_tokens": 37,
+  "server_prompt_tokens": 37,
+  "server_prompt_matches_local": true,
+  "server_completion_tokens": 8,
+  "server_reasoning_tokens": null,
+  "reasoning_characters": 0,
+  "metrics": {
+    "engine": "sglang",
+    "wall_started_unix": 1794868705.161602,
+    "wall_finished_unix": 1794868705.8489604,
+    "response_s": 0.687292390037328,
+    "first_output_delta_s": 0.31252652301918715,
+    "first_content_delta_s": 0.31252652301918715,
+    "first_reasoning_delta_s": null,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 0.6864359149476513,
+    "output_chunk_count": 4,
+    "completion_tokens": 8,
+    "completion_tokens_per_response_second": 11.639878625115443,
+    "generation_span_normalized_tps": 18.721113058693188,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.12517931498587132,
+    "usage": {
+      "prompt_tokens": 37,
+      "total_tokens": 45,
+      "completion_tokens": 8,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0
+    },
+    "finish_reason": "stop",
+    "server_metrics": null,
+    "speculative_decoding": {
+      "num_spec_steps": 3,
+      "num_accepted_draft_tokens": 4,
+      "num_draft_tokens": null,
+      "num_verified_draft_tokens": null,
+      "num_draft_tokens_nominal": 21,
+      "acceptance_histogram": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "draft_acceptance_rate": null,
+      "nominal_draft_acceptance_rate": 0.19047619047619047,
+      "mean_acceptance_length": 2.333333333333333,
+      "mean_acceptance_length_definition": "1 + verifier-accepted drafts / verification rounds; includes one nominal bonus per round, before grammar truncation",
+      "server_reported_mean_acceptance_length": 2.6666666666666665,
+      "server_reported_mean_acceptance_length_definition": "SGLang completion_tokens / verification rounds",
+      "server_reported_draft_acceptance_rate": 0.19047619047619047,
+      "proposal_denominator_kind": "configured_width_times_verification_rounds",
+      "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts"
+    },
+    "speculative_decoding_normalization": {
+      "engine": "sglang",
+      "source": "sglext.spec_tokens_details",
+      "schema_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "snapshot_count": 1,
+      "proposal_denominator_kind": "configured_width_times_verification_rounds",
+      "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts",
+      "location": "event",
+      "snapshot_policy": "last details object; all raw occurrences retained",
+      "status": "validated",
+      "actual_proposed_and_verified_counts": "unavailable in this pinned response schema"
+    },
+    "speculation_active": true,
+    "sglext_raw": [
+      {
+        "elapsed_s": 0.6867294600233436,
+        "location": "event",
+        "value": {
+          "spec_tokens_details": {
+            "spec_accept_rate": 0.19047619047619047,
+            "spec_accept_length": 2.6666666666666665,
+            "spec_cap_length": 0.0,
+            "spec_block_accept_length": 0.0,
+            "spec_num_correct_drafts": 4,
+            "spec_num_proposed_drafts": 21,
+            "spec_verify_ct": 3,
+            "spec_correct_drafts_histogram": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "spec_cap_lens_histogram": []
+          }
+        }
+      }
+    ],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 7,
+    "retokenized_reasoning_tokens": 0,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  },
+  "note": "Counters cover the whole request, not separate reasoning/final phases. Positive verification does not establish speedup."
+}
