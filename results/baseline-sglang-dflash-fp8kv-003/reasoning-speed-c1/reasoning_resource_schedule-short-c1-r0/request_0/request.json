@@ -1,0 +1,20 @@
+{
+  "model": "ripple-redhat-sglang-candidate",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Independent input archive 218015099929985.\nSchedule the following nonpreemptive jobs. There are 3 identical workers and a shared power supply of capacity 4. Every running job occupies exactly 1 worker and consumes the stated power continuously throughout its duration. Start times must be nonnegative integers. A job may start only when every predecessor has finished. A job starting at time s with duration d occupies the half-open interval [s,s+d), so a worker and its power are immediately available at the finishing time. Jobs cannot be interrupted. All jobs are available at time 0 subject to their predecessors, and every job must be completed.\n\nJob | Duration | Power | Predecessors\nA | 3 | 2 | none\nB | 4 | 1 | none\nC | 2 | 2 | none\nD | 5 | 2 | A\nE | 3 | 1 | A,B\nF | 4 | 2 | B,C\nG | 2 | 1 | C\nH | 4 | 2 | D,E\nI | 3 | 1 | E,F\nJ | 2 | 2 | F,G\nK | 3 | 2 | H,I,J\n\nFind the minimum possible completion time of all jobs, and give any schedule attaining it. Return your final answer as a JSON object with exactly the keys makespan and start_times. makespan must be an integer; start_times must map each of A through K to its integer start time. Any optimal feasible schedule is acceptable; there is no tie-breaking requirement."
+    }
+  ],
+  "max_tokens": 16384,
+  "temperature": 0,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true,
+    "continuous_usage_stats": true
+  },
+  "chat_template_kwargs": {
+    "clear_thinking": false
+  },
+  "return_spec_tokens_details": true
+}

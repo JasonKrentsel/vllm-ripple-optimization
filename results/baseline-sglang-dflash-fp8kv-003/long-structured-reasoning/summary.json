@@ -1,0 +1,148 @@
+{
+  "engine": "sglang",
+  "task_id": "tuning_checksum",
+  "pass": true,
+  "results": [
+    {
+      "mode": "thinking",
+      "status": "pass",
+      "pass": true,
+      "checks": {
+        "normal_finish": true,
+        "valid_correct_final_json": true,
+        "nonempty_streamed_reasoning": true,
+        "active_verification": true,
+        "actual_reserved_token_window": true
+      },
+      "local_prompt_tokens": 122749,
+      "server_prompt_tokens": 122749,
+      "server_prompt_matches_local": true,
+      "server_completion_tokens": 113,
+      "server_reasoning_tokens": null,
+      "reasoning_characters": 307,
+      "metrics": {
+        "engine": "sglang",
+        "wall_started_unix": 1794869944.0466313,
+        "wall_finished_unix": 1794869988.6208942,
+        "response_s": 44.574195727938786,
+        "first_output_delta_s": 43.35416365892161,
+        "first_content_delta_s": 44.429634731961414,
+        "first_reasoning_delta_s": 43.35416365892161,
+        "first_tool_delta_s": null,
+        "tool_call_ready_s": null,
+        "last_output_delta_s": 44.57346270093694,
+        "output_chunk_count": 19,
+        "completion_tokens": 113,
+        "completion_tokens_per_response_second": 2.5350990220822407,
+        "generation_span_normalized_tps": 91.85605511087677,
+        "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+        "max_output_chunk_gap_s": 0.0766261420212686,
+        "usage": {
+          "prompt_tokens": 122749,
+          "total_tokens": 122862,
+          "completion_tokens": 113,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 113
+        },
+        "finish_reason": "stop",
+        "server_metrics": null,
+        "speculative_decoding": {
+          "num_spec_steps": 17,
+          "num_accepted_draft_tokens": 95,
+          "num_draft_tokens": null,
+          "num_verified_draft_tokens": null,
+          "num_draft_tokens_nominal": 119,
+          "acceptance_histogram": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            1,
+            4,
+            9
+          ],
+          "draft_acceptance_rate": null,
+          "nominal_draft_acceptance_rate": 0.7983193277310925,
+          "mean_acceptance_length": 6.588235294117647,
+          "mean_acceptance_length_definition": "1 + verifier-accepted drafts / verification rounds; includes one nominal bonus per round, before grammar truncation",
+          "server_reported_mean_acceptance_length": 6.647058823529412,
+          "server_reported_mean_acceptance_length_definition": "SGLang completion_tokens / verification rounds",
+          "server_reported_draft_acceptance_rate": 0.7983193277310925,
+          "proposal_denominator_kind": "configured_width_times_verification_rounds",
+          "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts"
+        },
+        "speculative_decoding_normalization": {
+          "engine": "sglang",
+          "source": "sglext.spec_tokens_details",
+          "schema_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+          "snapshot_count": 1,
+          "proposal_denominator_kind": "configured_width_times_verification_rounds",
+          "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts",
+          "location": "event",
+          "snapshot_policy": "last details object; all raw occurrences retained",
+          "status": "validated",
+          "actual_proposed_and_verified_counts": "unavailable in this pinned response schema"
+        },
+        "speculation_active": true,
+        "sglext_raw": [
+          {
+            "elapsed_s": 44.5738106649369,
+            "location": "event",
+            "value": {
+              "spec_tokens_details": {
+                "spec_accept_rate": 0.7983193277310925,
+                "spec_accept_length": 6.647058823529412,
+                "spec_cap_length": 0.0,
+                "spec_block_accept_length": 0.0,
+                "spec_num_correct_drafts": 95,
+                "spec_num_proposed_drafts": 119,
+                "spec_verify_ct": 17,
+                "spec_correct_drafts_histogram": [
+                  2,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  4,
+                  9
+                ],
+                "spec_cap_lens_histogram": []
+              }
+            }
+          }
+        ],
+        "saw_done": true,
+        "error": null,
+        "retokenized_content_tokens": 18,
+        "retokenized_reasoning_tokens": 92,
+        "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+      },
+      "note": "Counters cover the whole request, not separate reasoning/final phases. Positive verification does not establish speedup."
+    }
+  ],
+  "telemetry": {
+    "engine": "sglang",
+    "sample_count": 166,
+    "sampled_peak_gpu_memory_bytes": 68729962496,
+    "primary_memory_source": "nvml_total_minus_free",
+    "primary_memory_samples": 166,
+    "primary_memory_evidence_complete": true,
+    "fallback_memory_samples": 0,
+    "sampled_peak_fallback_gpu_memory_bytes": null,
+    "maximum_sampled_running_requests": 0.0,
+    "counter_deltas": {
+      "sglang:spec_verify_calls_total{engine_type=\"unified\",model_name=\"ripple-redhat-sglang-candidate\"}": 17.0
+    },
+    "maximum_sampled_waiting_requests": 0.0,
+    "interruption_kind": "retraction",
+    "interruption_counter_deltas": {},
+    "no_observed_preemptions_or_retractions": null,
+    "memory_note": "Primary is NVML whole-device total minus free; NVML reported used is retained separately. nvidia-smi fallback cannot certify the same ceiling. Samples are not an allocation hard cap; keep the supervisor guard active.",
+    "counter_note": "Raw engine metric names are retained. Preemption and retraction are related capacity-disruption signals, not identical scheduler events. Server-wide deltas require an otherwise idle endpoint. Missing counters are not zero.",
+    "server_samples": 166,
+    "gpu_samples": 166
+  },
+  "scope": "Feature-only pass; primary supervisor owns memory guard. A direct case does not require reasoning. Thinking case requires nonempty generated reasoning, exact final JSON, normal finish, valid usage window, and active per-request verification."
+}

@@ -1,0 +1,106 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "All 20 test cases pass. The repaired `balances` function now:\n\n- Sums deltas per account using a dict (no input mutation)\n- Omits accounts whose total is zero\n- Returns `[account, balance]` rows sorted lexicographically by account\n- Allows negative balances",
+    "reasoning_content": "All tests pass. Done."
+  },
+  "metrics": {
+    "engine": "sglang",
+    "wall_started_unix": 1794869709.0892255,
+    "wall_finished_unix": 1794869710.6445355,
+    "response_s": 1.555260433931835,
+    "first_output_delta_s": 0.6705310059478506,
+    "first_content_delta_s": 0.7400631329510361,
+    "first_reasoning_delta_s": 0.6705310059478506,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 1.5545750260353088,
+    "output_chunk_count": 15,
+    "completion_tokens": 71,
+    "completion_tokens_per_response_second": 45.651518196541375,
+    "generation_span_normalized_tps": 79.18157739823286,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.07234585692640394,
+    "usage": {
+      "prompt_tokens": 2443,
+      "total_tokens": 2514,
+      "completion_tokens": 71,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0
+    },
+    "finish_reason": "stop",
+    "server_metrics": null,
+    "speculative_decoding": {
+      "num_spec_steps": 14,
+      "num_accepted_draft_tokens": 56,
+      "num_draft_tokens": null,
+      "num_verified_draft_tokens": null,
+      "num_draft_tokens_nominal": 98,
+      "acceptance_histogram": [
+        0,
+        4,
+        0,
+        1,
+        3,
+        1,
+        3,
+        2
+      ],
+      "draft_acceptance_rate": null,
+      "nominal_draft_acceptance_rate": 0.5714285714285714,
+      "mean_acceptance_length": 5.0,
+      "mean_acceptance_length_definition": "1 + verifier-accepted drafts / verification rounds; includes one nominal bonus per round, before grammar truncation",
+      "server_reported_mean_acceptance_length": 5.071428571428571,
+      "server_reported_mean_acceptance_length_definition": "SGLang completion_tokens / verification rounds",
+      "server_reported_draft_acceptance_rate": 0.5714285714285714,
+      "proposal_denominator_kind": "configured_width_times_verification_rounds",
+      "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts"
+    },
+    "speculative_decoding_normalization": {
+      "engine": "sglang",
+      "source": "sglext.spec_tokens_details",
+      "schema_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "snapshot_count": 1,
+      "proposal_denominator_kind": "configured_width_times_verification_rounds",
+      "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts",
+      "location": "event",
+      "snapshot_policy": "last details object; all raw occurrences retained",
+      "status": "validated",
+      "actual_proposed_and_verified_counts": "unavailable in this pinned response schema"
+    },
+    "speculation_active": true,
+    "sglext_raw": [
+      {
+        "elapsed_s": 1.5549235800281167,
+        "location": "event",
+        "value": {
+          "spec_tokens_details": {
+            "spec_accept_rate": 0.5714285714285714,
+            "spec_accept_length": 5.071428571428571,
+            "spec_cap_length": 0.0,
+            "spec_block_accept_length": 0.0,
+            "spec_num_correct_drafts": 56,
+            "spec_num_proposed_drafts": 98,
+            "spec_verify_ct": 14,
+            "spec_correct_drafts_histogram": [
+              0,
+              4,
+              0,
+              1,
+              3,
+              1,
+              3,
+              2
+            ],
+            "spec_cap_lens_histogram": []
+          }
+        }
+      }
+    ],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 58,
+    "retokenized_reasoning_tokens": 6,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
