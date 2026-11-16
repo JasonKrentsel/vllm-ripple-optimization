@@ -15,8 +15,8 @@ if not re.fullmatch(r'[a-z0-9-]+',args.run_id) or not re.fullmatch(r'[a-f0-9]{40
     parser.error('Expected safe run ID and full Git commit')
 root=args.root.resolve()
 selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authenticated.py',root/'models.lock.json'}
-for directory,patterns in [('bench',['*.py']),('bench-expanded',['*.py','*.json']),
-                           ('long-quality',['*.py']),('feature-probes',['*.py']),
+for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-expanded',['*.py','*.json']),
+                           ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
                            ('sglang-candidate',['*.py','*.json','*.jinja']),
                            ('environment',['**/requirements.lock','**/requirements.in','**/freeze.txt'])]:
     for pattern in patterns:

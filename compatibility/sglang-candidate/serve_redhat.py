@@ -142,7 +142,7 @@ def make_argv(a):
         "--attention-backend", "flashinfer", "--fp4-gemm-backend", "flashinfer_cutlass",
         "--flashinfer-autotune-skip-ops", "fp8_gemm",
         "--context-length", "131072", "--max-total-tokens", "262400",
-        "--max-running-requests", "2", "--chunked-prefill-size", "2048",
+        "--max-running-requests", str(a.max_running_requests), "--chunked-prefill-size", str(a.chunked_prefill_size),
         "--mem-fraction-static", str(a.mem_fraction_static),
         "--cuda-graph-backend-prefill", "disabled",
         "--cuda-graph-backend-decode", "full" if a.graphs else "disabled",
@@ -172,6 +172,8 @@ def main():
     p.add_argument("--mem-fraction-static", type=float, default=0.62)
     p.add_argument("--draft-tokens", type=int, default=8)
     p.add_argument("--draft-kv-cache-dtype", choices=["bfloat16", "fp8_e4m3"], default="bfloat16")
+    p.add_argument("--max-running-requests", type=int, default=2)
+    p.add_argument("--chunked-prefill-size", type=int, default=2048)
     p.add_argument("--no-speculation", action="store_true")
     p.add_argument("--graphs", action="store_true")
     p.add_argument("--print-args", action="store_true")
