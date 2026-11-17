@@ -21,7 +21,7 @@ snapshot=output.with_name('inputs-snapshot.tar')
 if output.exists() or snapshot.exists():
     raise FileExistsError('Inputs already frozen for '+args.run_id)
 selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authenticated.py',root/'models.lock.json'}
-for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-expanded',['*.py','*.json']),
+for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
