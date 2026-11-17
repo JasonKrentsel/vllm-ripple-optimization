@@ -37,7 +37,7 @@ def main():
 
     def verify():
         state = json.loads((run / 'state.json').read_text())
-        if state['phase'] != 'ready' or state['run_id'] != args.run_id or state['sampled_peak_gpu_memory_bytes'] > 70_000_000_000:
+        if state['phase'] != 'ready' or state['run_id'] != args.run_id or state['sampled_peak_gpu_memory_bytes'] >= 70_000_000_000:
             raise RuntimeError('Owned guard not ready or memory requirement violated')
         argv = (Path('/proc') / str(state['supervisor_pid']) / 'cmdline').read_bytes().split(b'\0')
         if str(ROOT / 'serve_guarded.py').encode() not in argv or str(ROOT / (args.run_id + '.json')).encode() not in argv:
