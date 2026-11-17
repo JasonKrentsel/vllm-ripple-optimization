@@ -1,0 +1,17 @@
+# Native B12x startup row capacity and exact compile sizes
+
+The observed `FixedBlockscaledQuery(max_rows=1024, ...)` startup message does **not** prove eight- or16-row decode uses a1024-row B12x plan. Native NVFP4's serialized GEMM is an opaque Torch custom op. With no explicit plan handle, its runtime builds a query from the actual input tensor's row count, rounds the row capacity to the next power of two, and caches the resulting plan by query/device. The broad Inductor compilation range is a different concept. [Serialized op](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.4/flashinfer/experimental/b12x/gemm/blockscaled/_linear.py#L470), [query construction](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.4/flashinfer/experimental/b12x/gemm/blockscaled/_preparation.py#L1412), [heuristic plan cache](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.4/flashinfer/experimental/b12x/gemm/blockscaled/_preparation.py#L1179).
+
+Pinned vLLM's B12x warmup already unions `max_num_batched_tokens`, CUDA graph capture sizes, explicit compile sizes, and1. Thus baseline captures1/2/8/16 already request preparation for those native B12x shapes, along with the1024-token prefill/warmup shape. The1024 startup line can be ordinary warmup, not a decode inefficiency. The inspected FlashInfer blockscaled initializer hash matches the primary agent's installed native eligibility report (`c057113f04502fff560d9c031d3d330440b379be704770fca34d0ebd64ee5abb`). [Warmup](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm/model_executor/warmup/b12x_warmup.py#L48), [deduplicated counts](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm/utils/b12x.py#L89).
+
+An optional later configuration-only specialization is supported:
+
+```text
+--compilation-config '{"cudagraph_capture_sizes":[1,2,8,16],"compile_sizes":[8,16]}'
+```
+
+Use this on a separate otherwise-identical native-B12x width7 configuration. It preserves graph capture sizes and adds exact single-size Inductor graphs for eight and16 rows, representing the width8 target/draft query shapes at concurrency one/two. Other shapes continue through the broader compiled ranges. Exact compile-size entries take priority over overlapping range entries; they are not an instruction to change the B12x GEMM's explicit plan or to reduce the131072-token model window. [Supported config semantics](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm/config/compilation.py#L668), [runtime exact-range priority](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm/compilation/piecewise_backend.py#L342).
+
+A possible gain is static-shape optimization of surrounding quantization/fusion/layout code. It is not source proof of a better native B12x plan, and might instead add compile time, code/workspace memory, or no measurable benefit. Require startup evidence for exact sizes, unchanged actual NVFP4/FP8 dispatch, matched unprofiled output TPS, a separate diagnostic profile, and the70e9-byte guard. Do not report the startup warning disappearing as the performance outcome.
+
+Priority: inspect trial011 performance/profile first. The source evidence does not justify moving this ahead of the measured-bottleneck draft-FP8-weight experiment solely because startup mentioned1024. No remote execution or source port was performed here.
