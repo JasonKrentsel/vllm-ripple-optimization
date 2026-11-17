@@ -1,0 +1,67 @@
+{
+  "model": "ripple",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Return status ok, answer 42, and exactly two items named alpha and beta with enabled true and false, respectively."
+    }
+  ],
+  "max_tokens": 2048,
+  "temperature": 0,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true,
+    "continuous_usage_stats": true
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "smoke",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "answer": {
+            "type": "integer",
+            "enum": [
+              42
+            ]
+          },
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "enabled"
+              ]
+            }
+          }
+        },
+        "required": [
+          "status",
+          "answer",
+          "items"
+        ]
+      }
+    }
+  }
+}
