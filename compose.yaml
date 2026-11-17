@@ -1,0 +1,42 @@
+services:
+  vllm:
+    image: ripple-vllm:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    init: true
+    network_mode: host
+    ipc: host
+    # Fail closed on a memory/preflight error; avoid an automatic GPU crash loop.
+    restart: "no"
+    stop_grace_period: 45s
+    environment:
+      RIPPLE_PROFILE: ${RIPPLE_PROFILE:-standard}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${RIPPLE_GPU_ID:-0}"]
+              capabilities: [gpu]
+    volumes:
+      - models:/workspace/models
+      - kernel-cache:/workspace/ripple-opt/cold-serving-check-001
+      - runs:/workspace/ripple-opt/runs
+      - deployments:/workspace/ripple-opt/deployments
+      - secrets:/workspace/ripple-opt/secrets
+    healthcheck:
+      test: ["CMD", "/usr/bin/python3.12", "/opt/ripple/docker/healthcheck.py"]
+      interval: 30s
+      timeout: 10s
+      # First start downloads ~52 GB and may spend ~15+ minutes compiling kernels.
+      start_period: 2h
+      retries: 3
+
+volumes:
+  models:
+  kernel-cache:
+  runs:
+  deployments:
+  secrets:
