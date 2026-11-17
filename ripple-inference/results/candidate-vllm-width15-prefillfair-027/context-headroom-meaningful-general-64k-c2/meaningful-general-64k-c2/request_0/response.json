@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n{\"accounts\":[{\"id\":\"A000\",\"revision\":3,\"status\":\"paused\",\"quota\":369},{\"id\":\"A001\",\"revision\":3,\"status\":\"review\",\"quota\":459},{\"id\":\"A002\",\"revision\":3,\"status\":\"review\",\"quota\":157},{\"id\":\"A003\",\"revision\":3,\"status\":\"active\",\"quota\":852},{\"id\":\"A004\",\"revision\":3,\"status\":\"active\",\"quota\":327},{\"id\":\"A005\",\"revision\":3,\"status\":\"active\",\"quota\":536},{\"id\":\"A006\",\"revision\":3,\"status\":\"active\",\"quota\":342},{\"id\":\"A007\",\"revision\":3,\"status\":\"active\",\"quota\":66},{\"id\":\"A008\",\"revision\":3,\"status\":\"active\",\"quota\":862},{\"id\":\"A009\",\"revision\":3,\"status\":\"paused\",\"quota\":81},{\"id\":\"A010\",\"revision\":3,\"status\":\"active\",\"quota\":128},{\"id\":\"A011\",\"revision\":3,\"status\":\"paused\",\"quota\":289},{\"id\":\"A012\",\"revision\":3,\"status\":\"review\",\"quota\":732},{\"id\":\"A013\",\"revision\":3,\"status\":\"review\",\"quota\":899},{\"id\":\"A014\",\"revision\":3,\"status\":\"paused\",\"quota\":151},{\"id\":\"A015\",\"revision\":3,\"status\":\"review\",\"quota\":60}],\"total_quota\":6310}",
+    "reasoning_content": "We need answer only final JSON object. Need reconcile distributed account export. Need select for each requested account A000..A015 highest revision among entries. Export order not revision order. Need return one JSON object with accounts sorted by id and total_quota. Each account exactly id,revision,status,quota. total_quota sums selected quotas. Need parse all A entries. Need be careful. We can manually extract A000-A015 entries from huge export. Need highest revision per ID. Let's scan.\n\nRequested IDs A000,A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012,A013,A014,A015.\n\nNeed find all occurrences in export. I noticed many A entries interspersed. Let's collect.\n\nFrom text:\n\nA000:\n- ACCOUNT {\"id\":\"A000\",\"revision\":1,\"status\":\"review\",\"quota\":389} near B000066.\n- A000 revision 3 paused quota 369 near B000133.\n- A000 revision 2 paused quota 210 near B000200.\nHighest revision = 3, status paused, quota 369. Need verify any other A000? Search mentally. I saw A000 at B000066 rev1, B000133 rev3, B000200 rev2. likely only 3. Highest rev3.\n\nA001:\n- A001 rev1 review quota792 near B000267.\n- A001 rev3 review quota459 near B000334.\n- A001 rev2 paused quota23 near B000402.\nHighest rev3, status review, quota459.\n\nA002:\n- A002 rev1 paused quota156 near B000469.\n- A002 rev3 review quota157 near B000536.\n- A002 rev2 review quota672 near B000603.\nHighest rev3, status review, quota157.\n\nA003:\n- A003 rev1 active quota767 near B000670.\n- A003 rev3 active quota852 near B000737.\n- A003 rev2 review quota811 near B000805.\nHighest rev3, status active, quota852.\n\nA004:\n- A004 rev1 active quota317 near B000872.\n- A004 rev3 active quota327 near B000939.\n- A004 rev2 active quota716 near B001006.\nHighest rev3, status active, quota327.\n\nA005:\n- A005 rev1 paused quota887 near B001073.\n- A005 rev3 active quota536 near B001140.\n- A005 rev2 paused quota467 near B001208.\nHighest rev3, status active, quota536.\n\nA006:\n- A006 rev1 paused quota110 near B001275.\n- A006 rev3 active quota342 near B001342.\n- A006 rev2 active quota432 near B001409.\nHighest rev3, status active, quota342.\n\nA007:\n- A007 rev1 review quota192 near B001476.\n- A007 rev3 active quota66 near B001543.\n- A007 rev2 paused quota73 near B001611.\nHighest rev3, status active, quota66.\n\nA008:\n- A008 rev1 paused quota851 near B001678.\n- A008 rev3 active quota862 near B001745.\n- A008 rev2 paused quota722 near B001812.\nHighest rev3, status active, quota862.\n\nA009:\n- A009 rev1 review quota586 near B001879.\n- A009 rev3 paused quota81 near B001946.\n- A009 rev2 paused quota528 near B002014.\nHighest rev3, status paused, quota81.\n\nA010:\n- A010 rev1 paused quota140 near B002081.\n- A010 rev3 active quota128 near B002148.\n- A010 rev2 review quota577 near B002215.\nHighest rev3, status active, quota128.\n\nA011:\n- A011 rev1 active quota805 near B002282.\n- A011 rev3 paused quota289 near B002349.\n- A011 rev2 paused quota121 near B002417.\nHighest rev3, status paused, quota289.\n\nA012:\n- A012 rev1 review quota384 near B002484.\n- A012 rev3 review quota732 near B002551.\n- A012 rev2 active quota300 near B002618.\nHighest rev3, status review, quota732.\n\nA013:\n- A013 rev1 review quota832 near B002685.\n- A013 rev3 review quota899 near B002752.\n- A013 rev2 paused quota390 near B002820.\nHighest rev3, status review, quota899.\n\nA014:\n- A014 rev1 paused quota896 near B002887.\n- A014 rev3 paused quota151 near B002954.\n- A014 rev2 active quota61 near B003021.\nHighest rev3, status paused, quota151.\n\nA015:\n- A015 rev1 paused quota671 near B003088.\n- A015 rev3 review quota60 near B003155.\n- A015 rev2 review quota417 near B003223.\nHighest rev3, status review, quota60.\n\nNeed ensure no other A entries? Let's verify all A occurrences in export. The export has A000-A015 each appears 3 times? It seems pattern: each A ID appears at intervals with revisions 1,3,2 maybe. Need check if any A015 rev? I saw A015 rev1, rev3, rev2. Highest rev3. Good.\n\nNeed compute total_quota sum selected quotas:\nA000 369\nA001 459\nA002 157\nA003 852\nA004 327\nA005 536\nA006 342\nA007 66\nA008 862\nA009 81\nA010 128\nA011 289\nA012 732\nA013 899\nA014 151\nA015 60\n\nLet's sum carefully.\n\nList:\n369 + 459 = 828\n+157 = 985\n+852 = 1837\n+327 = 2164\n+536 = 2700\n+342 = 3042\n+66 = 3108\n+862 = 3970\n+81 = 4051\n+128 = 4179\n+289 = 4468\n+732 = 5200\n+899 = 6099\n+151 = 6250\n+60 = 6310.\n\nTotal 6310. Need verify arithmetic. Let's recalc with grouping:\nA000 369\nA001 459 -> 828\nA002 157 -> 985\nA003 852 -> 1837\nA004 327 -> 2164\nA005 536 -> 2700\nA006 342 -> 3042\nA007 66 -> 3108\nA008 862 -> 3970\nA009 81 -> 4051\nA010 128 -> 4179\nA011 289 -> 4468\nA012 732 -> 5200\nA013 899 -> 6099\nA014 151 -> 6250\nA015 60 -> 6310. Yes.\n\nNeed output JSON object with accounts sorted by id and total_quota. \"Return one JSON object with accounts sorted by id and total_quota.\" Ambiguity: object with accounts array sorted by id and total_quota? Likely {\"accounts\":[...],\"total_quota\":6310}. Need include exactly id,revision,status,quota for each account. Sorted by id ascending. total_quota sums selected quotas. Return only final JSON object; no Markdown.\n\nNeed ensure JSON valid. Use double quotes. Accounts sorted by id A000...A015. Each object exactly fields id, revision, status, quota. total_quota maybe top-level. The instruction: \"Return one JSON object with accounts sorted by id and total_quota. Each account must include exactly id,revision,status,quota. total_quota sums the selected quotas.\" So final object likely:\n{\n  \"accounts\": [\n    {\"id\":\"A000\",\"revision\":3,\"status\":\"paused\",\"quota\":369},\n    ...\n  ],\n  \"total_quota\": 6310\n}\nNeed no extra fields. Ensure order of keys? They said each account exactly id,revision,status,quota. We can order id,revision,status,quota. Top-level maybe accounts then total_quota. Sorted by id. Good.\n\nLet's double-check selected statuses and quotas from entries. Need be absolutely certain highest revision per A. Let's re-scan original around each A to avoid misread.\n\nI'll parse all A lines from provided export manually:\n\nSearch \"A000\":\n1. ACCOUNT {\"id\":\"A000\",\"revision\":1,\"status\":\"review\",\"quota\":389}\n2. ACCOUNT {\"id\":\"A000\",\"revision\":3,\"status\":\"paused\",\"quota\":369}\n3. ACCOUNT {\"id\":\"A000\",\"revision\":2,\"status\":\"paused\",\"quota\":210}\nHighest rev3 paused 369.\n\nA001:\n1. {\"id\":\"A001\",\"revision\":1,\"status\":\"review\",\"quota\":792}\n2. {\"id\":\"A001\",\"revision\":3,\"status\":\"review\",\"quota\":459}\n3. {\"id\":\"A001\",\"revision\":2,\"status\":\"paused\",\"quota\":23}\nHighest rev3 review 459.\n\nA002:\n1. {\"id\":\"A002\",\"revision\":1,\"status\":\"paused\",\"quota\":156}\n2. {\"id\":\"A002\",\"revision\":3,\"status\":\"review\",\"quota\":157}\n3. {\"id\":\"A002\",\"revision\":2,\"status\":\"review\",\"quota\":672}\nHighest rev3 review 157.\n\nA003:\n1. {\"id\":\"A003\",\"revision\":1,\"status\":\"active\",\"quota\":767}\n2. {\"id\":\"A003\",\"revision\":3,\"status\":\"active\",\"quota\":852}\n3. {\"id\":\"A003\",\"revision\":2,\"status\":\"review\",\"quota\":811}\nHighest rev3 active 852.\n\nA004:\n1. {\"id\":\"A004\",\"revision\":1,\"status\":\"active\",\"quota\":317}\n2. {\"id\":\"A004\",\"revision\":3,\"status\":\"active\",\"quota\":327}\n3. {\"id\":\"A004\",\"revision\":2,\"status\":\"active\",\"quota\":716}\nHighest rev3 active 327.\n\nA005:\n1. {\"id\":\"A005\",\"revision\":1,\"status\":\"paused\",\"quota\":887}\n2. {\"id\":\"A005\",\"revision\":3,\"status\":\"active\",\"quota\":536}\n3. {\"id\":\"A005\",\"revision\":2,\"status\":\"paused\",\"quota\":467}\nHighest rev3 active 536.\n\nA006:\n1. {\"id\":\"A006\",\"revision\":1,\"status\":\"paused\",\"quota\":110}\n2. {\"id\":\"A006\",\"revision\":3,\"status\":\"active\",\"quota\":342}\n3. {\"id\":\"A006\",\"revision\":2,\"status\":\"active\",\"quota\":432}\nHighest rev3 active 342.\n\nA007:\n1. {\"id\":\"A007\",\"revision\":1,\"status\":\"review\",\"quota\":192}\n2. {\"id\":\"A007\",\"revision\":3,\"status\":\"active\",\"quota\":66}\n3. {\"id\":\"A007\",\"revision\":2,\"status\":\"paused\",\"quota\":73}\nHighest rev3 active 66.\n\nA008:\n1. {\"id\":\"A008\",\"revision\":1,\"status\":\"paused\",\"quota\":851}\n2. {\"id\":\"A008\",\"revision\":3,\"status\":\"active\",\"quota\":862}\n3. {\"id\":\"A008\",\"revision\":2,\"status\":\"paused\",\"quota\":722}\nHighest rev3 active 862.\n\nA009:\n1. {\"id\":\"A009\",\"revision\":1,\"status\":\"review\",\"quota\":586}\n2. {\"id\":\"A009\",\"revision\":3,\"status\":\"paused\",\"quota\":81}\n3. {\"id\":\"A009\",\"revision\":2,\"status\":\"paused\",\"quota\":528}\nHighest rev3 paused 81.\n\nA010:\n1. {\"id\":\"A010\",\"revision\":1,\"status\":\"paused\",\"quota\":140}\n2. {\"id\":\"A010\",\"revision\":3,\"status\":\"active\",\"quota\":128}\n3. {\"id\":\"A010\",\"revision\":2,\"status\":\"review\",\"quota\":577}\nHighest rev3 active 128.\n\nA011:\n1. {\"id\":\"A011\",\"revision\":1,\"status\":\"active\",\"quota\":805}\n2. {\"id\":\"A011\",\"revision\":3,\"status\":\"paused\",\"quota\":289}\n3. {\"id\":\"A011\",\"revision\":2,\"status\":\"paused\",\"quota\":121}\nHighest rev3 paused 289.\n\nA012:\n1. {\"id\":\"A012\",\"revision\":1,\"status\":\"review\",\"quota\":384}\n2. {\"id\":\"A012\",\"revision\":3,\"status\":\"review\",\"quota\":732}\n3. {\"id\":\"A012\",\"revision\":2,\"status\":\"active\",\"quota\":300}\nHighest rev3 review 732.\n\nA013:\n1. {\"id\":\"A013\",\"revision\":1,\"status\":\"review\",\"quota\":832}\n2. {\"id\":\"A013\",\"revision\":3,\"status\":\"review\",\"quota\":899}\n3. {\"id\":\"A013\",\"revision\":2,\"status\":\"paused\",\"quota\":390}\nHighest rev3 review 899.\n\nA014:\n1. {\"id\":\"A014\",\"revision\":1,\"status\":\"paused\",\"quota\":896}\n2. {\"id\":\"A014\",\"revision\":3,\"status\":\"paused\",\"quota\":151}\n3. {\"id\":\"A014\",\"revision\":2,\"status\":\"active\",\"quota\":61}\nHighest rev3 paused 151.\n\nA015:\n1. {\"id\":\"A015\",\"revision\":1,\"status\":\"paused\",\"quota\":671}\n2. {\"id\":\"A015\",\"revision\":3,\"status\":\"review\",\"quota\":60}\n3. {\"id\":\"A015\",\"revision\":2,\"status\":\"review\",\"quota\":417}\nHighest rev3 review 60.\n\nYes.\n\nNeed final only JSON. Ensure no markdown. Let's craft compact or pretty? They said return only final JSON object; no Markdown. Pretty JSON is okay. Need no trailing commas. Use exact keys.\n\nLet's produce:\n{\"accounts\":[{\"id\":\"A000\",\"revision\":3,\"status\":\"paused\",\"quota\":369},...],\"total_quota\":6310}\n\nCheck total_quota maybe should be inside object? \"Return one JSON object with accounts sorted by id and total_quota.\" Could mean object has accounts and total_quota. Yes.\n\nLet's ensure sorted by id: A000, A001, ..., A015. Lexicographic same.\n\nLet's final."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794900991.472274,
+    "wall_finished_unix": 1794901039.1965108,
+    "response_s": 47.72415577096399,
+    "first_output_delta_s": 29.90065207798034,
+    "first_content_delta_s": 46.831611457047984,
+    "first_reasoning_delta_s": 29.90065207798034,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 47.72221996507142,
+    "output_chunk_count": 360,
+    "completion_tokens": 3326,
+    "completion_tokens_per_response_second": 69.69217047991413,
+    "generation_span_normalized_tps": 186.57168780354277,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.25655164604540914,
+    "usage": {
+      "prompt_tokens": 65527,
+      "total_tokens": 68853,
+      "completion_tokens": 3326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3037
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 9.238888888888889,
+        "draft_acceptance_rate": 0.5492592592592592,
+        "acceptance_histogram": [
+          40,
+          39,
+          24,
+          28,
+          11,
+          19,
+          11,
+          3,
+          7,
+          7,
+          7,
+          4,
+          14,
+          9,
+          4,
+          133
+        ],
+        "num_spec_steps": 360,
+        "num_accepted_draft_tokens": 2966,
+        "num_draft_tokens": 5400,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 5400
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 9.238888888888889,
+      "draft_acceptance_rate": 0.5492592592592592,
+      "acceptance_histogram": [
+        40,
+        39,
+        24,
+        28,
+        11,
+        19,
+        11,
+        3,
+        7,
+        7,
+        7,
+        4,
+        14,
+        9,
+        4,
+        133
+      ],
+      "num_spec_steps": 360,
+      "num_accepted_draft_tokens": 2966,
+      "num_draft_tokens": 5400,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 5400
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 283,
+    "retokenized_reasoning_tokens": 3037,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
