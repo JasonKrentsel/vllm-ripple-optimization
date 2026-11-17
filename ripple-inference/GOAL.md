@@ -1,6 +1,6 @@
 # Ripple inference optimization goal
 
-Current control state: **resumed by explicit user instruction at2026-11-17 05:50 UTC**. Execute approved steps1–5: meaningful general/code contexts4K,32K,64K,114K atC1/C2; compare width7, width15 and combined prefill; investigate caps under matched conditions; final capacity/features/heldout; persistent pinned deployment and release second experimental pod after evidence preservation. Retain the original07:09:59 UTC deadline and reserve final25minutes for validation/handoff.
+Current control state: **resumed by explicit user instruction at2026-11-17 05:50 UTC**. Execute approved steps1–5: meaningful general/code contexts4K,32K,64K,114K atC1/C2; compare width7, width15 and combined prefill; investigate caps under matched conditions; final capacity/features/heldout; persistent pinned deployment and release second experimental pod after evidence preservation. User: You have time, do not be super set on the schedule. Remove the internal 06:40 cutoff and fixed 25-minute reservation; prioritize complete matched comparisons and validation. The original deadline is retained as a historical planning reference.
 
 Authorized by the user on November 16, 2026. This is the operational prompt for the active goal and its subagents.
 
