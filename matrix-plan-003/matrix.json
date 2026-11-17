@@ -1,0 +1,76 @@
+{
+  "plan_id": "matrix-plan-003",
+  "groups": [
+    {
+      "stage": "general-short-c1",
+      "category": "general",
+      "context": "short",
+      "concurrency": 1,
+      "per_request_output_cap": 8192,
+      "timeout_s": 600
+    },
+    {
+      "stage": "coding-short-c1",
+      "category": "coding",
+      "context": "short",
+      "concurrency": 1,
+      "per_request_output_cap": 8192,
+      "timeout_s": 420
+    },
+    {
+      "stage": "general-short-c2",
+      "category": "general",
+      "context": "short",
+      "concurrency": 2,
+      "per_request_output_cap": 8192,
+      "timeout_s": 900
+    },
+    {
+      "stage": "coding-short-c2",
+      "category": "coding",
+      "context": "short",
+      "concurrency": 2,
+      "per_request_output_cap": 8192,
+      "timeout_s": 600
+    },
+    {
+      "stage": "reasoning-short-c1",
+      "category": "reasoning",
+      "context": "short",
+      "concurrency": 1,
+      "per_request_output_cap": 16384,
+      "timeout_s": 420
+    },
+    {
+      "stage": "reasoning-short-c2",
+      "category": "reasoning",
+      "context": "short",
+      "concurrency": 2,
+      "per_request_output_cap": 16384,
+      "timeout_s": 600
+    },
+    {
+      "stage": "reasoning-32k-c2",
+      "category": "reasoning",
+      "context": "32k",
+      "concurrency": 2,
+      "per_request_output_cap": 16384,
+      "timeout_s": 900
+    },
+    {
+      "stage": "reasoning-128k-c2",
+      "category": "reasoning",
+      "context": "128k",
+      "concurrency": 2,
+      "per_request_output_cap": 16384,
+      "timeout_s": 1200
+    }
+  ],
+  "total_groups_per_configuration": 8,
+  "total_requests_per_configuration": 13,
+  "maximum_completion_tokens_per_configuration": 163840,
+  "natural_eos": true,
+  "forced_length": false,
+  "prepared_seed_note": "Seeds include task,context,repeat,lane but not concurrency; c1 equals c2 lane0. API sampling seed is not sent by frozen harness.",
+  "supersedes_for_new_runs_only": "matrix-plan-002; original capped general trial preserved"
+}

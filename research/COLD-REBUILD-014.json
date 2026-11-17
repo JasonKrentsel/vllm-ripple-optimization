@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "run_id": "cold-vllm-baseline-014",
+  "conclusion": "Fresh offline-restored Python environment and fresh writable serving caches passed startup, four feature checks, strict dual-near-limit capacity, and a naturally completed independently checked reasoning task on the existing SM120 GPU.",
+  "scope": "Rebuild validation, not an engine ranking or proof of universal determinism/performance equivalence.",
+  "source_review_gpu_execution": false,
+  "configuration": {
+    "baseline": "baseline-vllm-dflash-fp8kv-005",
+    "engine_arguments_after_executable_exactly_equal": true,
+    "archived_launch_config_matches_result_config": true,
+    "changed_fields": [
+      "command",
+      "env",
+      "hypothesis",
+      "run_id"
+    ],
+    "old_executable": "/workspace/ripple-opt/venvs/vllm-cu132-2deea9af9/bin/vllm",
+    "new_executable": "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/vllm",
+    "cold_preflight_pass": true,
+    "cold_runtime_roots_previously_absent": true,
+    "launch_receipt_argv": [
+      "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+      "/workspace/ripple-opt/cold-serving-check-001/inputs/serve_guarded.py",
+      "/workspace/ripple-opt/cold-serving-check-001/inputs/config.json"
+    ],
+    "environment_overrides": {
+      "XDG_CACHE_HOME": "/workspace/ripple-opt/cold-serving-check-001/xdg",
+      "VLLM_CACHE_ROOT": "/workspace/ripple-opt/cold-serving-check-001/vllm",
+      "VLLM_ASSETS_CACHE": "/workspace/ripple-opt/cold-serving-check-001/vllm-assets",
+      "TORCHINDUCTOR_CACHE_DIR": "/workspace/ripple-opt/cold-serving-check-001/inductor-initial",
+      "TRITON_CACHE_DIR": "/workspace/ripple-opt/cold-serving-check-001/triton/cache",
+      "TRITON_HOME": "/workspace/ripple-opt/cold-serving-check-001/triton-home",
+      "TRITON_DUMP_DIR": "/workspace/ripple-opt/cold-serving-check-001/triton/dump",
+      "TRITON_OVERRIDE_DIR": "/workspace/ripple-opt/cold-serving-check-001/triton/override",
+      "TORCH_EXTENSIONS_DIR": "/workspace/ripple-opt/cold-serving-check-001/torch-extensions",
+      "FLASHINFER_WORKSPACE_BASE": "/workspace/ripple-opt/cold-serving-check-001/flashinfer-base",
+      "FLASHINFER_CUBIN_DIR": "/workspace/ripple-opt/cold-serving-check-001/flashinfer-cubins",
+      "FLASHINFER_AUTOTUNE_CACHE_DIR": "/workspace/ripple-opt/cold-serving-check-001/flashinfer-autotune",
+      "VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR": "/workspace/ripple-opt/cold-serving-check-001/vllm-flashinfer-autotune",
+      "CUTE_DSL_CACHE_DIR": "/workspace/ripple-opt/cold-serving-check-001/cute-dsl",
+      "CUDA_CACHE_PATH": "/workspace/ripple-opt/cold-serving-check-001/cuda-driver",
+      "HF_HOME": "/workspace/ripple-opt/cold-serving-check-001/huggingface",
+      "HF_HUB_CACHE": "/workspace/ripple-opt/cold-serving-check-001/huggingface/hub",
+      "HF_ASSETS_CACHE": "/workspace/ripple-opt/cold-serving-check-001/huggingface/assets",
+      "HF_XET_CACHE": "/workspace/ripple-opt/cold-serving-check-001/huggingface/xet",
+      "HF_MODULES_CACHE": "/workspace/ripple-opt/cold-serving-check-001/huggingface/modules",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "FLASHINFER_NO_DOWNLOAD": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "VLLM_NO_USAGE_STATS": "1",
+      "TORCHINDUCTOR_FX_GRAPH_REMOTE_CACHE": "0",
+      "TORCHINDUCTOR_AUTOTUNE_REMOTE_CACHE": "0",
+      "TORCHINDUCTOR_BUNDLED_AUTOTUNE_REMOTE_CACHE": "0",
+      "PATH": "/usr/local/cuda/bin:/usr/bin:/bin"
+    }
+  },
+  "offline_package_restore": {
+    "package_count": 199,
+    "package_check_pass": true,
+    "commands_exit_codes": {
+      "create-venv": 0,
+      "sync": 0,
+      "dependency-check": 0,
+      "metadata-check": 0,
+      "freeze": 0
+    },
+    "initially_absent_paths": {
+      "environment": "/workspace/ripple-opt/venvs/vllm-offline-check-001",
+      "cache": "/workspace/ripple-offline-cache-check-001"
+    },
+    "network_controls": {
+      "UV_OFFLINE": "1",
+      "UV_PYTHON_DOWNLOADS": "never",
+      "no_index": true,
+      "os_network_namespace_isolation": false
+    },
+    "remaining_dependencies": [
+      "archived 199 wheel artifacts",
+      "pinned target and draft model/tokenizer files",
+      "compatible OS/Python/system CUDA compiler/toolchain",
+      "host NVIDIA driver and SM120-class GPU"
+    ]
+  },
+  "startup": {
+    "cold014_ready_after_seconds": 987.0950995079475,
+    "subsequent015_warm_ready_after_seconds": 36.215,
+    "warm015_evidence_status": "Reported by primary agent; state not independently read for this report.",
+    "note": "Cold014 compiled from fresh writable caches. Warm015 reused these caches; this is a startup observation, not a controlled timing comparison."
+  },
+  "features": {
+    "mode": "smoke",
+    "checks": [
+      {
+        "name": "plain_stream",
+        "pass": true
+      },
+      {
+        "name": "nested_json_schema",
+        "pass": true
+      },
+      {
+        "name": "schema_enforced_against_conflicting_prompt",
+        "pass": true
+      },
+      {
+        "name": "actual_tool_execution_and_followup",
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "capacity": {
+    "pass": true,
+    "model_context_limit": 131072,
+    "concurrency": 2,
+    "prompt_tokens": [
+      128992,
+      128991
+    ],
+    "completion_tokens": [
+      2048,
+      2048
+    ],
+    "total_tokens": [
+      131040,
+      131039
+    ],
+    "decode_intersection_seconds": 16.857474088668823,
+    "running_samples_inside_decode_intersection": 64,
+    "preemption_counter_deltas": {
+      "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+    },
+    "no_observed_preemptions": true,
+    "retrieval_answers_check": false,
+    "scope": "Capacity stress with required 2048-token output; retrieval-answer check was false and is not part of this capacity pass. Not a long-context quality pass.",
+    "limitations": [
+      "First/last output delimit an interval; a request can pause within it. SSE chunks are not tokens.",
+      "Running gauge correlation plus zero measured preemptions/retractions is supporting evidence, not a complete scheduler trace.",
+      "Legacy no_observed_preemptions means the selected engine interruption signal: vLLM preemption or SGLang retraction. These events are not identical.",
+      "No interruption counter means unverified, not zero. A reset is not a pass.",
+      "Sampled memory does not prove absence of shorter transient peaks."
+    ]
+  },
+  "reasoning": {
+    "task_id": "reasoning_v2_schedule_6jobs",
+    "effective_request_json_equal": true,
+    "old005": {
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 5494,
+        "completion_tokens": 5226,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5186
+        }
+      },
+      "quality": {
+        "status": "pass",
+        "pass": true,
+        "oracle": {
+          "answer": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "expected": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "pass": true,
+          "reason": "Optimal feasible schedule verified independently",
+          "status": "pass"
+        }
+      },
+      "measured_reasoning_interior": {
+        "available": true,
+        "observed_tokens": 5171,
+        "duration_s": 55.45817641192116,
+        "tokens_per_second": 93.24143588119233,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.23954827000852674,
+        "end_s": 55.697724681929685,
+        "first_count": 13,
+        "last_count": 5184,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 5.132072873995639,
+        "fixed_window_tps": 99.95960942008165,
+        "fixed_window_start_s": 0.23954827000852674,
+        "fixed_window_end_s": 5.371621144004166
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 3.9681093394077447,
+        "draft_acceptance_rate": 0.4240156199153921,
+        "acceptance_histogram": [
+          241,
+          250,
+          188,
+          149,
+          115,
+          91,
+          60,
+          223
+        ],
+        "num_spec_steps": 1317,
+        "num_accepted_draft_tokens": 3909,
+        "num_draft_tokens": 9219,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 9219
+      }
+    },
+    "rebuilt014": {
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 5494,
+        "completion_tokens": 5226,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5186
+        }
+      },
+      "quality": {
+        "status": "pass",
+        "pass": true,
+        "oracle": {
+          "answer": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "expected": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "pass": true,
+          "reason": "Optimal feasible schedule verified independently",
+          "status": "pass"
+        }
+      },
+      "measured_reasoning_interior": {
+        "available": true,
+        "observed_tokens": 5171,
+        "duration_s": 55.47190097498242,
+        "tokens_per_second": 93.218366580444,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.24774204206187278,
+        "end_s": 55.71964301704429,
+        "first_count": 13,
+        "last_count": 5184,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 5.171009517973289,
+        "fixed_window_tps": 99.20693400716536,
+        "fixed_window_start_s": 0.24774204206187278,
+        "fixed_window_end_s": 5.418751560035162
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 3.974144486692015,
+        "draft_acceptance_rate": 0.424877783813145,
+        "acceptance_histogram": [
+          232,
+          254,
+          192,
+          150,
+          114,
+          92,
+          60,
+          221
+        ],
+        "num_spec_steps": 1315,
+        "num_accepted_draft_tokens": 3911,
+        "num_draft_tokens": 9205,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 9205
+      }
+    },
+    "text_comparison": {
+      "reasoning_content": {
+        "exact_utf8_bytes_equal": true,
+        "utf8_bytes": 16123,
+        "characters": 16123,
+        "old_sha256": "029e1358363166fd412ebef4d1356494d8e332493cfb7654883ba7c335a47c90",
+        "new_sha256": "029e1358363166fd412ebef4d1356494d8e332493cfb7654883ba7c335a47c90"
+      },
+      "content": {
+        "exact_utf8_bytes_equal": true,
+        "utf8_bytes": 68,
+        "characters": 68,
+        "old_sha256": "441be5e9be217925918e04508dbe5746957d3d9a1c128541cb289f50382d289d",
+        "new_sha256": "441be5e9be217925918e04508dbe5746957d3d9a1c128541cb289f50382d289d"
+      }
+    },
+    "strict_stream_validation_pass014": true,
+    "relative_tps_change_percent": -0.024741468779743148,
+    "ranking_claim": false,
+    "limitations": [
+      "One observation per environment; no performance-equivalence or speed-win claim.",
+      "Interior reasoning metric excludes boundary bursts, prefill, and final answer.",
+      "Whole-request speculative counters do not establish reasoning-phase acceptance."
+    ]
+  },
+  "memory": {
+    "sampled_peak_whole_device_bytes": 67762585600,
+    "decimal_GB": 67.7625856,
+    "ceiling_bytes": 70000000000,
+    "accounting": "max(nvml_used, nvml_total_minus_free)",
+    "gpu_total_bytes": 102641958912,
+    "guard_exit_code": 0,
+    "limitation": "Sampled observations are not an allocator-enforced cap or proof of absent sub-sample transients; actual 72GB hardware remains untested."
+  },
+  "autotune": {
+    "environment_hash": "ed76a4cc5f7b6139",
+    "total_entries": 24,
+    "common_entries": 24,
+    "changed_tactic_count": 8,
+    "changed_M8_M16_tactics": [],
+    "M8_M16_choices": [
+      {
+        "M": 16,
+        "N": 5120,
+        "K": 40960,
+        "tactic": 2,
+        "tactic_description": {
+          "tile": "128x32x64B",
+          "swap_ab": true,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "M": 8,
+        "N": 5120,
+        "K": 40960,
+        "tactic": 6,
+        "tactic_description": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "M": 16,
+        "N": 81920,
+        "K": 5120,
+        "tactic": 4,
+        "tactic_description": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "M": 8,
+        "N": 81920,
+        "K": 5120,
+        "tactic": 4,
+        "tactic_description": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      }
+    ],
+    "changed_choices": [
+      {
+        "M": 1024,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 27,
+        "new_tactic": 24
+      },
+      {
+        "M": 4,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 4,
+        "new_tactic": 0
+      },
+      {
+        "M": 1024,
+        "N": 5120,
+        "K": 40960,
+        "old_tactic": 26,
+        "new_tactic": 27
+      },
+      {
+        "M": 32,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 4,
+        "new_tactic": 0
+      },
+      {
+        "M": 256,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 19,
+        "new_tactic": 23
+      },
+      {
+        "M": 1,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 0,
+        "new_tactic": 4
+      },
+      {
+        "M": 1,
+        "N": 5120,
+        "K": 40960,
+        "old_tactic": 2,
+        "new_tactic": 6
+      },
+      {
+        "M": 64,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 4,
+        "new_tactic": 12
+      }
+    ],
+    "scope": "Stored choices only; does not prove runtime replay, speedup, or baseline-era identity",
+    "identity_explanation": "Installer-generated RECORD text fingerprints changed; exact packages/metadata alone do not fix namespace or retuned choices. See AUTOTUNE-ENV-IDENTITY.md."
+  },
+  "cache_inventory": {
+    "files": 1721,
+    "bytes": 310048301,
+    "per_file_sha256_recorded": true,
+    "timing_source": "Primary agent audit",
+    "limitation": "Generated after014 stopped during early015 startup reusing the same cache root. Per-file hash inventory, not an atomic014-only cache snapshot. Full compiled-cache bytes are not all archived by this inventory.",
+    "preserved_archive": "outputs/ripple-inference/environment/cold014-rebuild-evidence/launch-and-autotune-inputs.tar",
+    "archive_scope": "Exact launcher/guard/config/preflight/receipt and managed autotune manifest/entries are archived."
+  },
+  "source_sha256": {
+    "outputs/ripple-inference/results/baseline-vllm-dflash-fp8kv-005/config.json": "24a106e7be33a01925e7e8d74ff2e337e7094b42cb6dc9fd89a7dca560a9cfd8",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/config.json": "a80df172a6939b95e67990e5d8c23a3aa742ff611826cdad04d87c7d5f61b6f6",
+    "outputs/ripple-inference/results/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/reasoning_v2_schedule_6jobs-short-c1-r0/request_0/response.json": "736d4a3e1807204569dee94304087cf63801c6b501fc3bb860663024db770c6a",
+    "outputs/ripple-inference/results/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/reasoning_v2_schedule_6jobs-short-c1-r0/request_0/request.json": "6906a491e598e5abcef4409352f90dda3c8e8fe3fdd6bf4446a72cb4535b0c16",
+    "outputs/ripple-inference/results/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/summary.json": "328586be4a9b78a83fe7724ebd563943ee498bc2ce76fad79d5ce9c532720dd1",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/natural-reasoning/reasoning_v2_schedule_6jobs-short-c1-r0/request_0/response.json": "b53ee5814ee9bfad8dcc7c0052bbe8c024fa6dd80ee0c69f46e9d4ae60229f35",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/natural-reasoning/reasoning_v2_schedule_6jobs-short-c1-r0/request_0/request.json": "6906a491e598e5abcef4409352f90dda3c8e8fe3fdd6bf4446a72cb4535b0c16",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/natural-reasoning/summary.json": "24939ae2301cc442f1b271fbff5b50903e47fafa9c8a28c8c533464e835a61b3",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/state.json": "5621b5c06d1305ed1e356e9593f31d082dbbe207433c7c892c15d8129a12ce93",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/smoke/summary.json": "7d59046ee60dca2a2b6a7bff9aae2ae89390ecd3170183df8bb0821421d114a7",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/capacity/capacity-evidence.json": "d8c94594925551ba1f67f765d5eb9dce085b25f507a65c6ab24029dc26ae89b7",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/capacity/summary.json": "9eebe41b63da373f9393cd73da08feed43fd894b8802caca1c64c78a886240fe",
+    "outputs/ripple-inference/results/cold-vllm-baseline-014/strict-natural-reasoning.json": "0ebc33714d1e86a643a233727e3012ebf175d472a56cd2dd4989f29773c9ac61",
+    "outputs/ripple-inference/environment/cold014-report.json": "f6819b30e32de79a83c5fed1faf19f78a6ab716dd036008b86b519537fbec1da",
+    "outputs/ripple-inference/environment/cold014-rebuild-evidence/cold-files-manifest.json": "7034936449f8993c55c6734ab29f2567023c4795963fbf66000306fe494a65d5",
+    "outputs/dependency-archives/vllm-2deea9af-001/offline-restore-001/report.json": "34d881b8be5aab56e8587517bae0b4043e4ad0bc005de0837603e41a560e6f73",
+    "outputs/dependency-archives/vllm-2deea9af-001/offline-restore-001/environment-check.json": "a21737942d3f0255dfb6d70f7cbda48de7c6826b901b195efef9d880cded20e7",
+    "outputs/ripple-inference/environment/cold014-rebuild-evidence/launch-and-autotune-inputs.tar": "cb23212195ac8094057ff9d115d3ae00da69514d398eda76eec1386d72d4edc3"
+  }
+}
