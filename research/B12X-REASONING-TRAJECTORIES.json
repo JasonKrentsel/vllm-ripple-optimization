@@ -1,0 +1,1569 @@
+{
+  "runs": {
+    "005": {
+      "run_directory": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005",
+      "label": "Baseline draft7",
+      "configuration": {
+        "run_id": "baseline-vllm-dflash-fp8kv-005",
+        "base_url": "http://127.0.0.1:8000",
+        "memory_limit_bytes": 70000000000,
+        "startup_timeout_seconds": 1200,
+        "max_runtime_seconds": 10800,
+        "hypothesis": "Replay preserved004 configuration with cumulative-token reasoning-only speed harness and matched v2 benchmarks; no serving parameter changes.",
+        "command": [
+          "/workspace/ripple-opt/venvs/vllm-cu132-2deea9af9/bin/vllm",
+          "serve",
+          "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+          "--served-model-name",
+          "ripple",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8000",
+          "--tensor-parallel-size",
+          "1",
+          "--max-model-len",
+          "131072",
+          "--max-num-seqs",
+          "2",
+          "--max-num-batched-tokens",
+          "1024",
+          "--gpu-memory-utilization",
+          "0.655",
+          "--kv-cache-dtype",
+          "fp8_e4m3",
+          "--enable-prefix-caching",
+          "--enable-hybrid-kv-cache-manager",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser",
+          "ripple",
+          "--reasoning-parser",
+          "ripple",
+          "--compilation-config",
+          "{\"cudagraph_capture_sizes\":[1,2,8,16]}",
+          "--speculative-config",
+          "{\"method\":\"dflash\",\"model\":\"/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2\",\"num_speculative_tokens\":7,\"kv_cache_dtype\":\"bfloat16\"}",
+          "--per-request-spec-decode-metrics",
+          "summary"
+        ]
+      },
+      "benchmark_args": {
+        "engine": "vllm",
+        "base_url": "http://127.0.0.1:8000",
+        "model": "ripple",
+        "api_key_env": "VLLM_API_KEY",
+        "tokenizer": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "output": "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1",
+        "categories": [
+          "reasoning"
+        ],
+        "contexts": [
+          "short"
+        ],
+        "concurrencies": [
+          1
+        ],
+        "repeats": 1,
+        "max_cases": 2,
+        "max_output_tokens": null,
+        "window_tokens": 512,
+        "min_reasoning_tokens": 1024,
+        "timeout": 1800,
+        "force_length": false,
+        "prepare_only": false,
+        "prepared": "/workspace/ripple-opt/runs/baseline-sglang-dflash-fp8kv-003/reasoning-v2-speed-c1/prepared-cases.json",
+        "reasoning_tasks": "/workspace/ripple-opt/reasoning-cases-v2/tasks.json",
+        "reasoning_oracle": "/workspace/ripple-opt/reasoning-cases-v2/oracle.py",
+        "code_tasks": "/workspace/ripple-opt/bench-expanded/tasks.json",
+        "server_manifest": "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/inputs-manifest.json",
+        "cache_label": "new-moderate-cases",
+        "gpu_index": 0,
+        "memory_limit_bytes": 70000000000
+      },
+      "benchmark_input_sha256": {
+        "/workspace/ripple-opt/bench-v2/capacity_evidence.py": "f021bf2f86065029369f521d57d1ec4fa16efeebc205ca46a8e79b19fb20a87f",
+        "/workspace/ripple-opt/bench-v2/compare_runs.py": "c34799f993b5ee2e5c02e7e8d3eef133c13cf1ac49a66705fe4c54799aae1f7c",
+        "/workspace/ripple-opt/bench-v2/engine_metrics.py": "dcfa19ab2014f21159f86c31b46087b339310e4a657565bd52321e37fa7e21d2",
+        "/workspace/ripple-opt/bench-v2/fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041",
+        "/workspace/ripple-opt/bench-v2/long_context.py": "11cf86bbf9aea29bba309e0d7c1f186877a3daa86c5e65fbe88eb9968726eb7b",
+        "/workspace/ripple-opt/bench-v2/ripple_bench.py": "69eeba52ed1f29f41f70ed99a33a7d930c46557a177c9979cd1cd3d09d520880",
+        "/workspace/ripple-opt/bench-v2/telemetry.py": "03c55be5208ca70f1b1429ad1a03166a921a420ad4bd45e66b8ff8c636f8cce3",
+        "/workspace/ripple-opt/bench-v2/test_engine_metrics.py": "79a6b8217d078b17ca533d6ba125ea720b96971cd6281d983d56b81cace0300a",
+        "/workspace/ripple-opt/bench-v2/test_harness.py": "c8e240653f061ec1769d91e2ee08f30cb2b8bf66b758cc19adea27a431526051",
+        "/workspace/ripple-opt/bench-v2/test_long_context_shapes.py": "3bab140f51396cbf7f1932dc0e0c6588208c62c92e0d301dbe34eafa3fd9db3d",
+        "/workspace/ripple-opt/bench-v2/tool_worker.py": "926c0005ddb10a973a47c73623e9eb67b925aaa1d107dfc35322d18918012959",
+        "/workspace/ripple-opt/speed-bench/analyze_archived.py": "ab664295fa32c30d2934d5598580d1e3583ef144d8bd4ecd3448d02450d096bc",
+        "/workspace/ripple-opt/speed-bench/run_speed.py": "889a09872cbff2a0d93224445a0a9151381cf718579951452722dcea28471eb9",
+        "/workspace/ripple-opt/speed-bench/stream_speed.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+        "/workspace/ripple-opt/speed-bench/test_speed.py": "c5bc6f1dd6756baba02d1cb2970b3be19c375536064ffa10ee30107dc6bce536",
+        "/workspace/ripple-opt/speed-bench/workloads.py": "388c5a1ecc18446cdb157fde72b34aa29ddd94fcbc5e0847d7bc4e3085016570",
+        "/workspace/ripple-opt/reasoning-cases-v2/tasks.json": "35ffc6732a5dfd8e7b8b8d10beae250a04b0759b0753cd8a1818ec65ecc0b5a7",
+        "/workspace/ripple-opt/reasoning-cases-v2/oracle.py": "3b77a22b9b9f68ec1f62e48067e2ad06eb9f06d326173f3b3740a8514ffcd2e9",
+        "/workspace/ripple-opt/bench-expanded/tasks.json": "39075598ea7738ceb92e006e855fdd10d9cb868ff5b933f05185d6d58dd86163",
+        "/workspace/ripple-opt/runs/baseline-sglang-dflash-fp8kv-003/reasoning-v2-speed-c1/prepared-cases.json": "c775aea4a76027f82e3a2dc70f59718e3781ae6f0a838a6de834cb6e556a32df",
+        "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/inputs-manifest.json": "d97f3bdf3eee14c8f2012c1469ff7873d958ee0fd1275ac2999524ca1a9c7c8c",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+      },
+      "speed_run_memory_gate_pass": true,
+      "speed_run_sampled_peak_bytes": 67664019456
+    },
+    "009": {
+      "run_directory": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009",
+      "label": "Draft15",
+      "configuration": {
+        "run_id": "candidate-vllm-dflash15-fp8kv-009",
+        "base_url": "http://127.0.0.1:8000",
+        "memory_limit_bytes": 70000000000,
+        "startup_timeout_seconds": 1200,
+        "max_runtime_seconds": 10800,
+        "hypothesis": "Increase DFlash draft tokens7 to15 and capture32 to amortize target verification. Otherwise baseline005 settings unchanged; requires feature, capacity and speed validation.",
+        "command": [
+          "/workspace/ripple-opt/venvs/vllm-cu132-2deea9af9/bin/vllm",
+          "serve",
+          "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+          "--served-model-name",
+          "ripple",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8000",
+          "--tensor-parallel-size",
+          "1",
+          "--max-model-len",
+          "131072",
+          "--max-num-seqs",
+          "2",
+          "--max-num-batched-tokens",
+          "1024",
+          "--gpu-memory-utilization",
+          "0.655",
+          "--kv-cache-dtype",
+          "fp8_e4m3",
+          "--enable-prefix-caching",
+          "--enable-hybrid-kv-cache-manager",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser",
+          "ripple",
+          "--reasoning-parser",
+          "ripple",
+          "--compilation-config",
+          "{\"cudagraph_capture_sizes\":[1,2,8,16,32]}",
+          "--speculative-config",
+          "{\"method\":\"dflash\",\"model\":\"/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2\",\"num_speculative_tokens\":15,\"kv_cache_dtype\":\"bfloat16\"}",
+          "--per-request-spec-decode-metrics",
+          "summary"
+        ]
+      },
+      "benchmark_args": {
+        "engine": "vllm",
+        "base_url": "http://127.0.0.1:8000",
+        "model": "ripple",
+        "api_key_env": "VLLM_API_KEY",
+        "tokenizer": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "output": "/workspace/ripple-opt/runs/candidate-vllm-dflash15-fp8kv-009/reasoning-v2-speed-c1",
+        "categories": [
+          "reasoning"
+        ],
+        "contexts": [
+          "short"
+        ],
+        "concurrencies": [
+          1
+        ],
+        "repeats": 1,
+        "max_cases": 2,
+        "max_output_tokens": null,
+        "window_tokens": 512,
+        "min_reasoning_tokens": 1024,
+        "timeout": 1800,
+        "force_length": false,
+        "prepare_only": false,
+        "prepared": "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/prepared-cases.json",
+        "reasoning_tasks": "/workspace/ripple-opt/reasoning-cases-v2/tasks.json",
+        "reasoning_oracle": "/workspace/ripple-opt/reasoning-cases-v2/oracle.py",
+        "code_tasks": "/workspace/ripple-opt/bench-expanded/tasks.json",
+        "server_manifest": "/workspace/ripple-opt/runs/candidate-vllm-dflash15-fp8kv-009/inputs-manifest.json",
+        "cache_label": "new-moderate-cases",
+        "gpu_index": 0,
+        "memory_limit_bytes": 70000000000
+      },
+      "benchmark_input_sha256": {
+        "/workspace/ripple-opt/bench-v2/capacity_evidence.py": "f021bf2f86065029369f521d57d1ec4fa16efeebc205ca46a8e79b19fb20a87f",
+        "/workspace/ripple-opt/bench-v2/compare_runs.py": "c34799f993b5ee2e5c02e7e8d3eef133c13cf1ac49a66705fe4c54799aae1f7c",
+        "/workspace/ripple-opt/bench-v2/engine_metrics.py": "dcfa19ab2014f21159f86c31b46087b339310e4a657565bd52321e37fa7e21d2",
+        "/workspace/ripple-opt/bench-v2/fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041",
+        "/workspace/ripple-opt/bench-v2/long_context.py": "11cf86bbf9aea29bba309e0d7c1f186877a3daa86c5e65fbe88eb9968726eb7b",
+        "/workspace/ripple-opt/bench-v2/ripple_bench.py": "69eeba52ed1f29f41f70ed99a33a7d930c46557a177c9979cd1cd3d09d520880",
+        "/workspace/ripple-opt/bench-v2/telemetry.py": "03c55be5208ca70f1b1429ad1a03166a921a420ad4bd45e66b8ff8c636f8cce3",
+        "/workspace/ripple-opt/bench-v2/test_engine_metrics.py": "79a6b8217d078b17ca533d6ba125ea720b96971cd6281d983d56b81cace0300a",
+        "/workspace/ripple-opt/bench-v2/test_harness.py": "c8e240653f061ec1769d91e2ee08f30cb2b8bf66b758cc19adea27a431526051",
+        "/workspace/ripple-opt/bench-v2/test_long_context_shapes.py": "3bab140f51396cbf7f1932dc0e0c6588208c62c92e0d301dbe34eafa3fd9db3d",
+        "/workspace/ripple-opt/bench-v2/tool_worker.py": "926c0005ddb10a973a47c73623e9eb67b925aaa1d107dfc35322d18918012959",
+        "/workspace/ripple-opt/speed-bench/analyze_archived.py": "ab664295fa32c30d2934d5598580d1e3583ef144d8bd4ecd3448d02450d096bc",
+        "/workspace/ripple-opt/speed-bench/run_speed.py": "889a09872cbff2a0d93224445a0a9151381cf718579951452722dcea28471eb9",
+        "/workspace/ripple-opt/speed-bench/stream_speed.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+        "/workspace/ripple-opt/speed-bench/test_speed.py": "c5bc6f1dd6756baba02d1cb2970b3be19c375536064ffa10ee30107dc6bce536",
+        "/workspace/ripple-opt/speed-bench/workloads.py": "388c5a1ecc18446cdb157fde72b34aa29ddd94fcbc5e0847d7bc4e3085016570",
+        "/workspace/ripple-opt/reasoning-cases-v2/tasks.json": "35ffc6732a5dfd8e7b8b8d10beae250a04b0759b0753cd8a1818ec65ecc0b5a7",
+        "/workspace/ripple-opt/reasoning-cases-v2/oracle.py": "3b77a22b9b9f68ec1f62e48067e2ad06eb9f06d326173f3b3740a8514ffcd2e9",
+        "/workspace/ripple-opt/bench-expanded/tasks.json": "39075598ea7738ceb92e006e855fdd10d9cb868ff5b933f05185d6d58dd86163",
+        "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/prepared-cases.json": "c775aea4a76027f82e3a2dc70f59718e3781ae6f0a838a6de834cb6e556a32df",
+        "/workspace/ripple-opt/runs/candidate-vllm-dflash15-fp8kv-009/inputs-manifest.json": "227c18310b8865c714c970698c862b13bae8bd33659dbc4fcbc9adf64381b16a",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+      },
+      "speed_run_memory_gate_pass": true,
+      "speed_run_sampled_peak_bytes": 68344938496
+    },
+    "010": {
+      "run_directory": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010",
+      "label": "FlashInfer B12x",
+      "configuration": {
+        "run_id": "candidate-vllm-b12x-fp8kv-010",
+        "base_url": "http://127.0.0.1:8000",
+        "memory_limit_bytes": 70000000000,
+        "startup_timeout_seconds": 1200,
+        "max_runtime_seconds": 10800,
+        "hypothesis": "Replace only NVFP4 MLP GEMM backend with FlashInfer B12x, motivated by48.3percent of measured kernel duration in node008. Retain baseline005 draft7, FP8 projection defaults and all other serving settings.",
+        "command": [
+          "/workspace/ripple-opt/venvs/vllm-cu132-2deea9af9/bin/vllm",
+          "serve",
+          "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+          "--served-model-name",
+          "ripple",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8000",
+          "--tensor-parallel-size",
+          "1",
+          "--max-model-len",
+          "131072",
+          "--max-num-seqs",
+          "2",
+          "--max-num-batched-tokens",
+          "1024",
+          "--gpu-memory-utilization",
+          "0.655",
+          "--kv-cache-dtype",
+          "fp8_e4m3",
+          "--enable-prefix-caching",
+          "--enable-hybrid-kv-cache-manager",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser",
+          "ripple",
+          "--reasoning-parser",
+          "ripple",
+          "--compilation-config",
+          "{\"cudagraph_capture_sizes\":[1,2,8,16]}",
+          "--speculative-config",
+          "{\"method\":\"dflash\",\"model\":\"/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2\",\"num_speculative_tokens\":7,\"kv_cache_dtype\":\"bfloat16\"}",
+          "--per-request-spec-decode-metrics",
+          "summary",
+          "--kernel-config",
+          "{\"linear_backend_per_quant\":{\"nvfp4_w4a4\":\"flashinfer_b12x\"}}"
+        ]
+      },
+      "benchmark_args": {
+        "engine": "vllm",
+        "base_url": "http://127.0.0.1:8000",
+        "model": "ripple",
+        "api_key_env": "VLLM_API_KEY",
+        "tokenizer": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "output": "/workspace/ripple-opt/runs/candidate-vllm-b12x-fp8kv-010/reasoning-v2-speed-c1",
+        "categories": [
+          "reasoning"
+        ],
+        "contexts": [
+          "short"
+        ],
+        "concurrencies": [
+          1
+        ],
+        "repeats": 1,
+        "max_cases": 2,
+        "max_output_tokens": null,
+        "window_tokens": 512,
+        "min_reasoning_tokens": 1024,
+        "timeout": 1800,
+        "force_length": false,
+        "prepare_only": false,
+        "prepared": "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/prepared-cases.json",
+        "reasoning_tasks": "/workspace/ripple-opt/reasoning-cases-v2/tasks.json",
+        "reasoning_oracle": "/workspace/ripple-opt/reasoning-cases-v2/oracle.py",
+        "code_tasks": "/workspace/ripple-opt/bench-expanded/tasks.json",
+        "server_manifest": "/workspace/ripple-opt/runs/candidate-vllm-b12x-fp8kv-010/inputs-manifest.json",
+        "cache_label": "new-moderate-cases",
+        "gpu_index": 0,
+        "memory_limit_bytes": 70000000000
+      },
+      "benchmark_input_sha256": {
+        "/workspace/ripple-opt/bench-v2/capacity_evidence.py": "f021bf2f86065029369f521d57d1ec4fa16efeebc205ca46a8e79b19fb20a87f",
+        "/workspace/ripple-opt/bench-v2/compare_runs.py": "c34799f993b5ee2e5c02e7e8d3eef133c13cf1ac49a66705fe4c54799aae1f7c",
+        "/workspace/ripple-opt/bench-v2/engine_metrics.py": "dcfa19ab2014f21159f86c31b46087b339310e4a657565bd52321e37fa7e21d2",
+        "/workspace/ripple-opt/bench-v2/fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041",
+        "/workspace/ripple-opt/bench-v2/long_context.py": "11cf86bbf9aea29bba309e0d7c1f186877a3daa86c5e65fbe88eb9968726eb7b",
+        "/workspace/ripple-opt/bench-v2/ripple_bench.py": "69eeba52ed1f29f41f70ed99a33a7d930c46557a177c9979cd1cd3d09d520880",
+        "/workspace/ripple-opt/bench-v2/telemetry.py": "03c55be5208ca70f1b1429ad1a03166a921a420ad4bd45e66b8ff8c636f8cce3",
+        "/workspace/ripple-opt/bench-v2/test_engine_metrics.py": "79a6b8217d078b17ca533d6ba125ea720b96971cd6281d983d56b81cace0300a",
+        "/workspace/ripple-opt/bench-v2/test_harness.py": "c8e240653f061ec1769d91e2ee08f30cb2b8bf66b758cc19adea27a431526051",
+        "/workspace/ripple-opt/bench-v2/test_long_context_shapes.py": "3bab140f51396cbf7f1932dc0e0c6588208c62c92e0d301dbe34eafa3fd9db3d",
+        "/workspace/ripple-opt/bench-v2/tool_worker.py": "926c0005ddb10a973a47c73623e9eb67b925aaa1d107dfc35322d18918012959",
+        "/workspace/ripple-opt/speed-bench/analyze_archived.py": "ab664295fa32c30d2934d5598580d1e3583ef144d8bd4ecd3448d02450d096bc",
+        "/workspace/ripple-opt/speed-bench/run_speed.py": "889a09872cbff2a0d93224445a0a9151381cf718579951452722dcea28471eb9",
+        "/workspace/ripple-opt/speed-bench/stream_speed.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+        "/workspace/ripple-opt/speed-bench/test_speed.py": "c5bc6f1dd6756baba02d1cb2970b3be19c375536064ffa10ee30107dc6bce536",
+        "/workspace/ripple-opt/speed-bench/workloads.py": "388c5a1ecc18446cdb157fde72b34aa29ddd94fcbc5e0847d7bc4e3085016570",
+        "/workspace/ripple-opt/reasoning-cases-v2/tasks.json": "35ffc6732a5dfd8e7b8b8d10beae250a04b0759b0753cd8a1818ec65ecc0b5a7",
+        "/workspace/ripple-opt/reasoning-cases-v2/oracle.py": "3b77a22b9b9f68ec1f62e48067e2ad06eb9f06d326173f3b3740a8514ffcd2e9",
+        "/workspace/ripple-opt/bench-expanded/tasks.json": "39075598ea7738ceb92e006e855fdd10d9cb868ff5b933f05185d6d58dd86163",
+        "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/prepared-cases.json": "c775aea4a76027f82e3a2dc70f59718e3781ae6f0a838a6de834cb6e556a32df",
+        "/workspace/ripple-opt/runs/candidate-vllm-b12x-fp8kv-010/inputs-manifest.json": "e4d4cf1cbdd14b93c3e04fc707d394b4d188b9bdf910d5746bf2e5c8b0136c05",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+      },
+      "speed_run_memory_gate_pass": true,
+      "speed_run_sampled_peak_bytes": 67330572288
+    },
+    "011": {
+      "run_directory": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011",
+      "label": "Native B12x",
+      "configuration": {
+        "run_id": "candidate-vllm-native-b12x-fp8kv-011",
+        "base_url": "http://127.0.0.1:8000",
+        "memory_limit_bytes": 70000000000,
+        "startup_timeout_seconds": 1200,
+        "max_runtime_seconds": 10800,
+        "hypothesis": "Use native bundled B12x NVFP4 W4A4 GEMM only; retain baseline005 FP8 projections, draft7 and all capacity settings. Distinct implementation from FlashInfer B12x010.",
+        "command": [
+          "/workspace/ripple-opt/venvs/vllm-cu132-2deea9af9/bin/vllm",
+          "serve",
+          "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+          "--served-model-name",
+          "ripple",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8000",
+          "--tensor-parallel-size",
+          "1",
+          "--max-model-len",
+          "131072",
+          "--max-num-seqs",
+          "2",
+          "--max-num-batched-tokens",
+          "1024",
+          "--gpu-memory-utilization",
+          "0.655",
+          "--kv-cache-dtype",
+          "fp8_e4m3",
+          "--enable-prefix-caching",
+          "--enable-hybrid-kv-cache-manager",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser",
+          "ripple",
+          "--reasoning-parser",
+          "ripple",
+          "--compilation-config",
+          "{\"cudagraph_capture_sizes\":[1,2,8,16]}",
+          "--speculative-config",
+          "{\"method\":\"dflash\",\"model\":\"/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2\",\"num_speculative_tokens\":7,\"kv_cache_dtype\":\"bfloat16\"}",
+          "--per-request-spec-decode-metrics",
+          "summary",
+          "--kernel-config",
+          "{\"linear_backend_per_quant\":{\"nvfp4_w4a4\":\"b12x\"}}"
+        ]
+      },
+      "benchmark_args": {
+        "engine": "vllm",
+        "base_url": "http://127.0.0.1:8000",
+        "model": "ripple",
+        "api_key_env": "VLLM_API_KEY",
+        "tokenizer": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "output": "/workspace/ripple-opt/runs/candidate-vllm-native-b12x-fp8kv-011/reasoning-v2-speed-c1",
+        "categories": [
+          "reasoning"
+        ],
+        "contexts": [
+          "short"
+        ],
+        "concurrencies": [
+          1
+        ],
+        "repeats": 1,
+        "max_cases": 2,
+        "max_output_tokens": null,
+        "window_tokens": 512,
+        "min_reasoning_tokens": 1024,
+        "timeout": 1800,
+        "force_length": false,
+        "prepare_only": false,
+        "prepared": "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/prepared-cases.json",
+        "reasoning_tasks": "/workspace/ripple-opt/reasoning-cases-v2/tasks.json",
+        "reasoning_oracle": "/workspace/ripple-opt/reasoning-cases-v2/oracle.py",
+        "code_tasks": "/workspace/ripple-opt/bench-expanded/tasks.json",
+        "server_manifest": "/workspace/ripple-opt/runs/candidate-vllm-native-b12x-fp8kv-011/inputs-manifest.json",
+        "cache_label": "new-moderate-cases",
+        "gpu_index": 0,
+        "memory_limit_bytes": 70000000000
+      },
+      "benchmark_input_sha256": {
+        "/workspace/ripple-opt/bench-v2/capacity_evidence.py": "f021bf2f86065029369f521d57d1ec4fa16efeebc205ca46a8e79b19fb20a87f",
+        "/workspace/ripple-opt/bench-v2/compare_runs.py": "c34799f993b5ee2e5c02e7e8d3eef133c13cf1ac49a66705fe4c54799aae1f7c",
+        "/workspace/ripple-opt/bench-v2/engine_metrics.py": "dcfa19ab2014f21159f86c31b46087b339310e4a657565bd52321e37fa7e21d2",
+        "/workspace/ripple-opt/bench-v2/fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041",
+        "/workspace/ripple-opt/bench-v2/long_context.py": "11cf86bbf9aea29bba309e0d7c1f186877a3daa86c5e65fbe88eb9968726eb7b",
+        "/workspace/ripple-opt/bench-v2/ripple_bench.py": "69eeba52ed1f29f41f70ed99a33a7d930c46557a177c9979cd1cd3d09d520880",
+        "/workspace/ripple-opt/bench-v2/telemetry.py": "03c55be5208ca70f1b1429ad1a03166a921a420ad4bd45e66b8ff8c636f8cce3",
+        "/workspace/ripple-opt/bench-v2/test_engine_metrics.py": "79a6b8217d078b17ca533d6ba125ea720b96971cd6281d983d56b81cace0300a",
+        "/workspace/ripple-opt/bench-v2/test_harness.py": "c8e240653f061ec1769d91e2ee08f30cb2b8bf66b758cc19adea27a431526051",
+        "/workspace/ripple-opt/bench-v2/test_long_context_shapes.py": "3bab140f51396cbf7f1932dc0e0c6588208c62c92e0d301dbe34eafa3fd9db3d",
+        "/workspace/ripple-opt/bench-v2/tool_worker.py": "926c0005ddb10a973a47c73623e9eb67b925aaa1d107dfc35322d18918012959",
+        "/workspace/ripple-opt/speed-bench/analyze_archived.py": "ab664295fa32c30d2934d5598580d1e3583ef144d8bd4ecd3448d02450d096bc",
+        "/workspace/ripple-opt/speed-bench/run_speed.py": "889a09872cbff2a0d93224445a0a9151381cf718579951452722dcea28471eb9",
+        "/workspace/ripple-opt/speed-bench/stream_speed.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+        "/workspace/ripple-opt/speed-bench/test_speed.py": "c5bc6f1dd6756baba02d1cb2970b3be19c375536064ffa10ee30107dc6bce536",
+        "/workspace/ripple-opt/speed-bench/workloads.py": "388c5a1ecc18446cdb157fde72b34aa29ddd94fcbc5e0847d7bc4e3085016570",
+        "/workspace/ripple-opt/reasoning-cases-v2/tasks.json": "35ffc6732a5dfd8e7b8b8d10beae250a04b0759b0753cd8a1818ec65ecc0b5a7",
+        "/workspace/ripple-opt/reasoning-cases-v2/oracle.py": "3b77a22b9b9f68ec1f62e48067e2ad06eb9f06d326173f3b3740a8514ffcd2e9",
+        "/workspace/ripple-opt/bench-expanded/tasks.json": "39075598ea7738ceb92e006e855fdd10d9cb868ff5b933f05185d6d58dd86163",
+        "/workspace/ripple-opt/runs/baseline-vllm-dflash-fp8kv-005/reasoning-v2-speed-c1/prepared-cases.json": "c775aea4a76027f82e3a2dc70f59718e3781ae6f0a838a6de834cb6e556a32df",
+        "/workspace/ripple-opt/runs/candidate-vllm-native-b12x-fp8kv-011/inputs-manifest.json": "74f87affecd214614b9d0ccb7a6e4c93fd64f4bccb660f31dbfbeccdeec2cfbc",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+      },
+      "speed_run_memory_gate_pass": true,
+      "speed_run_sampled_peak_bytes": 67351543808
+    }
+  },
+  "cases": [
+    {
+      "run": "005",
+      "label": "Baseline draft7",
+      "task_id": "reasoning_v2_assignment_6x6",
+      "quality": {
+        "status": "inconclusive",
+        "pass": false,
+        "reason": "Natural output exhausted its cap"
+      },
+      "finish_reason": "length",
+      "completion_tokens": 16384,
+      "usage": {
+        "prompt_tokens": 308,
+        "total_tokens": 16692,
+        "completion_tokens": 16384,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16381
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 16373,
+        "duration_s": 145.73497088102158,
+        "tokens_per_second": 112.34777693383533,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.26016812992747873,
+        "end_s": 145.99513901094906,
+        "first_count": 8,
+        "last_count": 16381,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 4.917931871023029,
+        "fixed_window_tps": 104.31214043908372,
+        "fixed_window_start_s": 0.26016812992747873,
+        "fixed_window_end_s": 5.178100000950508
+      },
+      "response_s": 146.03736779501196,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 16378,
+        "duration_s": 145.8181898490293,
+        "tokens_per_second": 112.31794892637689,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.21825764200184494,
+        "end_s": 146.03644749103114,
+        "first_count": 6,
+        "last_count": 16384,
+        "fixed_window_actual_tokens": 512,
+        "fixed_window_s": 4.917528887977824,
+        "fixed_window_tps": 104.11733447092034,
+        "fixed_window_start_s": 0.21825764200184494,
+        "fixed_window_end_s": 5.135786529979669
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 4.804398826979472,
+        "draft_acceptance_rate": 0.5434855467113532,
+        "acceptance_histogram": [
+          500,
+          447,
+          395,
+          344,
+          252,
+          211,
+          186,
+          1075
+        ],
+        "num_spec_steps": 3410,
+        "num_accepted_draft_tokens": 12973,
+        "num_draft_tokens": 23870,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 23870
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 23.35018804766811,
+      "whole_request_wall_ms_per_verification_round": 42.826207564519635,
+      "whole_request_completion_tokens_per_verification_round": 4.804692082111437,
+      "whole_request_completion_tokens_per_wall_second": 112.19046362844408,
+      "whole_request_bonus_plus_accepted_minus_completion": -1,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "8b177dd39332b0e8e0a07db63d2fc73c660805ab087487faa6dfe7fd73718223",
+        "reasoning_utf8_sha256": "b69b1e1a0251e162239cf69ee627e5678885985440a9e724ac01c9a9e650043c",
+        "content_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reasoning_is_null": false,
+        "content_is_null": true,
+        "reasoning_characters": 49680,
+        "final_characters": 0,
+        "request_payload_sha256": "5995fceec84f618aa90ea579643530beb288c4ecef0ef6e01ff02458420bfa03"
+      },
+      "operating_state": null
+    },
+    {
+      "run": "005",
+      "label": "Baseline draft7",
+      "task_id": "reasoning_v2_schedule_6jobs",
+      "quality": {
+        "status": "pass",
+        "pass": true,
+        "oracle": {
+          "answer": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "expected": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "pass": true,
+          "reason": "Optimal feasible schedule verified independently",
+          "status": "pass"
+        }
+      },
+      "finish_reason": "stop",
+      "completion_tokens": 5226,
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 5494,
+        "completion_tokens": 5226,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5186
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 5171,
+        "duration_s": 55.45817641192116,
+        "tokens_per_second": 93.24143588119233,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.23954827000852674,
+        "end_s": 55.697724681929685,
+        "first_count": 13,
+        "last_count": 5184,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 5.132072873995639,
+        "fixed_window_tps": 99.95960942008165,
+        "fixed_window_start_s": 0.23954827000852674,
+        "fixed_window_end_s": 5.371621144004166
+      },
+      "response_s": 55.957284891977906,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 5217,
+        "duration_s": 55.75813061802182,
+        "tokens_per_second": 93.56482977773632,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.19791134598199278,
+        "end_s": 55.956041964003816,
+        "first_count": 9,
+        "last_count": 5226,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 5.089561996050179,
+        "fixed_window_tps": 100.7945281731749,
+        "fixed_window_start_s": 0.19791134598199278,
+        "fixed_window_end_s": 5.287473342032172
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 3.9681093394077447,
+        "draft_acceptance_rate": 0.4240156199153921,
+        "acceptance_histogram": [
+          241,
+          250,
+          188,
+          149,
+          115,
+          91,
+          60,
+          223
+        ],
+        "num_spec_steps": 1317,
+        "num_accepted_draft_tokens": 3909,
+        "num_draft_tokens": 9219,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 9219
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 23.535809547271413,
+      "whole_request_wall_ms_per_verification_round": 42.4884471465284,
+      "whole_request_completion_tokens_per_verification_round": 3.9681093394077447,
+      "whole_request_completion_tokens_per_wall_second": 93.39266567504966,
+      "whole_request_bonus_plus_accepted_minus_completion": 0,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "f7cc4201930b721dd069142e5aa9c315f5d85591ca5ea235514f753ef31e7d55",
+        "reasoning_utf8_sha256": "029e1358363166fd412ebef4d1356494d8e332493cfb7654883ba7c335a47c90",
+        "content_utf8_sha256": "441be5e9be217925918e04508dbe5746957d3d9a1c128541cb289f50382d289d",
+        "reasoning_is_null": false,
+        "content_is_null": false,
+        "reasoning_characters": 16123,
+        "final_characters": 68,
+        "request_payload_sha256": "f2e02c9256c010c3e434ef68db80d0d105715ed5c8291df1d05acd1fceb08955"
+      },
+      "operating_state": null
+    },
+    {
+      "run": "009",
+      "label": "Draft15",
+      "task_id": "reasoning_v2_assignment_6x6",
+      "quality": {
+        "status": "inconclusive",
+        "pass": false,
+        "reason": "Natural output exhausted its cap"
+      },
+      "finish_reason": "length",
+      "completion_tokens": 16384,
+      "usage": {
+        "prompt_tokens": 308,
+        "total_tokens": 16692,
+        "completion_tokens": 16384,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16381
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 16371,
+        "duration_s": 123.7941262909444,
+        "tokens_per_second": 132.24375413034073,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.2846672229934484,
+        "end_s": 124.07879351393785,
+        "first_count": 8,
+        "last_count": 16379,
+        "fixed_window_actual_tokens": 523,
+        "fixed_window_s": 3.8160311499377713,
+        "fixed_window_tps": 137.05338857323758,
+        "fixed_window_start_s": 0.2846672229934484,
+        "fixed_window_end_s": 4.10069837293122
+      },
+      "response_s": 124.12689071299974,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 16378,
+        "duration_s": 123.8843216940295,
+        "tokens_per_second": 132.20397687167,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.24135390995070338,
+        "end_s": 124.1256756039802,
+        "first_count": 6,
+        "last_count": 16384,
+        "fixed_window_actual_tokens": 525,
+        "fixed_window_s": 3.8593444629805163,
+        "fixed_window_tps": 136.03346501870683,
+        "fixed_window_start_s": 0.24135390995070338,
+        "fixed_window_end_s": 4.10069837293122
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 5.809929078014185,
+        "draft_acceptance_rate": 0.32066193853427893,
+        "acceptance_histogram": [
+          502,
+          415,
+          355,
+          252,
+          214,
+          144,
+          135,
+          114,
+          98,
+          68,
+          59,
+          53,
+          34,
+          50,
+          33,
+          294
+        ],
+        "num_spec_steps": 2820,
+        "num_accepted_draft_tokens": 13564,
+        "num_draft_tokens": 42300,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 42300
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 22.71868717408115,
+      "whole_request_wall_ms_per_verification_round": 44.01662791241125,
+      "whole_request_completion_tokens_per_verification_round": 5.809929078014185,
+      "whole_request_completion_tokens_per_wall_second": 131.993961227002,
+      "whole_request_bonus_plus_accepted_minus_completion": 0,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "63f80733e057d722d2f706db777870df28342cd4e332c877141d123becca8c83",
+        "reasoning_utf8_sha256": "78e5d9a49a556250564bced8c49bbe550aa2adba39134653fa34cbf9c4cb1da6",
+        "content_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reasoning_is_null": false,
+        "content_is_null": true,
+        "reasoning_characters": 44038,
+        "final_characters": 0,
+        "request_payload_sha256": "5995fceec84f618aa90ea579643530beb288c4ecef0ef6e01ff02458420bfa03"
+      },
+      "operating_state": null
+    },
+    {
+      "run": "009",
+      "label": "Draft15",
+      "task_id": "reasoning_v2_schedule_6jobs",
+      "quality": {
+        "status": "pass",
+        "pass": true,
+        "oracle": {
+          "answer": {
+            "makespan": 12,
+            "start_times": {
+              "A": 2,
+              "B": 1,
+              "C": 0,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "expected": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "pass": true,
+          "reason": "Optimal feasible schedule verified independently",
+          "status": "pass"
+        }
+      },
+      "finish_reason": "stop",
+      "completion_tokens": 5522,
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 5790,
+        "completion_tokens": 5522,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5482
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 5463,
+        "duration_s": 58.56367942295037,
+        "tokens_per_second": 93.28307329438591,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.24848935508634895,
+        "end_s": 58.81216877803672,
+        "first_count": 16,
+        "last_count": 5479,
+        "fixed_window_actual_tokens": 512,
+        "fixed_window_s": 5.891229226952419,
+        "fixed_window_tps": 86.90885726489746,
+        "fixed_window_start_s": 0.24848935508634895,
+        "fixed_window_end_s": 6.139718582038768
+      },
+      "response_s": 58.990093627013266,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 5509,
+        "duration_s": 58.78340548998676,
+        "tokens_per_second": 93.71692493961429,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.20558594609610736,
+        "end_s": 58.98899143608287,
+        "first_count": 13,
+        "last_count": 5522,
+        "fixed_window_actual_tokens": 515,
+        "fixed_window_s": 5.93413263594266,
+        "fixed_window_tps": 86.78606151818686,
+        "fixed_window_start_s": 0.20558594609610736,
+        "fixed_window_end_s": 6.139718582038768
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 4.07754800590842,
+        "draft_acceptance_rate": 0.2051698670605613,
+        "acceptance_histogram": [
+          271,
+          262,
+          225,
+          150,
+          117,
+          106,
+          60,
+          38,
+          35,
+          12,
+          18,
+          11,
+          10,
+          4,
+          5,
+          30
+        ],
+        "num_spec_steps": 1354,
+        "num_accepted_draft_tokens": 4167,
+        "num_draft_tokens": 20310,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 20310
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 22.953006458358363,
+      "whole_request_wall_ms_per_verification_round": 43.56727742024613,
+      "whole_request_completion_tokens_per_verification_round": 4.078286558345643,
+      "whole_request_completion_tokens_per_wall_second": 93.60893771274364,
+      "whole_request_bonus_plus_accepted_minus_completion": -1,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "65f59f9d6443e0052fbf5abd8b6adb8011cd201d5695cc2b7ef29d6093b6db6d",
+        "reasoning_utf8_sha256": "63aca3c17ae1b3cef7f277b718f129a2cdac8b7d52d26df32bad109bbba5c4cf",
+        "content_utf8_sha256": "00553d391db65b6a50eaccd500c3627478ff00ab406d721f3ecc9bbfddc09a7f",
+        "reasoning_is_null": false,
+        "content_is_null": false,
+        "reasoning_characters": 17395,
+        "final_characters": 68,
+        "request_payload_sha256": "f2e02c9256c010c3e434ef68db80d0d105715ed5c8291df1d05acd1fceb08955"
+      },
+      "operating_state": null
+    },
+    {
+      "run": "010",
+      "label": "FlashInfer B12x",
+      "task_id": "reasoning_v2_assignment_6x6",
+      "quality": {
+        "status": "inconclusive",
+        "pass": false,
+        "reason": "Natural output exhausted its cap"
+      },
+      "finish_reason": "length",
+      "completion_tokens": 16384,
+      "usage": {
+        "prompt_tokens": 308,
+        "total_tokens": 16692,
+        "completion_tokens": 16384,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16381
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 16371,
+        "duration_s": 139.50487853493541,
+        "tokens_per_second": 117.3507347694676,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.25492952298372984,
+        "end_s": 139.75980805791914,
+        "first_count": 11,
+        "last_count": 16382,
+        "fixed_window_actual_tokens": 514,
+        "fixed_window_s": 4.577819910948165,
+        "fixed_window_tps": 112.28051998523017,
+        "fixed_window_start_s": 0.25492952298372984,
+        "fixed_window_end_s": 4.832749433931895
+      },
+      "response_s": 139.80683468596544,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 16378,
+        "duration_s": 139.5942737419391,
+        "tokens_per_second": 117.3257294942999,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.2112943259999156,
+        "end_s": 139.80556806793902,
+        "first_count": 6,
+        "last_count": 16384,
+        "fixed_window_actual_tokens": 512,
+        "fixed_window_s": 4.491948661976494,
+        "fixed_window_tps": 113.9817122875834,
+        "fixed_window_start_s": 0.2112943259999156,
+        "fixed_window_end_s": 4.7032429879764095
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 5.100840336134453,
+        "draft_acceptance_rate": 0.5858343337334934,
+        "acceptance_histogram": [
+          447,
+          410,
+          306,
+          261,
+          218,
+          181,
+          136,
+          1254
+        ],
+        "num_spec_steps": 3213,
+        "num_accepted_draft_tokens": 13176,
+        "num_draft_tokens": 22491,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 22491
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 22.98170906463229,
+      "whole_request_wall_ms_per_verification_round": 43.51286482600854,
+      "whole_request_completion_tokens_per_verification_round": 5.099284158107688,
+      "whole_request_completion_tokens_per_wall_second": 117.19026495951928,
+      "whole_request_bonus_plus_accepted_minus_completion": 5,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "f11936fb7ed5f77b4c10cc071bc56ddea1765d2d3e353fa9e1547a40a2d8cc57",
+        "reasoning_utf8_sha256": "5533a4d222c677255011afcb1e311fea44425adce7296f58e0dd230712bc3d48",
+        "content_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reasoning_is_null": false,
+        "content_is_null": true,
+        "reasoning_characters": 38833,
+        "final_characters": 0,
+        "request_payload_sha256": "5995fceec84f618aa90ea579643530beb288c4ecef0ef6e01ff02458420bfa03"
+      },
+      "operating_state": {
+        "request_wall_started_unix": 1794874956.345248,
+        "request_wall_finished_unix": 1794875096.1526897,
+        "all_memory_samples_in_request": 1391,
+        "operating_state_samples_in_request": 139,
+        "first_operating_sample_unix": 1794874956.520618,
+        "last_operating_sample_unix": 1794875095.2075896,
+        "maximum_operating_sample_gap_s": 1.014704942703247,
+        "power_watts": {
+          "n": 139,
+          "minimum": 96.533,
+          "median": 354.307,
+          "mean": 352.1783381294964,
+          "maximum": 377.09
+        },
+        "power_limit_watts": {
+          "n": 139,
+          "minimum": 600.0,
+          "median": 600.0,
+          "mean": 600.0,
+          "maximum": 600.0
+        },
+        "temperature_c": {
+          "n": 139,
+          "minimum": 34,
+          "median": 53,
+          "mean": 51.37410071942446,
+          "maximum": 55
+        },
+        "sm_clock_mhz": {
+          "n": 139,
+          "minimum": 2310,
+          "median": 2422,
+          "mean": 2414.906474820144,
+          "maximum": 2422
+        },
+        "memory_clock_mhz": {
+          "n": 139,
+          "minimum": 12481,
+          "median": 12481,
+          "mean": 12481,
+          "maximum": 12481
+        },
+        "sampled_peak_nvml_total_minus_free_bytes": 67330572288,
+        "scope": "Only samples inside this measured request wall interval; startup and between-request samples excluded. Operating-state summaries are unweighted ~1-second samples, not energy integration or causal thermal evidence."
+      }
+    },
+    {
+      "run": "010",
+      "label": "FlashInfer B12x",
+      "task_id": "reasoning_v2_schedule_6jobs",
+      "quality": {
+        "status": "pass",
+        "pass": true,
+        "oracle": {
+          "answer": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "expected": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "pass": true,
+          "reason": "Optimal feasible schedule verified independently",
+          "status": "pass"
+        }
+      },
+      "finish_reason": "stop",
+      "completion_tokens": 8448,
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 8716,
+        "completion_tokens": 8448,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8408
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 8390,
+        "duration_s": 93.1174444128992,
+        "tokens_per_second": 90.10126999187453,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.2457177130272612,
+        "end_s": 93.36316212592646,
+        "first_count": 13,
+        "last_count": 8403,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 5.598824631888419,
+        "fixed_window_tps": 91.62637405682968,
+        "fixed_window_start_s": 0.2457177130272612,
+        "fixed_window_end_s": 5.844542344915681
+      },
+      "response_s": 93.62877235002816,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 8439,
+        "duration_s": 93.4246997589944,
+        "tokens_per_second": 90.32943131495097,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.20327014499343932,
+        "end_s": 93.62796990398783,
+        "first_count": 9,
+        "last_count": 8448,
+        "fixed_window_actual_tokens": 517,
+        "fixed_window_s": 5.641272199922241,
+        "fixed_window_tps": 91.64599432148059,
+        "fixed_window_start_s": 0.20327014499343932,
+        "fixed_window_end_s": 5.844542344915681
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 3.9056865464632455,
+        "draft_acceptance_rate": 0.41509807806617793,
+        "acceptance_histogram": [
+          421,
+          387,
+          332,
+          251,
+          174,
+          150,
+          101,
+          347
+        ],
+        "num_spec_steps": 2163,
+        "num_accepted_draft_tokens": 6285,
+        "num_draft_tokens": 15141,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 15141
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 23.10187291480971,
+      "whole_request_wall_ms_per_verification_round": 43.28653368008699,
+      "whole_request_completion_tokens_per_verification_round": 3.9056865464632455,
+      "whole_request_completion_tokens_per_wall_second": 90.22867424147594,
+      "whole_request_bonus_plus_accepted_minus_completion": 0,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "b91eb00c208e503c3b19d5941e5a213c4daba9665ae00fb55f828d416e986cb1",
+        "reasoning_utf8_sha256": "3a9c45447d1b0886d77015ac86964cd59e72a7e7802c243c3cc7468c50eea244",
+        "content_utf8_sha256": "441be5e9be217925918e04508dbe5746957d3d9a1c128541cb289f50382d289d",
+        "reasoning_is_null": false,
+        "content_is_null": false,
+        "reasoning_characters": 28949,
+        "final_characters": 68,
+        "request_payload_sha256": "f2e02c9256c010c3e434ef68db80d0d105715ed5c8291df1d05acd1fceb08955"
+      },
+      "operating_state": {
+        "request_wall_started_unix": 1794875096.2754393,
+        "request_wall_finished_unix": 1794875189.9049897,
+        "all_memory_samples_in_request": 932,
+        "operating_state_samples_in_request": 93,
+        "first_operating_sample_unix": 1794875097.2163155,
+        "last_operating_sample_unix": 1794875189.6401646,
+        "maximum_operating_sample_gap_s": 1.0061495304107666,
+        "power_watts": {
+          "n": 93,
+          "minimum": 318.332,
+          "median": 356.01,
+          "mean": 355.53958064516127,
+          "maximum": 357.059
+        },
+        "power_limit_watts": {
+          "n": 93,
+          "minimum": 600.0,
+          "median": 600.0,
+          "mean": 600.0,
+          "maximum": 600.0
+        },
+        "temperature_c": {
+          "n": 93,
+          "minimum": 55,
+          "median": 55,
+          "mean": 55.45161290322581,
+          "maximum": 56
+        },
+        "sm_clock_mhz": {
+          "n": 93,
+          "minimum": 2422,
+          "median": 2422,
+          "mean": 2422,
+          "maximum": 2422
+        },
+        "memory_clock_mhz": {
+          "n": 93,
+          "minimum": 12481,
+          "median": 12481,
+          "mean": 12481,
+          "maximum": 12481
+        },
+        "sampled_peak_nvml_total_minus_free_bytes": 67330572288,
+        "scope": "Only samples inside this measured request wall interval; startup and between-request samples excluded. Operating-state summaries are unweighted ~1-second samples, not energy integration or causal thermal evidence."
+      }
+    },
+    {
+      "run": "011",
+      "label": "Native B12x",
+      "task_id": "reasoning_v2_assignment_6x6",
+      "quality": {
+        "status": "inconclusive",
+        "pass": false,
+        "reason": "Natural output exhausted its cap"
+      },
+      "finish_reason": "length",
+      "completion_tokens": 16384,
+      "usage": {
+        "prompt_tokens": 308,
+        "total_tokens": 16692,
+        "completion_tokens": 16384,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16381
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 16371,
+        "duration_s": 149.03278417605907,
+        "tokens_per_second": 109.84831351375821,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.25190135498996824,
+        "end_s": 149.28468553104904,
+        "first_count": 11,
+        "last_count": 16382,
+        "fixed_window_actual_tokens": 514,
+        "fixed_window_s": 5.015595782082528,
+        "fixed_window_tps": 102.4803477657009,
+        "fixed_window_start_s": 0.25190135498996824,
+        "fixed_window_end_s": 5.267497137072496
+      },
+      "response_s": 149.333804082009,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 16378,
+        "duration_s": 149.12774155510124,
+        "tokens_per_second": 109.8253070100206,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.20512648299336433,
+        "end_s": 149.3328680380946,
+        "first_count": 6,
+        "last_count": 16384,
+        "fixed_window_actual_tokens": 512,
+        "fixed_window_s": 4.921515827067196,
+        "fixed_window_tps": 104.03298861381664,
+        "fixed_window_start_s": 0.20512648299336433,
+        "fixed_window_end_s": 5.126642310060561
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 5.081860465116279,
+        "draft_acceptance_rate": 0.5831229235880399,
+        "acceptance_histogram": [
+          459,
+          415,
+          301,
+          262,
+          218,
+          182,
+          137,
+          1251
+        ],
+        "num_spec_steps": 3225,
+        "num_accepted_draft_tokens": 13164,
+        "num_draft_tokens": 22575,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 22575
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 21.59591406530393,
+      "whole_request_wall_ms_per_verification_round": 46.30505552930512,
+      "whole_request_completion_tokens_per_verification_round": 5.08031007751938,
+      "whole_request_completion_tokens_per_wall_second": 109.71393985920608,
+      "whole_request_bonus_plus_accepted_minus_completion": 5,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "f11936fb7ed5f77b4c10cc071bc56ddea1765d2d3e353fa9e1547a40a2d8cc57",
+        "reasoning_utf8_sha256": "5533a4d222c677255011afcb1e311fea44425adce7296f58e0dd230712bc3d48",
+        "content_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reasoning_is_null": false,
+        "content_is_null": true,
+        "reasoning_characters": 38833,
+        "final_characters": 0,
+        "request_payload_sha256": "5995fceec84f618aa90ea579643530beb288c4ecef0ef6e01ff02458420bfa03"
+      },
+      "operating_state": {
+        "request_wall_started_unix": 1794875823.3165698,
+        "request_wall_finished_unix": 1794875972.6513004,
+        "all_memory_samples_in_request": 1486,
+        "operating_state_samples_in_request": 149,
+        "first_operating_sample_unix": 1794875823.9075444,
+        "last_operating_sample_unix": 1794875972.58355,
+        "maximum_operating_sample_gap_s": 1.0101664066314697,
+        "power_watts": {
+          "n": 149,
+          "minimum": 206.786,
+          "median": 350.877,
+          "mean": 349.4397583892617,
+          "maximum": 365.981
+        },
+        "power_limit_watts": {
+          "n": 149,
+          "minimum": 600.0,
+          "median": 600.0,
+          "mean": 600.0,
+          "maximum": 600.0
+        },
+        "temperature_c": {
+          "n": 149,
+          "minimum": 39,
+          "median": 53,
+          "mean": 51.29530201342282,
+          "maximum": 55
+        },
+        "sm_clock_mhz": {
+          "n": 149,
+          "minimum": 2302,
+          "median": 2422,
+          "mean": 2415.510067114094,
+          "maximum": 2422
+        },
+        "memory_clock_mhz": {
+          "n": 149,
+          "minimum": 12481,
+          "median": 12481,
+          "mean": 12481,
+          "maximum": 12481
+        },
+        "sampled_peak_nvml_total_minus_free_bytes": 67351543808,
+        "scope": "Only samples inside this measured request wall interval; startup and between-request samples excluded. Operating-state summaries are unweighted ~1-second samples, not energy integration or causal thermal evidence."
+      }
+    },
+    {
+      "run": "011",
+      "label": "Native B12x",
+      "task_id": "reasoning_v2_schedule_6jobs",
+      "quality": {
+        "status": "pass",
+        "pass": true,
+        "oracle": {
+          "answer": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "expected": {
+            "makespan": 12,
+            "start_times": {
+              "A": 0,
+              "B": 0,
+              "C": 3,
+              "D": 5,
+              "E": 5,
+              "F": 9
+            }
+          },
+          "pass": true,
+          "reason": "Optimal feasible schedule verified independently",
+          "status": "pass"
+        }
+      },
+      "finish_reason": "stop",
+      "completion_tokens": 8448,
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 8716,
+        "completion_tokens": 8448,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8408
+        }
+      },
+      "reasoning_interior": {
+        "available": true,
+        "observed_tokens": 8390,
+        "duration_s": 99.25465946504846,
+        "tokens_per_second": 84.53003662719185,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.2513051050482318,
+        "end_s": 99.5059645700967,
+        "first_count": 13,
+        "last_count": 8403,
+        "fixed_window_actual_tokens": 513,
+        "fixed_window_s": 5.9988335960078984,
+        "fixed_window_tps": 85.51662448869911,
+        "fixed_window_start_s": 0.2513051050482318,
+        "fixed_window_end_s": 6.25013870105613
+      },
+      "response_s": 99.78802726010326,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 8439,
+        "duration_s": 99.58084654295817,
+        "tokens_per_second": 84.74521248782014,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 0.20603125705383718,
+        "end_s": 99.78687780001201,
+        "first_count": 9,
+        "last_count": 8448,
+        "fixed_window_actual_tokens": 517,
+        "fixed_window_s": 6.044107444002293,
+        "fixed_window_tps": 85.53785729157264,
+        "fixed_window_start_s": 0.20603125705383718,
+        "fixed_window_end_s": 6.25013870105613
+      },
+      "whole_request_speculation": {
+        "mean_acceptance_length": 3.8930875576036867,
+        "draft_acceptance_rate": 0.41329822251481235,
+        "acceptance_histogram": [
+          420,
+          394,
+          334,
+          255,
+          172,
+          154,
+          94,
+          347
+        ],
+        "num_spec_steps": 2170,
+        "num_accepted_draft_tokens": 6278,
+        "num_draft_tokens": 15190,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 15190
+      },
+      "whole_request_effective_verification_rounds_per_wall_second": 21.746095795077395,
+      "whole_request_wall_ms_per_verification_round": 45.98526601848077,
+      "whole_request_completion_tokens_per_verification_round": 3.8930875576036867,
+      "whole_request_completion_tokens_per_wall_second": 84.65945496627366,
+      "whole_request_bonus_plus_accepted_minus_completion": 0,
+      "identity": {
+        "combined_reasoning_and_content_sha256": "b91eb00c208e503c3b19d5941e5a213c4daba9665ae00fb55f828d416e986cb1",
+        "reasoning_utf8_sha256": "3a9c45447d1b0886d77015ac86964cd59e72a7e7802c243c3cc7468c50eea244",
+        "content_utf8_sha256": "441be5e9be217925918e04508dbe5746957d3d9a1c128541cb289f50382d289d",
+        "reasoning_is_null": false,
+        "content_is_null": false,
+        "reasoning_characters": 28949,
+        "final_characters": 68,
+        "request_payload_sha256": "f2e02c9256c010c3e434ef68db80d0d105715ed5c8291df1d05acd1fceb08955"
+      },
+      "operating_state": {
+        "request_wall_started_unix": 1794875972.8976831,
+        "request_wall_finished_unix": 1794876072.6861267,
+        "all_memory_samples_in_request": 993,
+        "operating_state_samples_in_request": 99,
+        "first_operating_sample_unix": 1794875973.5883381,
+        "last_operating_sample_unix": 1794876072.0322382,
+        "maximum_operating_sample_gap_s": 1.0106570720672607,
+        "power_watts": {
+          "n": 99,
+          "minimum": 285.533,
+          "median": 352.548,
+          "mean": 351.77314141414143,
+          "maximum": 353.782
+        },
+        "power_limit_watts": {
+          "n": 99,
+          "minimum": 600.0,
+          "median": 600.0,
+          "mean": 600.0,
+          "maximum": 600.0
+        },
+        "temperature_c": {
+          "n": 99,
+          "minimum": 55,
+          "median": 55,
+          "mean": 55,
+          "maximum": 55
+        },
+        "sm_clock_mhz": {
+          "n": 99,
+          "minimum": 2422,
+          "median": 2422,
+          "mean": 2422,
+          "maximum": 2422
+        },
+        "memory_clock_mhz": {
+          "n": 99,
+          "minimum": 12481,
+          "median": 12481,
+          "mean": 12481,
+          "maximum": 12481
+        },
+        "sampled_peak_nvml_total_minus_free_bytes": 67351543808,
+        "scope": "Only samples inside this measured request wall interval; startup and between-request samples excluded. Operating-state summaries are unweighted ~1-second samples, not energy integration or causal thermal evidence."
+      }
+    }
+  ],
+  "b12x_pair_identity": [
+    {
+      "task_id": "reasoning_v2_assignment_6x6",
+      "same_reasoning_utf8": true,
+      "same_final_utf8_and_null_state": true,
+      "same_combined_text": true,
+      "same_initial_request": true,
+      "same_usage": true,
+      "speculative_field_equalities": {
+        "num_spec_steps": false,
+        "num_accepted_draft_tokens": false,
+        "num_draft_tokens": false,
+        "num_verified_draft_tokens": false,
+        "acceptance_histogram": false,
+        "mean_acceptance_length": false,
+        "draft_acceptance_rate": false
+      },
+      "reasoning_interior_tokens_equal": true,
+      "reasoning_tps_010_over_011": 1.0682980103720003,
+      "whole_request_duration_011_over_010": 1.0681438029653063,
+      "verification_round_count_011_over_010": 1.003734827264239,
+      "effective_wall_ms_per_round_011_over_010": 1.064169314396133,
+      "both_quality_pass": false,
+      "other_runs_same_combined_text_as_010": {
+        "005": false,
+        "009": false
+      }
+    },
+    {
+      "task_id": "reasoning_v2_schedule_6jobs",
+      "same_reasoning_utf8": true,
+      "same_final_utf8_and_null_state": true,
+      "same_combined_text": true,
+      "same_initial_request": true,
+      "same_usage": true,
+      "speculative_field_equalities": {
+        "num_spec_steps": false,
+        "num_accepted_draft_tokens": false,
+        "num_draft_tokens": false,
+        "num_verified_draft_tokens": false,
+        "acceptance_histogram": false,
+        "mean_acceptance_length": false,
+        "draft_acceptance_rate": false
+      },
+      "reasoning_interior_tokens_equal": true,
+      "reasoning_tps_010_over_011": 1.06590832782025,
+      "whole_request_duration_011_over_010": 1.065783783718203,
+      "verification_round_count_011_over_010": 1.0032362459546926,
+      "effective_wall_ms_per_round_011_over_010": 1.0623457715126603,
+      "both_quality_pass": true,
+      "other_runs_same_combined_text_as_010": {
+        "005": false,
+        "009": false
+      }
+    }
+  ],
+  "frozen_comparator_global_issues": [],
+  "frozen_comparator_model_identity_proof_passed": true,
+  "source_sha256": {
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\config.json": "24a106e7be33a01925e7e8d74ff2e337e7094b42cb6dc9fd89a7dca560a9cfd8",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\summary.json": "328586be4a9b78a83fe7724ebd563943ee498bc2ce76fad79d5ce9c532720dd1",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\manifest.json": "580dd48ab43c364fbc54bb33a449bd317ac25c29ee5193452ec3a081b1e067e8",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\response.json": "55f270c92464ae95ebf4712daaee7dfb2ffbe54c5d0f4f2198ac3062a77e503f",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\request.json": "22811bd45ef261ee3d0c43ea6ba37c3bd7520be4286e33b0d2253a2a86050d1f",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\stream.jsonl": "d823da4ef46278f6ca5803a87844f8568050febe46070e456aeb9e076d1421b8",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\response.json": "736d4a3e1807204569dee94304087cf63801c6b501fc3bb860663024db770c6a",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\request.json": "6906a491e598e5abcef4409352f90dda3c8e8fe3fdd6bf4446a72cb4535b0c16",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\baseline-vllm-dflash-fp8kv-005\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\stream.jsonl": "40f22892f77a9fcef77371277647e64e85b8614ca0e5486404632801ce508cb4",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\config.json": "c48e8cc3c6ecbc8321bbbd810505191bd5db2c1060f97e96b8d641675eff2217",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\summary.json": "fff1e327a1b181f22977be2dce266576d0982b4948ed4e47c2f6e9e20bf672b4",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\manifest.json": "853c106ae9a4801c7ecfa326217492900bb12706f701e0d1d0203604f366d392",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\response.json": "889749b61c56039d6351c3a8fabe35b422ed2ee215051c4396bbc178ffe60095",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\request.json": "22811bd45ef261ee3d0c43ea6ba37c3bd7520be4286e33b0d2253a2a86050d1f",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\stream.jsonl": "0154dd88fa16d6f2d5ed3b3bc7ad682ebd091d45900e68cb22f9a15fba134314",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\response.json": "09a75cdf52d302f62c51bd62413206e56ebc4a65da84d5180e27dfb31ddc60b5",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\request.json": "6906a491e598e5abcef4409352f90dda3c8e8fe3fdd6bf4446a72cb4535b0c16",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-dflash15-fp8kv-009\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\stream.jsonl": "ff07dd8481a565a7e65fd0f841b04e6216cfb83fbab3baa475ebc70cb927d3f0",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\config.json": "9aadf6c581f392f36f9b8cc3c23bc466804f7c0cf12157f3addf8e65ba514d2b",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\summary.json": "7e1ddd7a225426243e9e0a53f220df4367987aad986e507b3a80f012d11b9700",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\manifest.json": "6c431bb2d9b0562c01135036d7b123e0131637f975400e5849d34a439019295c",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\gpu-telemetry.jsonl": "7ed93d60b85dc258d506ffe86ca47b5fa2a0a6eef90a80d348301d9c9fd99211",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\response.json": "77e3f702cd03b078a2c54dc66b4397e5e7081469906c6853373a05949b73c043",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\request.json": "22811bd45ef261ee3d0c43ea6ba37c3bd7520be4286e33b0d2253a2a86050d1f",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\stream.jsonl": "227e64c2cbe62bbe1eab169b4de1b5ef7f7d0ce52be603333ff3186c9f381f89",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\response.json": "915395ebc46dab4d8a9edb7c376899e49973bf2bac99497d0ef6f8a4cb6fc781",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\request.json": "6906a491e598e5abcef4409352f90dda3c8e8fe3fdd6bf4446a72cb4535b0c16",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-b12x-fp8kv-010\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\stream.jsonl": "9deaed9f9b19eea5d120d52482802c892aaa097d77e7af287d1d26c51827b055",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\config.json": "4b10701bce9bf4afd091bea36eea3bb17f650b263bd2a29131131e52dcea19b1",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\summary.json": "3e15ce08f4cdd2ad7941541c49bbcadd183a07f048bee728703bd302b09ed89b",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\manifest.json": "124af0709e4f2c2f28d1d62bf427b29a21b38859fb2c538b255a0d517fd1c5e9",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\gpu-telemetry.jsonl": "1d8d50eee6be9979c4ea2a528b5fbc31ab6f380a6453378fdf8fe6d6ce38a0df",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\response.json": "cfbf5201d15380cc09680646cc6e6a9770cfc381c6e8dfc3ea53c659c7acfda7",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\request.json": "22811bd45ef261ee3d0c43ea6ba37c3bd7520be4286e33b0d2253a2a86050d1f",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\reasoning_v2_assignment_6x6-short-c1-r0\\request_0\\stream.jsonl": "2a7c050d39095318f34944bc232809846d3e2341d3173055fa80da39118c2aaf",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\response.json": "93fba6b555714fb8edbc0d4212a84609dbf46a0cf5b98af20a9c3db72431f43d",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\request.json": "6906a491e598e5abcef4409352f90dda3c8e8fe3fdd6bf4446a72cb4535b0c16",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\ripple-inference\\results\\candidate-vllm-native-b12x-fp8kv-011\\reasoning-v2-speed-c1\\reasoning_v2_schedule_6jobs-short-c1-r0\\request_0\\stream.jsonl": "96ff7d664dc2f86dcc8337d6751cc0bde301d17cd2dc413afb10dd5f241ed95d",
+    "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\benchmark-design\\COMPARISON-B12X010-011\\comparison.json": "dda3e32440c7018946f592533fe4d890e9dd57abf169e3081b074e124e82c97f"
+  },
+  "analysis_sha256": "5f9e77a69b6a3f12e6134495b28c1ff721efac529710a7ce70521a2b039d91bc",
+  "counter_scope": "Acceptance, proposal and verification counts are whole-request only. Effective rounds/s and wall-ms/round include prefill and transport; they are not isolated GPU target-forward timings.",
+  "text_hash_definition": "Individual hashes are exact UTF-8 without normalization, with null state recorded separately. Combined hash is SHA256 of sorted compact ensure_ascii=False JSON containing reasoning_content and content. No reasoning text is reproduced.",
+  "limitations": "One trial per configuration. Same text+usage+histogram does not establish identical hidden token IDs, per-step acceptance ordering, or all server/kernel states. Memory remains a constraint, never a ranking score."
+}
