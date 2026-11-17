@@ -1,0 +1,7 @@
+# Complete stopped-run archive
+
+The run stopped normally with exit code0 after its original matrix, separate utility-code budget diagnostic and frozen nine-group context-headroom subset. Full transport archive `026-final.tar.gz` has SHA256 `ca07f74bb794b8c1f9f37150d67ed8480b95e93e19b0589a40561daa12fba658`. All889 files were checked locally; every existing completed checkpoint file remained byte-identical. Final top-level state, complete GPU telemetry and server log are now included. The private API-key scan was repeated against the complete stopped run and found no matches.
+
+The final whole-run sampled peak is **68,613,373,952 bytes**, below70,000,000,000. The original4096-output matrix retains10/16 eligible groups, five cap-containing groups and one completed functional coding failure. The separate16384-output subset retains8/9 eligible groups: coding64K C2 has a completed functional failure in one lane; all other selected groups pass and none cap. Original failures are not replaced by these repeated outcomes. The separate utility-code16384 case passes with13346 output tokens and134.09 outputTPS; its original8192 cap remains inconclusive.
+
+This is a completed configuration observation, not a paired speed ranking, final heldout pass or deployment promotion. A027 is the same-pod scheduling comparison. Exact component commits and input archive identities are recorded in `component-provenance.json` and the immutable named input manifests. The earlier `CHECKPOINT.md` remains as historical capture metadata.

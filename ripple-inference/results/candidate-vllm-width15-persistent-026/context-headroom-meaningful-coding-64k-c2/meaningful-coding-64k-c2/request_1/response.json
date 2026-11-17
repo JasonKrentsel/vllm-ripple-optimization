@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (776, 4),\n        \"SKU01\": (631, 3),\n        \"SKU02\": (495, 2),\n        \"SKU03\": (137, 4),\n        \"SKU04\": (488, 6),\n        \"SKU05\": (614, 1),\n        \"SKU06\": (761, 6),\n        \"SKU07\": (608, 6),\n        \"SKU08\": (285, 4),\n        \"SKU09\": (719, 1),\n        \"SKU10\": (676, 7),\n        \"SKU11\": (134, 2),\n    }\n    shipping = {\n        \"north\": (68, 5, 2810),\n        \"south\": (36, 4, 2822),\n        \"west\": (53, 2, 4641),\n    }\n    subtotal = 0\n    weight = 0\n    for line in lines:\n        sku = line[0]\n        qty = line[1]\n        price, item_weight = catalog[sku]\n        subtotal += price * qty\n        weight += item_weight * qty\n    if member:\n        discount = subtotal * 9 // 100\n    else:\n        discount = 0\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        ship = 0\n    else:\n        ship = base + unit * weight\n    total = subtotal - discount + ship\n    return {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": ship, \"total\": total}",
+    "reasoning_content": "We need answer only Python source defining invoice; no imports, attributes, decorators, top-level executable code. Need implement invoice(lines, region, member) from repository export. Need infer catalog prices/weights for SKUs SKU00..SKU11 only? Inputs use only SKU00 through SKU11 and regions north,south,west. Other catalog files belong wider repo. Need define invoice using data for SKU00..SKU11 and shipping regions. Need return dict with subtotal, discount, shipping, total integers. Need no imports, attributes, decorators, top-level executable code. Loops including while, indexing, comprehensions and safe builtins allowed. Do not mutate inputs. lines list of [sku,quantity] nonnegative integer quantities; duplicates combine naturally. Inputs use only SKU00 through SKU11 and regions north,south,west. Prices, weights, shipping base/unit/free threshold and member_percent defined in files below. subtotal=sum(price*quantity), weight=sum(weight*quantity). Members receive discount=floor(subtotal*member_percent/100), others 0. shipping is 0 if weight is 0 or subtotal-discount >= region.free, else region.base + region.unit*weight. Return exactly dict with subtotal,discount,shipping,total where total=subtotal-discount+shipping, all integers.\n\nNeed produce Python source defining invoice. Need include data for SKU00..SKU11 and regions. Need know prices/weights for SKU00..SKU11 from export. Let's extract.\n\nFrom export:\nSKU00: {\"sku\":\"SKU00\",\"price\":776,\"weight\":4}\nSKU01: price 631 weight 3\nSKU02: price 495 weight 2\nSKU03: price 137 weight 4\nSKU04: price 488 weight 6\nSKU05: price 614 weight 1\nSKU06: price 761 weight 6\nSKU07: price 608 weight 6\nSKU08: price 285 weight 4\nSKU09: price 719 weight 1\nSKU10: price 676 weight 7\nSKU11: price 134 weight 2\n\nRegions:\nnorth: base 68 unit 5 free 2810\nsouth: base 36 unit 4 free 2822\nwest: base 53 unit 2 free 4641\n\nmember_percent: 9\n\nNeed implement invoice(lines, region, member). region likely string \"north\"/\"south\"/\"west\". member likely boolean? \"member\" parameter maybe True/False. Need discount if member. Could be member flag. Need handle member truthy? Probably boolean. We can use if member: discount = subtotal*9//100 else 0. Need floor for nonnegative. Use integer division.\n\nNeed no imports. No attributes? \"no imports, attributes, decorators, or top-level executable code.\" Means cannot use attributes? Hmm \"attributes\" likely means no class attributes? Or no attribute access? They say \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" In these tasks, they often mean don't use imports, don't define classes/attributes/decorators, no top-level code. But we need access dict keys? \"attributes\" might mean no dot attributes? But we can use dict indexing. We can define nested dicts and use indexing. Avoid dot notation. Use local variables. No top-level executable code means only function definition? We can define helper? They said \"Return only Python source defining invoice\" maybe only function invoice. We can include data inside function or as global constants? Top-level assignments might be considered top-level executable code? They said no top-level executable code. So likely only def invoice(...): ... and maybe no other top-level statements. We can embed data inside function. That's fine.\n\nNeed ensure no mutation of inputs. We can iterate lines, sum. Duplicates combine naturally by summing each occurrence. We don't mutate.\n\nNeed return exactly dict with keys subtotal, discount, shipping, total. All integers.\n\nNeed decide how to handle region. region is string. We can map region to base/unit/free. Use if/elif or dict. Since no imports, can use dict literal inside function. But \"attributes\" maybe no dot. Dict indexing is fine.\n\nNeed implement floor division. subtotal*member_percent//100. member_percent=9. If member is True. If member could be string? Probably boolean. Use if member:.\n\nNeed compute weight. For each line, sku = line[0], qty = line[1]. Need price/weight lookup. Could use dict mapping SKU to (price, weight). Then loop. Or if/elif. Dict is fine.\n\nPotential issue: \"no attributes\" might mean no attribute access like dict.keys? We won't use. We'll use indexing.\n\nNeed ensure no top-level executable code. So only def invoice(lines, region, member): ... No global constants. Data inside function.\n\nLet's draft:\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (776, 4),\n        \"SKU01\": (631, 3),\n        \"SKU02\": (495, 2),\n        \"SKU03\": (137, 4),\n        \"SKU04\": (488, 6),\n        \"SKU05\": (614, 1),\n        \"SKU06\": (761, 6),\n        \"SKU07\": (608, 6),\n        \"SKU08\": (285, 4),\n        \"SKU09\": (719, 1),\n        \"SKU10\": (676, 7),\n        \"SKU11\": (134, 2),\n    }\n    shipping = {\n        \"north\": (68, 5, 2810),\n        \"south\": (36, 4, 2822),\n        \"west\": (53, 2, 4641),\n    }\n    subtotal = 0\n    weight = 0\n    for line in lines:\n        sku = line[0]\n        qty = line[1]\n        price, item_weight = catalog[sku]\n        subtotal += price * qty\n        weight += item_weight * qty\n    if member:\n        discount = subtotal * 9 // 100\n    else:\n        discount = 0\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        ship = 0\n    else:\n        ship = base + unit * weight\n    total = subtotal - discount + ship\n    return {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": ship, \"total\": total}\n\nCheck: \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" Yes.\n\nNeed ensure all integers. Yes.\n\nPotential issue: \"no attributes\" might mean no dot notation. We use none. \"no imports\" none. \"no decorators\" none. \"no top-level executable code\" only def. Good.\n\nBut wait: \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" Could they mean no attributes in the sense of no class attributes? We have no classes. Fine.\n\nNeed consider if region might be passed as dict? The problem says region north,south,west. Probably string. If region is a dict? \"region.free\" in description suggests region object with attributes. But inputs use regions north,south,west. In these tasks, region is likely string. The function signature invoice(lines, region, member). They might pass region as string. We map string to tuple. If they pass region as dict? The description says \"region.free\" but that's conceptual. The export has shipping/north.json etc. The function likely receives region string. We'll assume string.\n\nCould also handle if region is dict? But no attributes allowed? We can't use region.free. But we can use region[\"free\"] if dict. However, the problem says \"region north,south,west\" and \"region.free\" in description. In many such tasks, region is a string. The function signature invoice(lines, region, member) where region is one of \"north\",\"south\",\"west\". We'll use string.\n\nNeed ensure no mutation of inputs. We don't mutate lines. We don't mutate region. We don't mutate member.\n\nPotential issue: \"duplicates combine naturally\" means if same SKU appears multiple times, we sum. Our loop does that.\n\nPotential issue: \"Inputs use only SKU00 through SKU11\" so catalog only needs those. We included only those. Good.\n\nPotential issue: \"Other catalog files belong to the wider repository.\" So we should not include AUX. We didn't.\n\nPotential issue: \"member_percent are defined in their files below.\" We used 9. Good.\n\nPotential issue: \"subtotal=sum(price*quantity), weight=sum(weight*quantity).\" We did.\n\nPotential issue: \"Members receive discount=floor(subtotal*member_percent/100), others0.\" We did integer division. For nonnegative, floor is same as //. Good.\n\nPotential issue: \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" We did.\n\nPotential issue: \"Return exactly a dict with subtotal,discount,shipping,total where total=subtotal-discount+shipping, all integers.\" We return dict with those keys. Order doesn't matter. We used \"shipping\" key. Good.\n\nNow, final answer should be only Python source. No markdown? The instruction: \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" So final should be just code. No explanation. We'll output code block? They said \"Return only Python source\". Usually we can output plain code. I'll output plain code without markdown fences to be safe. But maybe they expect code block? The instruction says \"Return only Python source\". I'll provide just the code.\n\nLet's double-check data extraction for SKU00..SKU11. From export:\nSKU00: price 776 weight 4\nSKU01: price 631 weight 3\nSKU02: price 495 weight 2\nSKU03: price 137 weight 4\nSKU04: price 488 weight 6\nSKU05: price 614 weight 1\nSKU06: price 761 weight 6\nSKU07: price 608 weight 6\nSKU08: price 285 weight 4\nSKU09: price 719 weight 1\nSKU10: price 676 weight 7\nSKU11: price 134 weight 2\n\nCheck SKU11: {\"sku\":\"SKU11\",\"price\":134,\"weight\":2} yes.\n\nRegions:\nnorth: base 68 unit 5 free 2810\nsouth: base 36 unit 4 free 2822\nwest: base 53 unit 2 free 4641\n\nmember_percent: 9\n\nAll good.\n\nNow, consider if member is not boolean but maybe integer? \"member\" parameter likely boolean. If member is truthy, discount applies. If member is 0/1, works. If member is string \"true\", truthy. Fine.\n\nCould there be a case where region is not string but e.g., \"north\" exactly. We map.\n\nOne more thing: \"no attributes\" might mean we cannot use dot notation, but we don't. We use dict indexing. That's fine.\n\n\"no top-level executable code\" means we cannot have any code outside function. We only have def. Good.\n\n\"no imports\" none.\n\n\"no decorators\" none.\n\n\"no attributes\" maybe they mean no class attributes? We have none.\n\nThus final code.\n\nLet's write cleanly.\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (776, 4),\n        \"SKU01\": (631, 3),\n        \"SKU02\": (495, 2),\n        \"SKU03\": (137, 4),\n        \"SKU04\": (488, 6),\n        \"SKU05\": (614, 1),\n        \"SKU06\": (761, 6),\n        \"SKU07\": (608, 6),\n        \"SKU08\": (285, 4),\n        \"SKU09\": (719, 1),\n        \"SKU10\": (676, 7),\n        \"SKU11\": (134, 2),\n    }\n    shipping = {\n        \"north\": (68, 5, 2810),\n        \"south\": (36, 4, 2822),\n        \"west\": (53, 2, 4641),\n    }\n    subtotal = 0\n    weight = 0\n    for line in lines:\n        sku = line[0]\n        qty = line[1]\n        price, item_weight = catalog[sku]\n        subtotal += price * qty\n        weight += item_weight * qty\n    if member:\n        discount = subtotal * 9 // 100\n    else:\n        discount = 0\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        ship = 0\n    else:\n        ship = base + unit * weight\n    total = subtotal - discount + ship\n    return {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": ship, \"total\": total}\n\nCheck if any line has quantity 0? Nonnegative integer quantities. If qty 0, it adds 0. Fine.\n\nPotential issue: \"duplicates combine naturally\" means if same SKU appears multiple times, we sum. Our loop does that.\n\nPotential issue: \"Do not mutate inputs.\" We don't.\n\nPotential issue: \"all integers\" - subtotal, discount, shipping, total are ints. Yes.\n\nI think this is correct.\n\nNow final answer."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794897625.0160573,
+    "wall_finished_unix": 1794897680.465016,
+    "response_s": 55.44889400107786,
+    "first_output_delta_s": 16.87095063109882,
+    "first_content_delta_s": 54.354872170020826,
+    "first_reasoning_delta_s": 16.87095063109882,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 55.44602631102316,
+    "output_chunk_count": 496,
+    "completion_tokens": 3214,
+    "completion_tokens_per_response_second": 57.96328417186326,
+    "generation_span_normalized_tps": 83.29212434111035,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.5887623840244487,
+    "usage": {
+      "prompt_tokens": 65516,
+      "total_tokens": 68730,
+      "completion_tokens": 3214,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2859
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.464788732394366,
+        "draft_acceptance_rate": 0.3643192488262911,
+        "acceptance_histogram": [
+          67,
+          67,
+          72,
+          50,
+          38,
+          29,
+          26,
+          14,
+          4,
+          16,
+          6,
+          6,
+          5,
+          4,
+          5,
+          88
+        ],
+        "num_spec_steps": 497,
+        "num_accepted_draft_tokens": 2716,
+        "num_draft_tokens": 7455,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 7455
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.464788732394366,
+      "draft_acceptance_rate": 0.3643192488262911,
+      "acceptance_histogram": [
+        67,
+        67,
+        72,
+        50,
+        38,
+        29,
+        26,
+        14,
+        4,
+        16,
+        6,
+        6,
+        5,
+        4,
+        5,
+        88
+      ],
+      "num_spec_steps": 497,
+      "num_accepted_draft_tokens": 2716,
+      "num_draft_tokens": 7455,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 7455
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 349,
+    "retokenized_reasoning_tokens": 2859,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
