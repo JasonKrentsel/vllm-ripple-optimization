@@ -30,7 +30,7 @@ The plugin's `adjust_request` returns through the ordinary native path when no e
 
 ## Agentic output speed
 
-These are the `cumulative-agentic-v3-r2` harness's **category-qualified** measurements within candidate 013. C1 is single-stream aggregate delivery rate; C2 is aggregate throughput across overlapping output intervals, not the speed of each individual stream.
+These are the `cumulative-agentic-v3-r2` harness's **category-qualified** measurements within candidate 013. C1 is single-stream aggregate delivery rate; C2 is aggregate throughput across overlapping output intervals, not the speed of each individual stream. **Treat these as provisional observational rates.** The primary timing audit found no bulk transfer during C1, but C2 overlapped SCP of the C1 result archive (session 20893; small result data). That overlap limits timing isolation without invalidating functional passes or the harness's accounting gates. Clean matched runs 015/016 are intended to supply ranking evidence.
 
 | Category / measured phase | C1 passes | C1 output tok/s | C2 passes | C2 aggregate output tok/s |
 |---|---:|---:|---:|---:|
