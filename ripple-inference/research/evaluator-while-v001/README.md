@@ -15,7 +15,7 @@ Worker SHA256: `fba76a2b81dd420d5317861be69c8d966f787f5891520e3b46213a4b894cf22c
 | 12 speed modules, 80 tests each | 11 pass | 12 pass |
 | 48 agentic final files, 20 tests each | 44 pass | 44 pass |
 
-Exactly one semantic result changes: `pod-b-fp8-width15-candidate-002/matrix003-coding-short-c2/.../request_1/generated_module.py` passes all80 tests. Eleven other speed modules remain passing. Four files from the memory-aborted vLLM003 run remain incomplete/unsuccessful as captured; these are not classified as completed wrong model answers. Agentic final-code replay is not a replay of the tool trajectory and cannot repair a missing final answer, missing tool step, truncation or other task failure.
+Exactly one semantic result changes: `pod-b-fp8-width15-candidate-002/matrix003-coding-short-c2/.../request_1/generated_module.py` passes all 80 tests. Eleven other speed modules remain passing. Four files from the memory-aborted vLLM003 run remain incomplete/unsuccessful as captured; these are not classified as completed wrong model answers. Agentic final-code replay is not a replay of the tool trajectory and cannot repair a missing final answer, missing tool step, truncation or other task failure.
 
 `revalidation-001` retains the initial identical numerical result and its exact reader. Revision002 additionally pins the fixture file and requires all four distinct speed functions. The new width7 repeat003 was still running at this inventory and is not silently included; it must receive the same evaluator after archival.
 
@@ -34,7 +34,7 @@ Exactly one semantic result changes: `pod-b-fp8-width15-candidate-002/matrix003-
 
 The original quality, strict and cache-controller gates remain false in the original archive. The cache controller's recorded returncode1 came from the failed semantic stage; the supplemental reader permits this specific recorded exit only after all independent raw cache checks pass and a saved semantic failure explains it. Counter loss, changed code/payloads, malformed usage, missing memory evidence and failed new semantics still prevent qualification. Zero prefix-cache hit delta was observed, with complete counter coverage. The full B002 server's final guard peak is separately 68,357,521,408 bytes; the table above is the stage sample peak.
 
-No matched coding speedup is claimed here: the same-machine width7 repeat must be revalidated and compared with identical controls. Whole-request speculative counts remain whole-request only (lanes:4,565/15,345 accepted/proposed over1,023 rounds;4,073/14,025 over935 rounds). They are not reasoning-specific acceptance or physical batched target-forward counts.
+No matched coding speedup is claimed here: the same-machine width7 repeat must be revalidated and compared with identical controls. Whole-request speculative counts remain whole-request only (lanes: 4,565/15,345 accepted/proposed over 1,023 rounds; 4,073/14,025 over 935 rounds). They are not reasoning-specific acceptance or physical batched target-forward counts.
 
 ## Versioned final-run integration
 
@@ -61,7 +61,7 @@ Existing CLI example for the primary GPU owner, with a **fresh** output director
 
 ## CPU verification and reproduction
 
-16 package tests pass on Windows: actual finite loops; while/else, break and continue; parent termination of infinite while/for; rejection of mutation and forbidden syntax; genuine versioned worker routing; archived-data regressions for failed semantics, changed code/payload, cache loss, usage mismatch and missing NVML evidence. The46 inherited harness tests pass as well. The inherited old origin pin initially failed as expected after the worker change; that log is retained, and the new origin records the intentional delta. Windows tests demonstrate the isolated parent timeout; Linux RLIMIT enforcement is retained from source and was not freshly executed on this Windows host. No GPU/network calls were used.
+16 package tests pass on Windows: actual finite loops; while/else, break and continue; parent termination of infinite while/for; rejection of mutation and forbidden syntax; genuine versioned worker routing; archived-data regressions for failed semantics, changed code/payload, cache loss, usage mismatch and missing NVML evidence. The 46 inherited harness tests pass as well. The inherited old origin pin initially failed as expected after the worker change; that log is retained, and the new origin records the intentional delta. Windows tests demonstrate the isolated parent timeout; Linux RLIMIT enforcement is retained from source and was not freshly executed on this Windows host. No GPU/network calls were used.
 
 From the analysis checkout:
 

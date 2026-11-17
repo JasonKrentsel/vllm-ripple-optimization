@@ -1,3 +1,9 @@
+# Agentic benchmark v3-r3-while
+
+This version adds permitted `ast.While` support to the restricted Python worker. All existing execution bounds remain in place. See [the evaluator report](../research/evaluator-while-v001/README.md) for the exact change, equal offline revalidation, and final-run source closure. Use `bench-v3-r3-while/ripple_bench.py` with a fresh output directory. The inherited v3-r2 documentation below describes the remaining behavior; its statements about an unchanged worker apply to the older version.
+
+---
+
 # Agentic benchmark v3-r2: strict cumulative output speed
 
 This is a separate, local-only revision of staged `bench-v3`; the original v3 and frozen `bench-v2` remain unchanged. Its CLI, tasks, actual tool execution, tool sandbox, and content-correctness checks are preserved. Every streaming request asks for `include_usage:true` and `continuous_usage_stats:true`. Invalid usage now produces controlled instrumentation errors instead of fabricated rates or an uncaught legacy arithmetic error. No GPU or server lifecycle action was performed while building it.
