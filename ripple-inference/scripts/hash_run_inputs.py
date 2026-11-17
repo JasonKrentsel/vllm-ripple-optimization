@@ -79,12 +79,14 @@ snapshot=output.with_name('inputs-snapshot'+suffix+'.tar')
 if output.exists() or snapshot.exists():
     raise FileExistsError('Inputs already frozen for '+args.run_id)
 selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authenticated.py',root/'models.lock.json',root/'hash_run_inputs.py'}
-for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'launch_profile.py', 'run_context_matrix.py'):
+for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'launch_profile.py', 'run_context_matrix.py',
+             'run_coding_budget16384.py', 'run_context_headroom.py', 'prepared-coding-short-c1-cap16384.json'):
     selected.update(root.glob(name))
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
                            ('bench-v3-r3-while',['*.py','*.json','README.md','.gitattributes']),
                            ('context-sweep-v001',['**/*.py','**/*.json','**/*.md','**/.gitattributes']),
                            ('prepared/context-matrix-v001',['**/*.json']),
+                           ('prepared/context-headroom-v001',['**/*.json']),
                            ('final-validation-v001',['*.py','*.json','*.md']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py','*.json']),
