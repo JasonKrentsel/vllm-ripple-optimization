@@ -1,0 +1,101 @@
+{
+  "name": "vllm-ripple",
+  "services": {
+    "vllm": {
+      "build": {
+        "context": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "deploy": {
+        "resources": {
+          "reservations": {
+            "devices": [
+              {
+                "capabilities": [
+                  "gpu"
+                ],
+                "driver": "nvidia",
+                "device_ids": [
+                  "0"
+                ]
+              }
+            ]
+          }
+        },
+        "placement": {}
+      },
+      "entrypoint": null,
+      "environment": {
+        "RIPPLE_PROFILE": "fair"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/usr/bin/python3.12",
+          "/opt/ripple/docker/healthcheck.py"
+        ],
+        "timeout": "10s",
+        "interval": "30s",
+        "retries": 3,
+        "start_period": "2h0m0s"
+      },
+      "image": "ripple-vllm:local",
+      "init": true,
+      "ipc": "host",
+      "network_mode": "host",
+      "platform": "linux/amd64",
+      "restart": "no",
+      "stop_grace_period": "45s",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "models",
+          "target": "/workspace/models",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "kernel-cache",
+          "target": "/workspace/ripple-opt/cold-serving-check-001",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "runs",
+          "target": "/workspace/ripple-opt/runs",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "deployments",
+          "target": "/workspace/ripple-opt/deployments",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "secrets",
+          "target": "/workspace/ripple-opt/secrets",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "deployments": {
+      "name": "vllm-ripple_deployments"
+    },
+    "kernel-cache": {
+      "name": "vllm-ripple_kernel-cache"
+    },
+    "models": {
+      "name": "vllm-ripple_models"
+    },
+    "runs": {
+      "name": "vllm-ripple_runs"
+    },
+    "secrets": {
+      "name": "vllm-ripple_secrets"
+    }
+  }
+}
