@@ -1,0 +1,32 @@
+{
+  "run_id": "candidate-sglang-torch-compile",
+  "base_url": "http://127.0.0.1:31000",
+  "memory_limit_bytes": 70000000000,
+  "startup_timeout_seconds": 1800,
+  "max_runtime_seconds": 7200,
+  "hypothesis": "Compile full target/draft verify forward for bs1/2; otherwise preserve valid003.",
+  "command": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/sglang-speed-candidates/bundle/serve_redhat.py",
+    "--target",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+    "--draft",
+    "/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2",
+    "--port",
+    "31000",
+    "--mem-fraction-static",
+    "0.62",
+    "--draft-tokens",
+    "8",
+    "--draft-kv-cache-dtype",
+    "fp8_e4m3",
+    "--max-running-requests",
+    "3",
+    "--chunked-prefill-size",
+    "1024",
+    "--graphs",
+    "--enable-torch-compile",
+    "--torch-compile-max-bs",
+    "2"
+  ]
+}
