@@ -48,9 +48,17 @@ def check(task_id, answer, finish, scratch_dir=None):
             child = subprocess.run([sys.executable, "-I", "-S", str(WORKER), str(root / "tests.json"), str(root / "code.py")], capture_output=True, text=True, timeout=10)
             result = json.loads(child.stdout)
             passed = child.returncode == 0 and result.get("pass") is True
+            cases = result.get("cases", [])
+            integer_contract = len(cases) == 96 and all(
+                isinstance(case.get("actual"), dict)
+                and set(case["actual"]) == {"subtotal", "discount", "shipping", "total"}
+                and all(type(value) is int for value in case["actual"].values())
+                for case in cases
+            )
+            passed = passed and integer_contract
         except subprocess.TimeoutExpired:
             return {"pass": False, "status": "fail", "reason": "Isolated worker timeout"}
-    return {"pass": passed, "status": "pass" if passed else "fail", "tests": result,
+    return {"pass": passed, "status": "pass" if passed else "fail", "tests": result, "integer_output_contract_pass": integer_contract,
             "cases_sha256": hashlib.sha256(json.dumps(code_cases(seed), sort_keys=True).encode()).hexdigest(), "worker_sha256": WORKER_SHA}
 
 

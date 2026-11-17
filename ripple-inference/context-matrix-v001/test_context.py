@@ -87,6 +87,13 @@ class ContextTests(unittest.TestCase):
 '''
         self.assertEqual(len(code_cases(99)), 96)
         self.assertTrue(check("repository_coding-99", source, "stop")["pass"])
+        float_result = check("repository_coding-99", source.replace("subtotal=subtotal,", "subtotal=subtotal * 1.0,"), "stop")
+        self.assertTrue(float_result["tests"]["pass"])
+        self.assertFalse(float_result["integer_output_contract_pass"])
+        self.assertFalse(float_result["pass"])
+        bool_result = check("repository_coding-99", source.replace("discount=discount,", "discount=discount if discount else False,"), "stop")
+        self.assertTrue(bool_result["tests"]["pass"])
+        self.assertFalse(bool_result["pass"])
         self.assertFalse(check("repository_coding-99", source.replace("subtotal +=", "subtotal -="), "stop")["pass"])
         self.assertFalse(check("repository_coding-99", "import os\n" + source, "stop")["pass"])
 
