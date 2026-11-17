@@ -1,0 +1,47 @@
+
+def invoice(lines, region, member):
+    sku_data = {
+        "SKU00": (800, 3),
+        "SKU01": (779, 4),
+        "SKU02": (827, 7),
+        "SKU03": (216, 1),
+        "SKU04": (431, 3),
+        "SKU05": (813, 7),
+        "SKU06": (395, 4),
+        "SKU07": (256, 2),
+        "SKU08": (760, 4),
+        "SKU09": (151, 2),
+        "SKU10": (395, 2),
+        "SKU11": (566, 7),
+    }
+    if isinstance(region, str):
+        region_data = {
+            "north": {"base": 26, "unit": 4, "free": 3641},
+            "south": {"base": 74, "unit": 2, "free": 2292},
+            "west": {"base": 43, "unit": 5, "free": 4165},
+        }[region]
+    else:
+        region_data = region
+
+    subtotal = 0
+    weight = 0
+    for sku, qty in lines:
+        price, w = sku_data[sku]
+        subtotal += price * qty
+        weight += w * qty
+
+    discount = 0
+    if member:
+        discount = (subtotal * 15) // 100
+
+    shipping = 0
+    if weight != 0 and (subtotal - discount) < region_data["free"]:
+        shipping = region_data["base"] + region_data["unit"] * weight
+
+    total = subtotal - discount + shipping
+    return {
+        "subtotal": subtotal,
+        "discount": discount,
+        "shipping": shipping,
+        "total": total,
+    }

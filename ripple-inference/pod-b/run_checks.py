@@ -16,7 +16,7 @@ import time
 ROOT = Path('/workspace/ripple-opt')
 PYTHON = ROOT / 'venvs/vllm-offline-check-001/bin/python'
 GPU_UUID = 'GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d'
-ALLOWED = {'pod-b-fp8-width7-control-001', 'pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003', 'pod-b-fp8-width15-prefillfair-004'}
+ALLOWED = {'pod-b-fp8-width7-control-001', 'pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003', 'pod-b-fp8-width15-prefillfair-004', 'pod-b-context-width7-control-005', 'pod-b-context-width15-candidate-006'}
 DEADLINE = datetime.datetime(2026, 11, 17, 7, 9, 59, tzinfo=datetime.timezone.utc)
 STAGES = ('general-short-c1', 'general-short-c2', 'reasoning-short-c1')
 
@@ -28,9 +28,12 @@ def main():
     parser.add_argument('--label', choices=('001', '002'), default='001')
     parser.add_argument('--stages', nargs='+', choices=STAGES + ('coding-short-c1', 'coding-short-c2'), default=STAGES)
     parser.add_argument('--server-manifest', type=Path)
+    parser.add_argument('--gates-only', action='store_true', help='Run feature and capacity gates only; no old speed matrix')
     args = parser.parse_args()
     if args.matrix_only and args.label == '001':
         parser.error('Preserve the initial attempt; matrix-only retry requires label002')
+    if args.matrix_only and args.gates_only:
+        parser.error('Choose matrix-only or gates-only, not both')
     run = ROOT / 'runs' / args.run_id
     server_manifest = args.server_manifest or run / 'inputs-manifest.json'
     if server_manifest.resolve().parent != run.resolve() or not server_manifest.is_file():
@@ -60,6 +63,7 @@ def main():
     report = {'run_id': args.run_id, 'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'gpu_uuid': uuid, 'started_unix': time.time(), 'steps': [], 'pass': False,
               'matrix_only_retry': args.matrix_only,
+              'gates_only': args.gates_only,
               'requested_stages': list(args.stages),
               'server_manifest': str(server_manifest),
               'server_manifest_sha256': hashlib.sha256(server_manifest.read_bytes()).hexdigest(),
@@ -106,15 +110,15 @@ def main():
                                               for name in ('smoke/summary.json', 'capacity/capacity-evidence.json')}
         report['feature_capacity_pass'] = True
         speed_pass = []
-        for stage in args.stages:
+        for stage in (() if args.gates_only else args.stages):
             stage_ok = execute(stage, auth + [ROOT / 'cache-control-v002/run_cold_stage.py', '--engine', 'vllm', '--stage', stage,
                     '--run-dir', run, '--server-manifest', server_manifest, '--python', PYTHON], required=False)
             strict_ok = execute(stage + '-strict', [PYTHON, ROOT / 'cache-control-v002/validate_matrix_streams.py',
                     '--stage-dir', run / ('matrix003-' + stage), '--output', run / ('strict-' + stage + '.json')], required=False)
             speed_pass.append(stage_ok and strict_ok)
         require_ready()
-        report['all_speed_groups_qualified'] = all(speed_pass)
-        report['pass'] = all(speed_pass)
+        report['all_speed_groups_qualified'] = all(speed_pass) if speed_pass else None
+        report['pass'] = args.gates_only or all(speed_pass)
     except Exception as exc:
         report['error'] = type(exc).__name__ + ': ' + str(exc)
         raise

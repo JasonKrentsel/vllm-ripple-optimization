@@ -1,0 +1,115 @@
+{
+  "run_id": "pod-b-context-width15-candidate-006",
+  "controller_sha256": "eafddbb0018680f36be4ffe7266748f8b7ea464049b1e9c6a7a5fcfcfb411cfd",
+  "gpu_uuid": "GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d",
+  "started_unix": 1794898372.0375106,
+  "steps": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/ripple_bench.py",
+        "smoke",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/smoke",
+        "--max-tokens",
+        "2048",
+        "--timeout",
+        "300"
+      ],
+      "started_unix": 1794898372.0377557,
+      "returncode": 0,
+      "finished_unix": 1794898376.9293258
+    },
+    {
+      "name": "capacity-reset",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/reset_owned_prefix.py",
+        "pod-b-context-width15-candidate-006",
+        "--label",
+        "capacity2048"
+      ],
+      "started_unix": 1794898376.9305294,
+      "returncode": 0,
+      "finished_unix": 1794898379.076748
+    },
+    {
+      "name": "capacity",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/ripple_bench.py",
+        "capacity",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/capacity",
+        "--max-tokens",
+        "2048",
+        "--timeout",
+        "1800",
+        "--concurrency",
+        "2",
+        "--context-tokens",
+        "131072"
+      ],
+      "started_unix": 1794898379.078376,
+      "returncode": 0,
+      "finished_unix": 1794898491.4615722
+    },
+    {
+      "name": "capacity-audit",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/capacity_evidence.py",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/capacity"
+      ],
+      "started_unix": 1794898491.4626431,
+      "returncode": 0,
+      "finished_unix": 1794898491.5403998
+    }
+  ],
+  "pass": true,
+  "matrix_only_retry": false,
+  "gates_only": true,
+  "requested_stages": [
+    "general-short-c1",
+    "general-short-c2",
+    "reasoning-short-c1"
+  ],
+  "server_manifest": "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/inputs-manifest.json",
+  "server_manifest_sha256": "31d329261593ff08f4121722724bbe8e5066e3269903bb8aa20d0fd798f98b29",
+  "capacity_output_tokens": 2048,
+  "scope": "Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.",
+  "feature_capacity_pass": true,
+  "all_speed_groups_qualified": null,
+  "finished_unix": 1794898491.5411332
+}
