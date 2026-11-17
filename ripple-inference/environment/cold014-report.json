@@ -1,0 +1,2488 @@
+{
+  "gpu_execution": false,
+  "cache_read_only": true,
+  "environment_directory": "/workspace/ripple-opt/cold-serving-check-001/vllm-flashinfer-autotune/v2/ed76a4cc5f7b6139",
+  "environment_hash": "ed76a4cc5f7b6139",
+  "manifest": {
+    "cache_schema": "v2",
+    "cublas_version": "13.4.0",
+    "cuda_version": "13.2",
+    "cudnn_frontend_version": "1.32.3",
+    "cudnn_version": "92400",
+    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:e10c45f1c1f9e2df72be999b3154af818f779c0b37ea5b5458e47031406a80ac;nvidia-cutlass-dsl-libs-base==4.8.0:9cf6fb721ce1a6a0a6696482c2934a0b7ba610ede87f9f843b70dc0c2c96d284;nvidia-cutlass-dsl-libs-core==4.8.0:fc32aacf33bf8e8470eda52ec6ef7e7b1e013a7b695e15a5c75bb87045265a1e;nvidia-cutlass-dsl-libs-cu12==4.8.0:2f08e26982d625b73ca7ce7ecf43f20b22fb7f90f84985b7b0f1fabdb4bac274;nvidia-cutlass-dsl-libs-cu13==4.8.0:f255e81ab44f09b40cf1cfdbf8af608696f4db2aaadadce5447a9979562a31ee;nvidia-cutlass-dsl==4.8.0:5ef385c60d05e48d0f0961ec8c9d38d90b0d643f7a878806c836a509f405fa9e;torch==2.14.0+cu132:feb13732223ab940e4009b4ca4139b9a3b00a97f4e728d3cb3871ecf749bd323",
+    "flashinfer_version": "0.7.4",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  },
+  "total_entry_count": 24,
+  "cutlass_fp4_entry_count": 24,
+  "shapes": {
+    "N=5120,K=40960": {
+      "M_buckets": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        768,
+        1024
+      ],
+      "M8_and_M16_present": true
+    },
+    "N=81920,K=5120": {
+      "M_buckets": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        768,
+        1024
+      ],
+      "M8_and_M16_present": true
+    }
+  },
+  "entries": [
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((64, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "0e134c789e8214e1bd908717.json",
+      "file_sha256": "949966b4712f00612fb2a5c3d593d7d109a2fcdfd49dd0e0e29fc447a9f31eb0",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 6,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  64,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 64,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((128, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "167091b4d7af76855659e763.json",
+      "file_sha256": "20c43609450fc8017287fef3b56da8a3bdf01d249faece040244c8db2c15bea7",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 14,
+      "tactic_description": {
+        "tile": "128x64x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  128,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 128,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((16, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "1718258f3c60d66ba3bf38eb.json",
+      "file_sha256": "5a67e7f969dbd1582380c24a6c3dce1f004807ab73635583fa377e153fe306ca",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 2,
+      "tactic_description": {
+        "tile": "128x32x64B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  16,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 16,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1024, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "478375b0148a8ffad0f7c7ca.json",
+      "file_sha256": "3a5b3f79f44c225cb5e067e4fd90b14d55d383251c044760a74a622b00ba2277",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 24,
+      "tactic_description": {
+        "tile": "256x128x64B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  1024,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 1024,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((8, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "511d54026d67dd302ff5c722.json",
+      "file_sha256": "3218b8cf0bfb6b04ac0f947de7d5d72593ec95252793d13d670bbbbd799b0543",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 6,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  8,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 8,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((2, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "525282dcafd6796dc98cda30.json",
+      "file_sha256": "d007fa1761f80a81cfb5678f1485df594f9defa9a74dc7e8c28a13a2c35085fe",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 6,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  2,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 2,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((32, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "5c7ca891f06ca02d8bc2e093.json",
+      "file_sha256": "e8ae31dff7c571a24baeae660990ab1610ae35a905b010ff3cfdd1b87c46e433",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 6,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  32,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 32,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((256, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "5c95ed7c9777432ce4570387.json",
+      "file_sha256": "98f69eb4ece96cde146c1276725a25cad72fb08a9ca492aeb6e144ef637fe7dd",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 18,
+      "tactic_description": {
+        "tile": "128x128x64B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  256,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 256,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((128, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "62d9cc8b179300e5a9d75cf2.json",
+      "file_sha256": "0c4e63350d200964d6fc988bdd3acd9a3ef8c56a1b6a66d191013a48726262b9",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 15,
+      "tactic_description": {
+        "tile": "128x64x128B",
+        "swap_ab": false,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  128,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 128,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((4, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "65e87501dbaeed68148bc492.json",
+      "file_sha256": "5488a761f2f38fce528b129a52ad8b15fd2a1835f894c9f0c7d1a70644e7abfd",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 6,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  4,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 4,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((512, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "6dbe81eb36d4e169ef6616ee.json",
+      "file_sha256": "17fbda346339d6879b4baa8e1ad1466691928bf117e3330450087f013d650364",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 26,
+      "tactic_description": {
+        "tile": "256x128x64B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  512,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 512,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((4, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "6ea225289ea01d9904588a2c.json",
+      "file_sha256": "61caf8d97884092a16457bdcba7e0c0fbd5322a05126d78f8fa9bde11fc0f4c1",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 0,
+      "tactic_description": {
+        "tile": "128x32x64B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  4,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 4,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1024, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "73012bfa763c2da1ea08dd39.json",
+      "file_sha256": "c57322a7e968a39d81116ed23f4b8b43410703e2d352099eb27069b808a0d0de",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 27,
+      "tactic_description": {
+        "tile": "256x128x64B",
+        "swap_ab": false,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  1024,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 1024,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((32, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "7f7e9af6b5a8745c653c0de1.json",
+      "file_sha256": "795f6b50d8f72e00b5dd3de3487b6e295d1aeed71aa9c5e665c36e5535aed1d7",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 0,
+      "tactic_description": {
+        "tile": "128x32x64B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  32,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 32,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((768, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "8274c2ca85ef842fdb191938.json",
+      "file_sha256": "789a99c69f4e062841c002a01ba95cfbab605752a06ce4ebce2e84c1bf59b162",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 18,
+      "tactic_description": {
+        "tile": "128x128x64B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  768,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 768,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((512, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "8b25129762b71284a11a60b2.json",
+      "file_sha256": "262aab241ccd7053a5743775b90ee434fecedfcc6b3c518513f21df703b7222e",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 27,
+      "tactic_description": {
+        "tile": "256x128x64B",
+        "swap_ab": false,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  512,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 512,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((768, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "8db03b44aba206a3880df195.json",
+      "file_sha256": "29441c8384d9a7d694c3c5f8225f752ad9632d3aa664936dbad362bcd13e508d",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 26,
+      "tactic_description": {
+        "tile": "256x128x64B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  768,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 768,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((256, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "a0faa340a075e60dacf0691b.json",
+      "file_sha256": "ce33a641d184af6c7d476e92249c136d250965fd0ec59429ecf1aa58903be170",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 23,
+      "tactic_description": {
+        "tile": "128x128x128B",
+        "swap_ab": false,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  256,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 256,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((16, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "bafd5c2d3a6f28e3fe2e811d.json",
+      "file_sha256": "75ce2a52e2a9c521e228df903bead40ca58d08abe4b4e7fa4f7c4acb4dcc6b29",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 4,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  16,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 16,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "dcc3ad4ef789aa4a8360eac0.json",
+      "file_sha256": "b7b4a85fd6125b8a6777eea66f7468e1434531df67740eeb4189df0ce2bf56b2",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 4,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 1,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((8, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "ec26cbba8a013e8138a7f910.json",
+      "file_sha256": "99ad7602da480cab6a4f0237bbf98e2a2be71bb39809afb1b2732b65c5169aae",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 4,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  8,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 8,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+      "file": "eceb074a8d540d5f41afb566.json",
+      "file_sha256": "53027f2f0d6a50cb04eb09d7b91592f2859343dba7e51080181a9986cba60c55",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 6,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "StreamK",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  1,
+                  20480
+                ]
+              },
+              {
+                "__tuple__": [
+                  20480,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  5120
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 1,
+      "N": 5120,
+      "K": 40960
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((2, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "f2cf2312e98c320edb530c6c.json",
+      "file_sha256": "a6b9605e19f94d9b1c50987e92687373c48ff91483d19c0234e0fafd709f34d5",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 4,
+      "tactic_description": {
+        "tile": "128x32x128B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  2,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 2,
+      "N": 81920,
+      "K": 5120
+    },
+    {
+      "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((64, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+      "file": "fddd3f0280a156817d2bbf64.json",
+      "file_sha256": "0c49de95b1a2ab86f7d5cb402c60c2db30da7f5eb14abfa86c05e69cad242f72",
+      "runner": "CutlassFp4GemmRunner",
+      "tactic": 12,
+      "tactic_description": {
+        "tile": "128x64x128B",
+        "swap_ab": true,
+        "scheduler": "DP",
+        "kind": "tuned_id"
+      },
+      "profiling_policy": [
+        "cuda_graph_profile_replays",
+        1,
+        "l2_cache_policy",
+        "cold"
+      ],
+      "key_fields_raw": {
+        "__tuple__": [
+          "fp4_gemm",
+          "CutlassFp4GemmRunner",
+          {
+            "__tuple__": [
+              {
+                "__tuple__": [
+                  64,
+                  2560
+                ]
+              },
+              {
+                "__tuple__": [
+                  2560,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  320
+                ]
+              },
+              {
+                "__tuple__": [
+                  320,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": []
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1,
+                  81920
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  0
+                ]
+              },
+              {
+                "__tuple__": [
+                  -1
+                ]
+              }
+            ]
+          },
+          {
+            "__tuple__": []
+          }
+        ]
+      },
+      "shape_verified": true,
+      "M": 64,
+      "N": 81920,
+      "K": 5120
+    }
+  ],
+  "files": [
+    {
+      "file": "manifest.json",
+      "sha256": "8afaa7eb5b3c530d8164c9d1464913c9873f12d61106ae0ed8159dd8e095da6a",
+      "bytes": 975
+    },
+    {
+      "file": "entries/0e134c789e8214e1bd908717.json",
+      "sha256": "949966b4712f00612fb2a5c3d593d7d109a2fcdfd49dd0e0e29fc447a9f31eb0",
+      "bytes": 1395
+    },
+    {
+      "file": "entries/167091b4d7af76855659e763.json",
+      "sha256": "20c43609450fc8017287fef3b56da8a3bdf01d249faece040244c8db2c15bea7",
+      "bytes": 1398
+    },
+    {
+      "file": "entries/1718258f3c60d66ba3bf38eb.json",
+      "sha256": "5a67e7f969dbd1582380c24a6c3dce1f004807ab73635583fa377e153fe306ca",
+      "bytes": 1395
+    },
+    {
+      "file": "entries/478375b0148a8ffad0f7c7ca.json",
+      "sha256": "3a5b3f79f44c225cb5e067e4fd90b14d55d383251c044760a74a622b00ba2277",
+      "bytes": 1398
+    },
+    {
+      "file": "entries/511d54026d67dd302ff5c722.json",
+      "sha256": "3218b8cf0bfb6b04ac0f947de7d5d72593ec95252793d13d670bbbbd799b0543",
+      "bytes": 1393
+    },
+    {
+      "file": "entries/525282dcafd6796dc98cda30.json",
+      "sha256": "d007fa1761f80a81cfb5678f1485df594f9defa9a74dc7e8c28a13a2c35085fe",
+      "bytes": 1393
+    },
+    {
+      "file": "entries/5c7ca891f06ca02d8bc2e093.json",
+      "sha256": "e8ae31dff7c571a24baeae660990ab1610ae35a905b010ff3cfdd1b87c46e433",
+      "bytes": 1395
+    },
+    {
+      "file": "entries/5c95ed7c9777432ce4570387.json",
+      "sha256": "98f69eb4ece96cde146c1276725a25cad72fb08a9ca492aeb6e144ef637fe7dd",
+      "bytes": 1398
+    },
+    {
+      "file": "entries/62d9cc8b179300e5a9d75cf2.json",
+      "sha256": "0c4e63350d200964d6fc988bdd3acd9a3ef8c56a1b6a66d191013a48726262b9",
+      "bytes": 1396
+    },
+    {
+      "file": "entries/65e87501dbaeed68148bc492.json",
+      "sha256": "5488a761f2f38fce528b129a52ad8b15fd2a1835f894c9f0c7d1a70644e7abfd",
+      "bytes": 1393
+    },
+    {
+      "file": "entries/6dbe81eb36d4e169ef6616ee.json",
+      "sha256": "17fbda346339d6879b4baa8e1ad1466691928bf117e3330450087f013d650364",
+      "bytes": 1398
+    },
+    {
+      "file": "entries/6ea225289ea01d9904588a2c.json",
+      "sha256": "61caf8d97884092a16457bdcba7e0c0fbd5322a05126d78f8fa9bde11fc0f4c1",
+      "bytes": 1391
+    },
+    {
+      "file": "entries/73012bfa763c2da1ea08dd39.json",
+      "sha256": "c57322a7e968a39d81116ed23f4b8b43410703e2d352099eb27069b808a0d0de",
+      "bytes": 1400
+    },
+    {
+      "file": "entries/7f7e9af6b5a8745c653c0de1.json",
+      "sha256": "795f6b50d8f72e00b5dd3de3487b6e295d1aeed71aa9c5e665c36e5535aed1d7",
+      "bytes": 1393
+    },
+    {
+      "file": "entries/8274c2ca85ef842fdb191938.json",
+      "sha256": "789a99c69f4e062841c002a01ba95cfbab605752a06ce4ebce2e84c1bf59b162",
+      "bytes": 1398
+    },
+    {
+      "file": "entries/8b25129762b71284a11a60b2.json",
+      "sha256": "262aab241ccd7053a5743775b90ee434fecedfcc6b3c518513f21df703b7222e",
+      "bytes": 1396
+    },
+    {
+      "file": "entries/8db03b44aba206a3880df195.json",
+      "sha256": "29441c8384d9a7d694c3c5f8225f752ad9632d3aa664936dbad362bcd13e508d",
+      "bytes": 1396
+    },
+    {
+      "file": "entries/a0faa340a075e60dacf0691b.json",
+      "sha256": "ce33a641d184af6c7d476e92249c136d250965fd0ec59429ecf1aa58903be170",
+      "bytes": 1396
+    },
+    {
+      "file": "entries/bafd5c2d3a6f28e3fe2e811d.json",
+      "sha256": "75ce2a52e2a9c521e228df903bead40ca58d08abe4b4e7fa4f7c4acb4dcc6b29",
+      "bytes": 1393
+    },
+    {
+      "file": "entries/dcc3ad4ef789aa4a8360eac0.json",
+      "sha256": "b7b4a85fd6125b8a6777eea66f7468e1434531df67740eeb4189df0ce2bf56b2",
+      "bytes": 1391
+    },
+    {
+      "file": "entries/ec26cbba8a013e8138a7f910.json",
+      "sha256": "99ad7602da480cab6a4f0237bbf98e2a2be71bb39809afb1b2732b65c5169aae",
+      "bytes": 1391
+    },
+    {
+      "file": "entries/eceb074a8d540d5f41afb566.json",
+      "sha256": "53027f2f0d6a50cb04eb09d7b91592f2859343dba7e51080181a9986cba60c55",
+      "bytes": 1393
+    },
+    {
+      "file": "entries/f2cf2312e98c320edb530c6c.json",
+      "sha256": "a6b9605e19f94d9b1c50987e92687373c48ff91483d19c0234e0fafd709f34d5",
+      "bytes": 1391
+    },
+    {
+      "file": "entries/fddd3f0280a156817d2bbf64.json",
+      "sha256": "0c49de95b1a2ab86f7d5cb402c60c2db30da7f5eb14abfa86c05e69cad242f72",
+      "bytes": 1394
+    }
+  ],
+  "scope": "Stored choices only; does not prove runtime replay, speedup, or baseline-era identity",
+  "comparison": {
+    "same_environment_manifest": false,
+    "common_entries": 24,
+    "changed_tactics": [
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1024, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+        "M": 1024,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 27,
+        "new_tactic": 24,
+        "old_kernel": {
+          "tile": "256x128x64B",
+          "swap_ab": false,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "256x128x64B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((4, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+        "M": 4,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 4,
+        "new_tactic": 0,
+        "old_kernel": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "128x32x64B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1024, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+        "M": 1024,
+        "N": 5120,
+        "K": 40960,
+        "old_tactic": 26,
+        "new_tactic": 27,
+        "old_kernel": {
+          "tile": "256x128x64B",
+          "swap_ab": true,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "256x128x64B",
+          "swap_ab": false,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((32, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+        "M": 32,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 4,
+        "new_tactic": 0,
+        "old_kernel": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "128x32x64B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((256, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+        "M": 256,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 19,
+        "new_tactic": 23,
+        "old_kernel": {
+          "tile": "128x128x64B",
+          "swap_ab": false,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "128x128x128B",
+          "swap_ab": false,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+        "M": 1,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 0,
+        "new_tactic": 4,
+        "old_kernel": {
+          "tile": "128x32x64B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((1, 20480), (20480, 5120), (-1, 2560), (2560, 5120), (), (0,), (-1, 5120), (0,), (0,), (-1,)), ())",
+        "M": 1,
+        "N": 5120,
+        "K": 40960,
+        "old_tactic": 2,
+        "new_tactic": 6,
+        "old_kernel": {
+          "tile": "128x32x64B",
+          "swap_ab": true,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "StreamK",
+          "kind": "tuned_id"
+        }
+      },
+      {
+        "key": "('fp4_gemm', 'CutlassFp4GemmRunner', ((64, 2560), (2560, 81920), (-1, 320), (320, 81920), (), (0,), (-1, 81920), (0,), (0,), (-1,)), ())",
+        "M": 64,
+        "N": 81920,
+        "K": 5120,
+        "old_tactic": 4,
+        "new_tactic": 12,
+        "old_kernel": {
+          "tile": "128x32x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        },
+        "new_kernel": {
+          "tile": "128x64x128B",
+          "swap_ab": true,
+          "scheduler": "DP",
+          "kind": "tuned_id"
+        }
+      }
+    ],
+    "changed_M8_M16_tactics": [],
+    "speedup_proven": false
+  }
+}

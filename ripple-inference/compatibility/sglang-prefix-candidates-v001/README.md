@@ -1,0 +1,20 @@
+# Isolated SGLang prefix-cache candidates
+
+Both configurations are **UNVERIFIED**. They are source-bound preparations for the primary agent; no environment, GPU, or archived baseline was modified. Stage this directory as `/workspace/ripple-opt/sglang-prefix-candidates-v001/` and freeze the exact config, wrapper, vendor files and benchmark input epoch before running under the existing guard.
+
+| Candidate | Reference | Explicit serving changes |
+|---|---|---|
+| `candidate-sglang-prefix-bf16-001` | Valid003, BF16 draft weights/FP8 draft KV | Remove `--disable-radix-cache`; add `--swa-full-tokens-ratio 0.032`; static fraction0.62→0.64 |
+| `candidate-sglang-prefix-fp8-001` | Isolated `candidate-sglang-draft-fp8-001` | Remove `--disable-radix-cache`; add ratio0.032; retain static fraction0.62 and online `w8a8_fp8` draft linears |
+
+Everything else in the serving argv stays as its respective reference: exact target CT mixed NVFP4/FP8 validation, FP8 target/draft KV, target FlashInfer, draft Triton,16K draft window, width8, graphs bs1/2, three request slots for a two-request workload,1024 prefill chunks and262400 requested full-token cap. No compile setting or target/draft quantization change is bundled with either prefix change. Secret handling and all vendor bytes remain unchanged. `prepare_and_validate.py` recreates the bundles and proves the CPU-resolved flag differences; it refuses different existing output bytes.
+
+The two-step variant at fraction0.62 is **not sufficient for the BF16 reference by source budget math**. Radix-enabled pool sizing includes the DFlash KV bytes/token; the disabled-radix chunk-cap branch omits that term. The BF16 candidate's0.64 fraction compensates for the changed budgeting path. This does not guarantee equal physical memory usage:262400 is an upper bound, allocator/graph/retention metadata also matter, and the run may resolve fewer slots or cross the70GB guard. The FP8 reference may free sufficient weight memory to retain full capacity at0.62, but that must be measured. See `../PREFIX-CACHE-COMPATIBILITY.md` for formulas and the corrected distinction between required bytes and actual allocated capacity.
+
+Prioritize the isolated FP8 draft trial first. If it passes features and improves measured output speed, test its prefix-enabled0.62 derivative. The BF160.64 candidate provides a separate fallback/control. Do not combine either with a compile trial until individual behavior is understood.
+
+Before benchmarking, require startup readback of `UnifiedRadixCache` with FULL+SWA components, **at least262400 actual full tokens**, expected8396 SWA tokens at page1, unchanged FP8 draft pool geometry, target/draft graph capture and selector folding. A warning that the profiled token count is smaller than262400 is a capacity failure for this candidate, not success because the CLI requested more. Reject a total-memory peak at or above70,000,000,000 bytes. Then pass required smokes, a correct natural reasoning task, exact-prompt warm replay with positive cached-token evidence, real tool continuation, and two distinct near128K requests with actual overlap, no preemption/retraction and quality checks. Observe eviction/lock pressure;8396 slots is not a promise of indefinite cached-prefix retention.
+
+003 already disabled fused multilayer KV materialization for NoPE layer4; the FP8 derivative additionally loses the per-layer raw KV-only projection. This source audit does not attribute a speed delta to that change without a profile. Prefix reuse can reduce prefill interference with another stream, but report TTFT, early/interior output TPS and task correctness separately.
+
+Wrapper SHA256s: BF16 `9a5179020267c59250cf7b6669f8d553e8f96ad5be6ee037bbfee56294c1cc71`; FP8 `2e529320e5b5e3f3ecd11ff350c22920ebf933988e7e49e309e8e948d668b42b`. Config hashes and complete normalized argv are in `local-validation.json`. `pool-budget-source-check.json` records CPU execution of isolated source sizing methods against synthetic budget inputs; it is not a measured GPU budget.

@@ -1,0 +1,106 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer. Need parse archive. User asks: \"Independent archive 192504. Use only this archive.\nEARLY_KEY=djxhgipkacsvqpqofb\nentry 0... \n...\nentry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\nMIDDLE_KEY=tgplzkfibacpfzxnko\n584; segment=597054\nentry 2292...\n...\nentry 4546...\nentry \nLATE_KEY=kpkrbzraxujifoxaxy\nEnd of archive. Retrieve the values of EARLY_KEY, MIDDLE_KEY, LATE_KEY. Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\"\n\nNeed identify values. EARLY_KEY given at top: djxhgipkacsvqpqofb. MIDDLE_KEY appears after entry 2291 count=563 then line \"MIDDLE_KEY=tgplzkfibacpfzxnko\" then next line \"584; segment=597054\" likely due line wrap? Need determine actual MIDDLE_KEY value maybe tgplzkfibacpfzxnko? Wait archive has keys inserted in middle of entry? Let's inspect around entry 2291:\nentry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\nMIDDLE_KEY=tgplzkfibacpfzxnko\n584; segment=597054\nentry 2292: ...\nThis suggests entry 2291 count should be 563584? The MIDDLE_KEY line inserted between count=563 and 584; segment=597054. So MIDDLE_KEY value is tgplzkfibacpfzxnko. But maybe the key itself is \"tgplzkfibacpfzxnko\" and the \"584; segment=597054\" is continuation of entry 2291 count=563584. Need retrieve MIDDLE_KEY. LATE_KEY at end: kpkrbzraxujifoxaxy. Need return ANSWER=djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbzraxujifoxaxy. Then explain archive record format.\n\nNeed be careful: The archive record format: entries have name, count, segment. Keys inserted as standalone lines? EARLY_KEY at beginning, MIDDLE_KEY in middle, LATE_KEY at end. Need explain. Maybe \"Independent archive 192504\" maybe archive ID. Entries numbered 0-4546? Actually entry 4546 then \"entry \" incomplete? Let's inspect end:\nentry 4546: name=gctezvupnukljynkbmhf; count=322424; segment=197872\nentry \nLATE_KEY=kpkrbzraxujifoxaxy\nEnd of archive.\nThere is \"entry \" incomplete before LATE_KEY. Maybe LATE_KEY inserted after entry 4546? Actually line \"entry \" then LATE_KEY. Could be entry 4547? But no. Need explain format: Each record line begins \"entry N: name=<20-char lowercase alphanumeric>; count=<integer>; segment=<integer>\". Keys are standalone metadata lines: EARLY_KEY=..., MIDDLE_KEY=..., LATE_KEY=... inserted at beginning/middle/end. The MIDDLE_KEY line interrupts an entry's count field? Wait line \"entry 2291: name=...; count=563\" then MIDDLE_KEY line then \"584; segment=597054\". That means the archive text has a key inserted in the middle of a record, splitting count value \"563\" and \"584\" across lines. But if we parse strictly, entry 2291 count is incomplete? The key line is not part of entry. The actual count likely 563584. But user asks retrieve values of keys, not parse entries. Need mention that MIDDLE_KEY appears embedded between fragments of entry 2291, so the surrounding entry's count is split as 563 + 584 = 563584 if reconstructing. But maybe not necessary. Need explain archive record format.\n\nNeed ensure no hidden trick: \"Use only this archive.\" They want values. The keys are explicitly labeled. EARLY_KEY=djxhgipkacsvqpqofb. MIDDLE_KEY=tgplzkfibacpfzxnko. LATE_KEY=kpkrbzraxujifoxaxy. Return in order as ANSWER=value|value|value. Then explain archive record format.\n\nNeed maybe mention \"entry 2291 count=563\" and \"584; segment=597054\" due key insertion. The MIDDLE_KEY line is inserted after \"count=563\" and before \"584; segment=597054\", so if reconstructing entry 2291, count=563584. But the key value itself is tgplzkfibacpfzxnko. Need maybe note that the archive record format is line-oriented: header \"Independent archive 192504\", key lines, entry lines, end marker. Entry fields separated by semicolons: name, count, segment. Names are 20 lowercase letters? Let's check names length: btgoqqexzlgammewdnnx = 20? b t g o q q e x z l g a m m e w d n n x = 20. Counts up to 999999? segments up to 999999? Actually segment values up to 999? They are 6-digit? Some 4-digit? e.g. segment=4194, 37610, 884378. Counts up to 999? Some 1407, 79, 10383. So integers. Entry index sequential from 0 to 4546? Last complete entry 4546. There is \"entry \" incomplete before LATE_KEY maybe due truncation? Wait archive ends:\nentry 4546: name=gctezvupnukljynkbmhf; count=322424; segment=197872\nentry \nLATE_KEY=kpkrbzraxujifoxaxy\nEnd of archive.\nThere is \"entry \" line with no number. Could be an incomplete entry due key insertion? Actually LATE_KEY inserted after \"entry \" maybe splitting an entry header? Let's inspect: \"entry \\nLATE_KEY=...\" Maybe the LATE_KEY line is inserted after the word \"entry \" of entry 4547? That would mean there is an incomplete entry 4547 header before LATE_KEY. But no data. Maybe the archive was truncated at entry 4547? The line \"entry \" could be start of next entry, then LATE_KEY inserted, then End. But user asks only keys. We can mention LATE_KEY appears after an incomplete \"entry \" fragment at end. But maybe not needed.\n\nNeed maybe explain \"archive record format\" in general: It is a synthetic archive with an archive identifier, three key markers, and a sequence of records. Each record line has format:\nentry <index>: name=<20-char string>; count=<integer>; segment=<integer>\nThe keys are standalone lines:\nEARLY_KEY=<20-char string>\nMIDDLE_KEY=<20-char string>\nLATE_KEY=<20-char string>\nThey may be inserted at beginning, middle, end, and can interrupt a record line (as with MIDDLE_KEY splitting entry 2291's count). The end marker is \"End of archive.\" The values are 20-character lowercase alphanumeric strings. The entry index is zero-based and sequential. Count and segment are numeric fields. The archive ID is 192504.\n\nNeed answer exactly: ANSWER=djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbzraxujifoxaxy\n\nThen explanation. Ensure no extra before ANSWER? User says \"Return them in that order as ANSWER=value|value|value. Then explain...\" So final should start with ANSWER=... then explanation. Could include newline.\n\nNeed consider if MIDDLE_KEY value might be \"tgplzkfibacpfzxnko584\" because line break? Let's parse: \nentry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\nMIDDLE_KEY=tgplzkfibacpfzxnko\n584; segment=597054\nThe line \"MIDDLE_KEY=tgplzkfibacpfzxnko\" is complete. The next line starts \"584; segment=597054\". So key value is tgplzkfibacpfzxnko. The \"584\" is continuation of count. So yes.\n\nCould there be a trick: The MIDDLE_KEY line is inserted in the middle of the archive, but the value might be \"tgplzkfibacpfzxnko584\" if the key line and next line are concatenated? No, because key line ends with newline. The next line is not part of key. The key label is MIDDLE_KEY=... and value ends at newline. So value is tgplzkfibacpfzxnko.\n\nNeed maybe mention \"The MIDDLE_KEY line interrupts entry 2291: the count field is split as 563 and 584, so the full count would be 563584.\" This is a nice explanation of format anomaly.\n\nLet's craft final with desired oververbosity 5: concise but explanatory. Include answer line and explanation.\n\nNeed ensure no markdown table? Fine.\n\nFinal:\nANSWER=djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbzraxujifoxaxy\n\nExplanation:\n- Archive header: Independent archive 192504.\n- Key records are standalone lines with labels EARLY_KEY, MIDDLE_KEY, LATE_KEY; values are 20-char lowercase alphanumeric strings.\n- Entry records are lines: entry <index>: name"
+  },
+  "metrics": {
+    "engine": "sglang",
+    "wall_started_unix": 1794868407.52306,
+    "wall_finished_unix": 1794868563.0417838,
+    "response_s": 155.51837857498322,
+    "first_output_delta_s": 91.87970694398973,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 91.87970694398973,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 155.51724996499252,
+    "output_chunk_count": 508,
+    "completion_tokens": 2048,
+    "completion_tokens_per_response_second": 13.168861576141989,
+    "generation_span_normalized_tps": 32.16654670851156,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.149521239916794,
+    "usage": {
+      "prompt_tokens": 128991,
+      "total_tokens": 131039,
+      "completion_tokens": 2048,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0
+    },
+    "finish_reason": "length",
+    "server_metrics": null,
+    "speculative_decoding": {
+      "num_spec_steps": 508,
+      "num_accepted_draft_tokens": 1543,
+      "num_draft_tokens": null,
+      "num_verified_draft_tokens": null,
+      "num_draft_tokens_nominal": 3556,
+      "acceptance_histogram": [
+        127,
+        69,
+        62,
+        51,
+        43,
+        23,
+        21,
+        112
+      ],
+      "draft_acceptance_rate": null,
+      "nominal_draft_acceptance_rate": 0.4339145106861642,
+      "mean_acceptance_length": 4.03740157480315,
+      "mean_acceptance_length_definition": "1 + verifier-accepted drafts / verification rounds; includes one nominal bonus per round, before grammar truncation",
+      "server_reported_mean_acceptance_length": 4.031496062992126,
+      "server_reported_mean_acceptance_length_definition": "SGLang completion_tokens / verification rounds",
+      "server_reported_draft_acceptance_rate": 0.4339145106861642,
+      "proposal_denominator_kind": "configured_width_times_verification_rounds",
+      "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts"
+    },
+    "speculative_decoding_normalization": {
+      "engine": "sglang",
+      "source": "sglext.spec_tokens_details",
+      "schema_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "snapshot_count": 1,
+      "proposal_denominator_kind": "configured_width_times_verification_rounds",
+      "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts",
+      "location": "event",
+      "snapshot_policy": "last details object; all raw occurrences retained",
+      "status": "validated",
+      "actual_proposed_and_verified_counts": "unavailable in this pinned response schema"
+    },
+    "speculation_active": true,
+    "sglext_raw": [
+      {
+        "elapsed_s": 155.51782016502693,
+        "location": "event",
+        "value": {
+          "spec_tokens_details": {
+            "spec_accept_rate": 0.4339145106861642,
+            "spec_accept_length": 4.031496062992126,
+            "spec_cap_length": 0.0,
+            "spec_block_accept_length": 0.0,
+            "spec_num_correct_drafts": 1543,
+            "spec_num_proposed_drafts": 3556,
+            "spec_verify_ct": 508,
+            "spec_correct_drafts_histogram": [
+              127,
+              69,
+              62,
+              51,
+              43,
+              23,
+              21,
+              112
+            ],
+            "spec_cap_lens_histogram": []
+          }
+        }
+      }
+    ],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 2045,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "baseline-sglang-dflash-fp8kv-001",
+  "base_url": "http://127.0.0.1:31000",
+  "memory_limit_bytes": 70000000000,
+  "startup_timeout_seconds": 1800,
+  "max_runtime_seconds": 7200,
+  "hypothesis": "The pinned vendor quantization-aware adapter can serve the exact Red Hat checkpoint with FP8 target KV and BF16 DFlash2 without a model-support port. Runtime compatibility smoke only; graphs disabled initially.",
+  "command": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/sglang-candidate/serve_redhat.py",
+    "--target",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+    "--draft",
+    "/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2",
+    "--port",
+    "31000",
+    "--mem-fraction-static",
+    "0.62",
+    "--draft-tokens",
+    "8"
+  ]
+}

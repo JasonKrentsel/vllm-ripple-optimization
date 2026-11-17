@@ -1,0 +1,41 @@
+{
+  "run_id": "candidate-sglang-draft-fp8-001",
+  "base_url": "http://127.0.0.1:31000",
+  "memory_limit_bytes": 70000000000,
+  "startup_timeout_seconds": 1800,
+  "max_runtime_seconds": 7200,
+  "hypothesis": "Only draft weight quantization changes from valid003: online w8a8_fp8 for supported draft linears. Target RedHat compressed-tensors mixed FP8/NVFP4 and draft FP8 KV remain unchanged. No torch.compile addition. Runtime unverified.",
+  "command": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/sglang-draft-fp8-001/bundle/serve_redhat.py",
+    "--target",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+    "--draft",
+    "/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2",
+    "--port",
+    "31000",
+    "--mem-fraction-static",
+    "0.62",
+    "--draft-tokens",
+    "8",
+    "--draft-kv-cache-dtype",
+    "fp8_e4m3",
+    "--max-running-requests",
+    "3",
+    "--chunked-prefill-size",
+    "1024",
+    "--graphs"
+  ],
+  "expected_quantization": {
+    "target": "compressed-tensors",
+    "target_format": "mixed-precision",
+    "target_group_formats": [
+      "float-quantized",
+      "nvfp4-pack-quantized"
+    ],
+    "target_kv": "fp8_e4m3",
+    "draft_linear_weights": "w8a8_fp8 (online)",
+    "draft_kv": "fp8_e4m3",
+    "runtime_validated": false
+  }
+}

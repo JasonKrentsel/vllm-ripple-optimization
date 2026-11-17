@@ -1,0 +1,4001 @@
+{
+  "mode": "bench",
+  "label": "vllm-003-dflash7-c1-first",
+  "wall_s": 69.17137090989854,
+  "pass": false,
+  "success_count": 4,
+  "task_count": 12,
+  "success_rate": 0.3333333333333333,
+  "successful_tasks_per_second": 0.05782739227780135,
+  "median_successful_task_s": 10.293565395986661,
+  "completion_tokens": null,
+  "telemetry": {
+    "sample_count": 231,
+    "sampled_peak_gpu_memory_bytes": 69535268864,
+    "maximum_sampled_running_requests": 1.0,
+    "counter_deltas": {
+      "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"ripple\"}": 1286.0,
+      "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"ripple\"}": 9002.0,
+      "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"ripple\"}": 5231.0,
+      "vllm:spec_decode_num_verified_tokens_total{engine=\"0\",model_name=\"ripple\"}": 9002.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 1092.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 941.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 808.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 703.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 620.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 556.0,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 511.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 1286.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 1286.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 1286.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 1286.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 1286.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 1286.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 1286.0,
+      "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+    },
+    "memory_note": "nvidia-smi whole-device samples, not an allocation hard cap; short transient peaks can be missed.",
+    "counter_note": "Server-wide deltas are interpretable only on an otherwise idle endpoint. Final async updates may require a later scrape.",
+    "server_samples": 229,
+    "gpu_samples": 231
+  },
+  "tasks": [
+    {
+      "id": "general_latest_status",
+      "category": "general",
+      "split": "tuning",
+      "pass": true,
+      "task_s": 0.2721176309278235,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866335.7785778,
+          "wall_finished_unix": 1794866336.0507002,
+          "response_s": 0.2721176309278235,
+          "first_output_delta_s": 0.16385951393749565,
+          "first_content_delta_s": 0.16385951393749565,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 0.27101811999455094,
+          "output_chunk_count": 3,
+          "completion_tokens": 10,
+          "completion_tokens_per_response_second": 36.74881324632876,
+          "generation_span_normalized_tps": 83.98765466590766,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.05382511904463172,
+          "usage": {
+            "prompt_tokens": 80,
+            "total_tokens": 90,
+            "completion_tokens": 10,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "server_metrics": {
+            "speculative_decoding": {
+              "mean_acceptance_length": 4.5,
+              "draft_acceptance_rate": 0.5,
+              "acceptance_histogram": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "num_spec_steps": 2,
+              "num_accepted_draft_tokens": 7,
+              "num_draft_tokens": 14,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 14
+            }
+          },
+          "speculative_decoding": {
+            "mean_acceptance_length": 4.5,
+            "draft_acceptance_rate": 0.5,
+            "acceptance_histogram": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "num_spec_steps": 2,
+            "num_accepted_draft_tokens": 7,
+            "num_draft_tokens": 14,
+            "num_spec_tokens": 7,
+            "num_verified_draft_tokens": 14
+          },
+          "saw_done": true,
+          "error": null,
+          "retokenized_content_tokens": 9,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "general_field_projection",
+      "category": "general",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.2622668930562213,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866336.0534196,
+          "wall_finished_unix": 1794866336.3156896,
+          "response_s": 0.2622668930562213,
+          "first_output_delta_s": 0.15292400598991662,
+          "first_content_delta_s": 0.15292400598991662,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 0.2610042850719765,
+          "output_chunk_count": 3,
+          "completion_tokens": 13,
+          "completion_tokens_per_response_second": 49.56782706543609,
+          "generation_span_normalized_tps": 111.02858080972395,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.05430398997850716,
+          "usage": {
+            "prompt_tokens": 88,
+            "total_tokens": 101,
+            "completion_tokens": 13,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "server_metrics": {
+            "speculative_decoding": {
+              "mean_acceptance_length": 6.0,
+              "draft_acceptance_rate": 0.7142857142857143,
+              "acceptance_histogram": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "num_spec_steps": 2,
+              "num_accepted_draft_tokens": 10,
+              "num_draft_tokens": 14,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 14
+            }
+          },
+          "speculative_decoding": {
+            "mean_acceptance_length": 6.0,
+            "draft_acceptance_rate": 0.7142857142857143,
+            "acceptance_histogram": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "num_spec_steps": 2,
+            "num_accepted_draft_tokens": 10,
+            "num_draft_tokens": 14,
+            "num_spec_tokens": 7,
+            "num_verified_draft_tokens": 14
+          },
+          "saw_done": true,
+          "error": null,
+          "retokenized_content_tokens": 12,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "general_time_order",
+      "category": "general",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.9578004979994148,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866336.318686,
+          "wall_finished_unix": 1794866337.2764904,
+          "response_s": 0.9578004979994148,
+          "first_output_delta_s": 0.15275870799086988,
+          "first_content_delta_s": 0.15275870799086988,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 0.956093537970446,
+          "output_chunk_count": 16,
+          "completion_tokens": 104,
+          "completion_tokens_per_response_second": 108.58211101082925,
+          "generation_span_normalized_tps": 128.21552876354016,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.0543032200075686,
+          "usage": {
+            "prompt_tokens": 73,
+            "total_tokens": 177,
+            "completion_tokens": 104,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "server_metrics": {
+            "speculative_decoding": {
+              "mean_acceptance_length": 6.866666666666666,
+              "draft_acceptance_rate": 0.8380952380952381,
+              "acceptance_histogram": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                11
+              ],
+              "num_spec_steps": 15,
+              "num_accepted_draft_tokens": 88,
+              "num_draft_tokens": 105,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 105
+            }
+          },
+          "speculative_decoding": {
+            "mean_acceptance_length": 6.866666666666666,
+            "draft_acceptance_rate": 0.8380952380952381,
+            "acceptance_histogram": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              11
+            ],
+            "num_spec_steps": 15,
+            "num_accepted_draft_tokens": 88,
+            "num_draft_tokens": 105,
+            "num_spec_tokens": 7,
+            "num_verified_draft_tokens": 105
+          },
+          "saw_done": true,
+          "error": null,
+          "retokenized_content_tokens": 103,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "general_instruction_precision",
+      "category": "general",
+      "split": "tuning",
+      "pass": true,
+      "task_s": 0.2090028050588444,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866337.278785,
+          "wall_finished_unix": 1794866337.4877927,
+          "response_s": 0.2090028050588444,
+          "first_output_delta_s": 0.1609589649597183,
+          "first_content_delta_s": 0.1609589649597183,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 0.20785136497579515,
+          "output_chunk_count": 2,
+          "completion_tokens": 6,
+          "completion_tokens_per_response_second": 28.707748675003238,
+          "generation_span_normalized_tps": 106.62708665552991,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.04689240001607686,
+          "usage": {
+            "prompt_tokens": 60,
+            "total_tokens": 66,
+            "completion_tokens": 6,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "server_metrics": {
+            "speculative_decoding": {
+              "mean_acceptance_length": 5.0,
+              "draft_acceptance_rate": 0.5714285714285714,
+              "acceptance_histogram": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "num_spec_steps": 1,
+              "num_accepted_draft_tokens": 4,
+              "num_draft_tokens": 7,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 7
+            }
+          },
+          "speculative_decoding": {
+            "mean_acceptance_length": 5.0,
+            "draft_acceptance_rate": 0.5714285714285714,
+            "acceptance_histogram": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "num_spec_steps": 1,
+            "num_accepted_draft_tokens": 4,
+            "num_draft_tokens": 7,
+            "num_spec_tokens": 7,
+            "num_verified_draft_tokens": 7
+          },
+          "saw_done": true,
+          "error": null,
+          "retokenized_content_tokens": 5,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "reasoning_assignment",
+      "category": "reasoning",
+      "split": "tuning",
+      "pass": true,
+      "task_s": 20.3150131610455,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866337.490944,
+          "wall_finished_unix": 1794866357.8060348,
+          "response_s": 20.3150131610455,
+          "first_output_delta_s": 0.18145607598125935,
+          "first_content_delta_s": 19.006778761046007,
+          "first_reasoning_delta_s": 0.18145607598125935,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 20.305185253033414,
+          "output_chunk_count": 378,
+          "completion_tokens": 1939,
+          "completion_tokens_per_response_second": 95.44665241556804,
+          "generation_span_normalized_tps": 96.30421791851454,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.10663418495096266,
+          "usage": {
+            "prompt_tokens": 91,
+            "total_tokens": 2030,
+            "completion_tokens": 1939,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1821
+            }
+          },
+          "finish_reason": "stop",
+          "server_metrics": {
+            "speculative_decoding": {
+              "mean_acceptance_length": 5.0732984293193715,
+              "draft_acceptance_rate": 0.5818997756170531,
+              "acceptance_histogram": [
+                55,
+                55,
+                39,
+                25,
+                21,
+                16,
+                13,
+                158
+              ],
+              "num_spec_steps": 382,
+              "num_accepted_draft_tokens": 1556,
+              "num_draft_tokens": 2674,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 2674
+            }
+          },
+          "speculative_decoding": {
+            "mean_acceptance_length": 5.0732984293193715,
+            "draft_acceptance_rate": 0.5818997756170531,
+            "acceptance_histogram": [
+              55,
+              55,
+              39,
+              25,
+              21,
+              16,
+              13,
+              158
+            ],
+            "num_spec_steps": 382,
+            "num_accepted_draft_tokens": 1556,
+            "num_draft_tokens": 2674,
+            "num_spec_tokens": 7,
+            "num_verified_draft_tokens": 2674
+          },
+          "saw_done": true,
+          "error": null,
+          "retokenized_content_tokens": 112,
+          "retokenized_reasoning_tokens": 1821,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "reasoning_grid",
+      "category": "reasoning",
+      "split": "tuning",
+      "pass": true,
+      "task_s": 35.51010674703866,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866357.8165314,
+          "wall_finished_unix": 1794866393.326692,
+          "response_s": 35.51010674703866,
+          "first_output_delta_s": 0.18837136507499963,
+          "first_content_delta_s": 32.77948536409531,
+          "first_reasoning_delta_s": 0.18837136507499963,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 35.492656852002256,
+          "output_chunk_count": 681,
+          "completion_tokens": 3646,
+          "completion_tokens_per_response_second": 102.67499407908863,
+          "generation_span_normalized_tps": 103.24525619842098,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.058214831980876625,
+          "usage": {
+            "prompt_tokens": 77,
+            "total_tokens": 3723,
+            "completion_tokens": 3646,
+            "completion_tokens_details": {
+              "reasoning_tokens": 3281
+            }
+          },
+          "finish_reason": "stop",
+          "server_metrics": {
+            "speculative_decoding": {
+              "mean_acceptance_length": 5.352422907488987,
+              "draft_acceptance_rate": 0.6217747010698552,
+              "acceptance_histogram": [
+                93,
+                62,
+                63,
+                62,
+                42,
+                33,
+                25,
+                301
+              ],
+              "num_spec_steps": 681,
+              "num_accepted_draft_tokens": 2964,
+              "num_draft_tokens": 4767,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 4767
+            }
+          },
+          "speculative_decoding": {
+            "mean_acceptance_length": 5.352422907488987,
+            "draft_acceptance_rate": 0.6217747010698552,
+            "acceptance_histogram": [
+              93,
+              62,
+              63,
+              62,
+              42,
+              33,
+              25,
+              301
+            ],
+            "num_spec_steps": 681,
+            "num_accepted_draft_tokens": 2964,
+            "num_draft_tokens": 4767,
+            "num_spec_tokens": 7,
+            "num_verified_draft_tokens": 4767
+          },
+          "saw_done": true,
+          "error": null,
+          "retokenized_content_tokens": 345,
+          "retokenized_reasoning_tokens": 3295,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "reasoning_intervals",
+      "category": "reasoning",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 10.86613868700806,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866393.3414385,
+          "wall_finished_unix": 1794866404.2075891,
+          "response_s": 10.86613868700806,
+          "first_output_delta_s": 0.1767625689972192,
+          "first_content_delta_s": null,
+          "first_reasoning_delta_s": 0.1767625689972192,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": 10.836964078014717,
+          "output_chunk_count": 207,
+          "completion_tokens": null,
+          "completion_tokens_per_response_second": null,
+          "generation_span_normalized_tps": null,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": 0.05770588095765561,
+          "usage": null,
+          "finish_reason": null,
+          "server_metrics": null,
+          "speculative_decoding": null,
+          "saw_done": false,
+          "error": {
+            "type": "RuntimeError",
+            "message": "{\"message\": \"The server had an error while processing your request.\", \"type\": \"InternalServerError\", \"param\": null, \"code\": 500}"
+          },
+          "retokenized_content_tokens": 0,
+          "retokenized_reasoning_tokens": 822,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "reasoning_subset",
+      "category": "reasoning",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.017074511968530715,
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866404.2116873,
+          "wall_finished_unix": 1794866404.2287633,
+          "response_s": 0.017074511968530715,
+          "first_output_delta_s": null,
+          "first_content_delta_s": null,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": null,
+          "output_chunk_count": 0,
+          "completion_tokens": null,
+          "completion_tokens_per_response_second": null,
+          "generation_span_normalized_tps": null,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": null,
+          "usage": null,
+          "finish_reason": null,
+          "server_metrics": null,
+          "speculative_decoding": null,
+          "saw_done": false,
+          "error": {
+            "type": "ConnectionResetError",
+            "message": "[Errno 104] Connection reset by peer"
+          },
+          "retokenized_content_tokens": 0,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "code_window_sums",
+      "category": "coding",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.0010314119281247258,
+      "turns": 1,
+      "final_answer_received": false,
+      "final_tests": {
+        "pass": false,
+        "cases": [
+          {
+            "case": 0,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [],
+            "expected": []
+          },
+          {
+            "case": 1,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              2
+            ],
+            "expected": [
+              2
+            ]
+          },
+          {
+            "case": 2,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              3,
+              2
+            ],
+            "expected": []
+          },
+          {
+            "case": 3,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              7,
+              -3,
+              0,
+              -5,
+              2
+            ],
+            "expected": [
+              7,
+              -3,
+              0
+            ]
+          },
+          {
+            "case": 4,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              -7,
+              20,
+              5,
+              1,
+              12,
+              0,
+              16
+            ],
+            "expected": [
+              -7,
+              20,
+              5,
+              1,
+              12,
+              0,
+              16
+            ]
+          },
+          {
+            "case": 5,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              -28,
+              -7,
+              25,
+              32,
+              36,
+              19,
+              15,
+              7,
+              11,
+              29,
+              20,
+              22,
+              17,
+              17,
+              11,
+              -22,
+              -18
+            ],
+            "expected": [
+              -28,
+              -7,
+              25,
+              32,
+              36,
+              19,
+              15,
+              7,
+              11,
+              29,
+              20,
+              22,
+              17,
+              17,
+              11,
+              -22
+            ]
+          },
+          {
+            "case": 6,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              17,
+              3,
+              -11,
+              -26,
+              4,
+              -25,
+              -38,
+              -36,
+              -25,
+              -31,
+              -21,
+              -9,
+              -14,
+              -24,
+              -21,
+              -11,
+              -3,
+              9,
+              14
+            ],
+            "expected": [
+              17,
+              3,
+              -11,
+              -26,
+              4,
+              -25,
+              -38,
+              -36,
+              -25,
+              -31,
+              -21,
+              -9,
+              -14,
+              -24,
+              -21
+            ]
+          },
+          {
+            "case": 7,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              -1,
+              -21,
+              -15,
+              3,
+              -21,
+              -6,
+              1,
+              -7
+            ],
+            "expected": [
+              -1,
+              -21,
+              -15,
+              3,
+              -21
+            ]
+          },
+          {
+            "case": 8,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              3,
+              23,
+              15,
+              48,
+              64,
+              39,
+              24,
+              28,
+              17,
+              6,
+              14,
+              39,
+              22,
+              17,
+              34,
+              30,
+              15,
+              -5,
+              8,
+              9,
+              5
+            ],
+            "expected": [
+              3,
+              23,
+              15,
+              48,
+              64,
+              39,
+              24,
+              28,
+              17,
+              6,
+              14,
+              39,
+              22,
+              17,
+              34,
+              30
+            ]
+          },
+          {
+            "case": 9,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              13,
+              -6,
+              11,
+              -5,
+              -17,
+              -20,
+              -16,
+              5,
+              -6,
+              -19,
+              -9,
+              -19,
+              18,
+              -5,
+              0,
+              0,
+              -7,
+              3,
+              20,
+              16
+            ],
+            "expected": [
+              13,
+              -6,
+              11,
+              -5,
+              -17,
+              -20,
+              -16,
+              5,
+              -6,
+              -19,
+              -9,
+              -19,
+              18,
+              -5,
+              0,
+              0,
+              -7,
+              3,
+              20,
+              16
+            ]
+          },
+          {
+            "case": 10,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              5,
+              17,
+              -1,
+              4,
+              7,
+              -13,
+              -20,
+              18,
+              -1,
+              -20,
+              15,
+              -18,
+              -16,
+              13,
+              -13,
+              12,
+              4,
+              -15,
+              18,
+              17,
+              7,
+              15
+            ],
+            "expected": [
+              5,
+              17,
+              -1,
+              4,
+              7,
+              -13,
+              -20,
+              18,
+              -1,
+              -20,
+              15,
+              -18,
+              -16,
+              13,
+              -13,
+              12,
+              4,
+              -15,
+              18,
+              17,
+              7,
+              15
+            ]
+          },
+          {
+            "case": 11,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              23,
+              16,
+              30,
+              20
+            ],
+            "expected": [
+              23,
+              16,
+              30
+            ]
+          },
+          {
+            "case": 12,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              -16,
+              -14,
+              22,
+              3,
+              -14,
+              0,
+              16,
+              1,
+              -25,
+              -21,
+              -5,
+              3,
+              -4,
+              -10,
+              -30,
+              -6,
+              12
+            ],
+            "expected": [
+              -16,
+              -14,
+              22,
+              3,
+              -14,
+              0,
+              16,
+              1,
+              -25,
+              -21,
+              -5,
+              3,
+              -4,
+              -10,
+              -30,
+              -6
+            ]
+          },
+          {
+            "case": 13,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              7,
+              -3,
+              14,
+              4,
+              16,
+              15,
+              11,
+              22,
+              -4,
+              -3,
+              0,
+              16,
+              -3,
+              4,
+              2,
+              18
+            ],
+            "expected": [
+              7,
+              -3,
+              14,
+              4,
+              16,
+              15,
+              11,
+              22,
+              -4,
+              -3,
+              0,
+              16,
+              -3,
+              4
+            ]
+          },
+          {
+            "case": 14,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              19
+            ],
+            "expected": []
+          },
+          {
+            "case": 15,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              9,
+              -28,
+              -37,
+              -47,
+              -32,
+              -30,
+              -11,
+              3,
+              24,
+              36,
+              10,
+              -11,
+              -16,
+              2,
+              23,
+              9,
+              -1,
+              -10,
+              -22,
+              -10,
+              12,
+              13,
+              1,
+              -14,
+              7,
+              18,
+              16,
+              5
+            ],
+            "expected": [
+              9,
+              -28,
+              -37,
+              -47,
+              -32,
+              -30,
+              -11,
+              3,
+              24,
+              36,
+              10,
+              -11,
+              -16,
+              2,
+              23,
+              9,
+              -1,
+              -10,
+              -22,
+              -10,
+              12,
+              13,
+              1,
+              -14,
+              7,
+              18
+            ]
+          },
+          {
+            "case": 16,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              -11,
+              -30,
+              -30,
+              -25,
+              -17
+            ],
+            "expected": [
+              -11,
+              -30
+            ]
+          },
+          {
+            "case": 17,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              12,
+              -8,
+              -8,
+              1,
+              -16,
+              -12,
+              1,
+              8,
+              -5,
+              -25,
+              -26,
+              -20
+            ],
+            "expected": [
+              12,
+              -8,
+              -8,
+              1,
+              -16,
+              -12,
+              1,
+              8,
+              -5,
+              -25,
+              -26
+            ]
+          },
+          {
+            "case": 18,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              -17,
+              -39,
+              -14,
+              11,
+              15,
+              1,
+              6,
+              21,
+              29,
+              16
+            ],
+            "expected": [
+              -17,
+              -39,
+              -14,
+              11,
+              15,
+              1,
+              6,
+              21
+            ]
+          },
+          {
+            "case": 19,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              -30,
+              -18,
+              -16,
+              -6
+            ],
+            "expected": [
+              -30
+            ]
+          }
+        ]
+      },
+      "tools_executed": [],
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866404.2314992,
+          "wall_finished_unix": 1794866404.2318373,
+          "response_s": 0.0003371239872649312,
+          "first_output_delta_s": null,
+          "first_content_delta_s": null,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": null,
+          "output_chunk_count": 0,
+          "completion_tokens": null,
+          "completion_tokens_per_response_second": null,
+          "generation_span_normalized_tps": null,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": null,
+          "usage": null,
+          "finish_reason": null,
+          "server_metrics": null,
+          "speculative_decoding": null,
+          "saw_done": false,
+          "error": {
+            "type": "URLError",
+            "message": "<urlopen error [Errno 111] Connection refused>"
+          },
+          "retokenized_content_tokens": 0,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "code_ledger",
+      "category": "coding",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.0022796400589868426,
+      "turns": 1,
+      "final_answer_received": false,
+      "final_tests": {
+        "pass": false,
+        "cases": [
+          {
+            "case": 0,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [],
+            "expected": []
+          },
+          {
+            "case": 1,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -3
+              ],
+              [
+                "a",
+                3
+              ]
+            ],
+            "expected": []
+          },
+          {
+            "case": 2,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "b",
+                4
+              ],
+              [
+                "z",
+                -1
+              ],
+              [
+                "z",
+                8
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "b",
+                4
+              ],
+              [
+                "z",
+                7
+              ]
+            ]
+          },
+          {
+            "case": 3,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -1
+              ],
+              [
+                "a",
+                0
+              ],
+              [
+                "a",
+                2
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                0
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "c",
+                -5
+              ],
+              [
+                "c",
+                2
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "e",
+                -5
+              ],
+              [
+                "e",
+                1
+              ],
+              [
+                "e",
+                2
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                6
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "c",
+                -3
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "e",
+                -2
+              ]
+            ]
+          },
+          {
+            "case": 4,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "a",
+                0
+              ],
+              [
+                "c",
+                0
+              ],
+              [
+                "c",
+                1
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "e",
+                -2
+              ],
+              [
+                "e",
+                0
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "c",
+                4
+              ],
+              [
+                "e",
+                -2
+              ]
+            ]
+          },
+          {
+            "case": 5,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "a",
+                -5
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "b",
+                0
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "c",
+                0
+              ],
+              [
+                "c",
+                1
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "d",
+                3
+              ],
+              [
+                "e",
+                -5
+              ],
+              [
+                "e",
+                5
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -10
+              ],
+              [
+                "c",
+                4
+              ],
+              [
+                "d",
+                -1
+              ]
+            ]
+          },
+          {
+            "case": 6,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "b",
+                -1
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "c",
+                2
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -2
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "e",
+                2
+              ],
+              [
+                "e",
+                2
+              ]
+            ],
+            "expected": [
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "e",
+                4
+              ]
+            ]
+          },
+          {
+            "case": 7,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "c",
+                -5
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "c",
+                -5
+              ]
+            ]
+          },
+          {
+            "case": 8,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -4
+              ],
+              [
+                "a",
+                -3
+              ],
+              [
+                "a",
+                -2
+              ],
+              [
+                "a",
+                -1
+              ],
+              [
+                "a",
+                0
+              ],
+              [
+                "a",
+                0
+              ],
+              [
+                "a",
+                2
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                -5
+              ],
+              [
+                "b",
+                -4
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "c",
+                -4
+              ],
+              [
+                "c",
+                2
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "d",
+                2
+              ],
+              [
+                "d",
+                5
+              ],
+              [
+                "e",
+                -1
+              ],
+              [
+                "e",
+                5
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                -8
+              ],
+              [
+                "c",
+                6
+              ],
+              [
+                "d",
+                -7
+              ],
+              [
+                "e",
+                4
+              ]
+            ]
+          },
+          {
+            "case": 9,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -3
+              ],
+              [
+                "a",
+                -2
+              ],
+              [
+                "a",
+                1
+              ],
+              [
+                "b",
+                -3
+              ],
+              [
+                "b",
+                -3
+              ],
+              [
+                "b",
+                0
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "b",
+                4
+              ],
+              [
+                "b",
+                4
+              ],
+              [
+                "c",
+                -3
+              ],
+              [
+                "c",
+                -3
+              ],
+              [
+                "c",
+                -1
+              ],
+              [
+                "c",
+                1
+              ],
+              [
+                "c",
+                2
+              ],
+              [
+                "c",
+                4
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "d",
+                0
+              ],
+              [
+                "d",
+                2
+              ],
+              [
+                "d",
+                3
+              ],
+              [
+                "d",
+                4
+              ],
+              [
+                "d",
+                5
+              ],
+              [
+                "e",
+                -4
+              ],
+              [
+                "e",
+                -4
+              ],
+              [
+                "e",
+                4
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -4
+              ],
+              [
+                "b",
+                5
+              ],
+              [
+                "c",
+                10
+              ],
+              [
+                "d",
+                9
+              ],
+              [
+                "e",
+                -4
+              ]
+            ]
+          },
+          {
+            "case": 10,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "d",
+                -2
+              ],
+              [
+                "d",
+                -2
+              ],
+              [
+                "d",
+                2
+              ],
+              [
+                "d",
+                4
+              ],
+              [
+                "e",
+                -4
+              ],
+              [
+                "e",
+                -2
+              ],
+              [
+                "e",
+                -1
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "e",
+                -7
+              ]
+            ]
+          },
+          {
+            "case": 11,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "c",
+                0
+              ],
+              [
+                "e",
+                -5
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -2
+              ],
+              [
+                "e",
+                -5
+              ]
+            ]
+          },
+          {
+            "case": 12,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                1
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                4
+              ],
+              [
+                "a",
+                4
+              ],
+              [
+                "b",
+                -2
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "c",
+                -5
+              ],
+              [
+                "c",
+                -4
+              ],
+              [
+                "c",
+                0
+              ],
+              [
+                "c",
+                1
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "d",
+                -1
+              ],
+              [
+                "d",
+                -1
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "e",
+                -4
+              ],
+              [
+                "e",
+                -2
+              ],
+              [
+                "e",
+                -1
+              ],
+              [
+                "e",
+                0
+              ],
+              [
+                "e",
+                4
+              ],
+              [
+                "e",
+                4
+              ],
+              [
+                "e",
+                4
+              ],
+              [
+                "e",
+                4
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                15
+              ],
+              [
+                "d",
+                -8
+              ],
+              [
+                "e",
+                9
+              ]
+            ]
+          },
+          {
+            "case": 13,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -3
+              ],
+              [
+                "a",
+                -1
+              ],
+              [
+                "a",
+                -1
+              ],
+              [
+                "a",
+                1
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "b",
+                -5
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "b",
+                4
+              ],
+              [
+                "c",
+                -5
+              ],
+              [
+                "c",
+                -2
+              ],
+              [
+                "c",
+                1
+              ],
+              [
+                "c",
+                2
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "d",
+                -1
+              ],
+              [
+                "d",
+                4
+              ],
+              [
+                "e",
+                -1
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -1
+              ],
+              [
+                "b",
+                -2
+              ],
+              [
+                "c",
+                6
+              ],
+              [
+                "d",
+                -8
+              ],
+              [
+                "e",
+                -1
+              ]
+            ]
+          },
+          {
+            "case": 14,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                -4
+              ],
+              [
+                "b",
+                -3
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "c",
+                -2
+              ],
+              [
+                "c",
+                -1
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "d",
+                -3
+              ],
+              [
+                "d",
+                -2
+              ],
+              [
+                "e",
+                -5
+              ],
+              [
+                "e",
+                -4
+              ],
+              [
+                "e",
+                0
+              ],
+              [
+                "e",
+                1
+              ],
+              [
+                "e",
+                3
+              ],
+              [
+                "e",
+                3
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                3
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "e",
+                -2
+              ]
+            ]
+          },
+          {
+            "case": 15,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -4
+              ],
+              [
+                "d",
+                4
+              ],
+              [
+                "e",
+                5
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -4
+              ],
+              [
+                "d",
+                4
+              ],
+              [
+                "e",
+                5
+              ]
+            ]
+          },
+          {
+            "case": 16,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -1
+              ],
+              [
+                "b",
+                -2
+              ],
+              [
+                "b",
+                0
+              ],
+              [
+                "c",
+                -5
+              ],
+              [
+                "c",
+                0
+              ],
+              [
+                "c",
+                3
+              ],
+              [
+                "d",
+                5
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -1
+              ],
+              [
+                "b",
+                -2
+              ],
+              [
+                "c",
+                -2
+              ],
+              [
+                "d",
+                5
+              ]
+            ]
+          },
+          {
+            "case": 17,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "a",
+                -4
+              ],
+              [
+                "a",
+                -2
+              ],
+              [
+                "a",
+                1
+              ],
+              [
+                "a",
+                2
+              ],
+              [
+                "a",
+                3
+              ],
+              [
+                "b",
+                -5
+              ],
+              [
+                "b",
+                -4
+              ],
+              [
+                "b",
+                -3
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "b",
+                -1
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "b",
+                5
+              ],
+              [
+                "c",
+                -5
+              ],
+              [
+                "c",
+                -4
+              ],
+              [
+                "c",
+                -3
+              ],
+              [
+                "c",
+                -2
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "d",
+                -1
+              ],
+              [
+                "d",
+                0
+              ],
+              [
+                "d",
+                4
+              ],
+              [
+                "e",
+                3
+              ],
+              [
+                "e",
+                4
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "b",
+                -4
+              ],
+              [
+                "c",
+                -14
+              ],
+              [
+                "d",
+                -5
+              ],
+              [
+                "e",
+                7
+              ]
+            ]
+          },
+          {
+            "case": 18,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -5
+              ],
+              [
+                "a",
+                4
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "c",
+                -4
+              ],
+              [
+                "c",
+                -4
+              ],
+              [
+                "c",
+                -2
+              ],
+              [
+                "c",
+                -1
+              ],
+              [
+                "e",
+                2
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                4
+              ],
+              [
+                "b",
+                4
+              ],
+              [
+                "c",
+                -11
+              ],
+              [
+                "e",
+                2
+              ]
+            ]
+          },
+          {
+            "case": 19,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                -3
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                -4
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "e",
+                3
+              ],
+              [
+                "e",
+                4
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                2
+              ],
+              [
+                "b",
+                -4
+              ],
+              [
+                "c",
+                5
+              ],
+              [
+                "d",
+                -4
+              ],
+              [
+                "e",
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "tools_executed": [],
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866404.26553,
+          "wall_finished_unix": 1794866404.266286,
+          "response_s": 0.0007531869923695922,
+          "first_output_delta_s": null,
+          "first_content_delta_s": null,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": null,
+          "output_chunk_count": 0,
+          "completion_tokens": null,
+          "completion_tokens_per_response_second": null,
+          "generation_span_normalized_tps": null,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": null,
+          "usage": null,
+          "finish_reason": null,
+          "server_metrics": null,
+          "speculative_decoding": null,
+          "saw_done": false,
+          "error": {
+            "type": "URLError",
+            "message": "<urlopen error [Errno 111] Connection refused>"
+          },
+          "retokenized_content_tokens": 0,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "code_lru",
+      "category": "coding",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.00230413896497339,
+      "turns": 1,
+      "final_answer_received": false,
+      "final_tests": {
+        "pass": false,
+        "cases": [
+          {
+            "case": 0,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 1,
+            "expected": 2
+          },
+          {
+            "case": 1,
+            "pass": true,
+            "mutated_input": false,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "case": 2,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 3,
+            "expected": 4
+          },
+          {
+            "case": 3,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 12
+          },
+          {
+            "case": 4,
+            "pass": true,
+            "mutated_input": false,
+            "actual": 4,
+            "expected": 4
+          },
+          {
+            "case": 5,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 26
+          },
+          {
+            "case": 6,
+            "pass": true,
+            "mutated_input": false,
+            "actual": 2,
+            "expected": 2
+          },
+          {
+            "case": 7,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 27
+          },
+          {
+            "case": 8,
+            "pass": true,
+            "mutated_input": false,
+            "actual": 2,
+            "expected": 2
+          },
+          {
+            "case": 9,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 16
+          },
+          {
+            "case": 10,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 9
+          },
+          {
+            "case": 11,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 18
+          },
+          {
+            "case": 12,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 4,
+            "expected": 10
+          },
+          {
+            "case": 13,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 9
+          },
+          {
+            "case": 14,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 24
+          },
+          {
+            "case": 15,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 8
+          },
+          {
+            "case": 16,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 28
+          },
+          {
+            "case": 17,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 4,
+            "expected": 5
+          },
+          {
+            "case": 18,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 3,
+            "expected": 4
+          },
+          {
+            "case": 19,
+            "pass": false,
+            "mutated_input": false,
+            "actual": 5,
+            "expected": 34
+          }
+        ]
+      },
+      "tools_executed": [],
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866404.3055358,
+          "wall_finished_unix": 1794866404.3063395,
+          "response_s": 0.0008022560505196452,
+          "first_output_delta_s": null,
+          "first_content_delta_s": null,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": null,
+          "output_chunk_count": 0,
+          "completion_tokens": null,
+          "completion_tokens_per_response_second": null,
+          "generation_span_normalized_tps": null,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": null,
+          "usage": null,
+          "finish_reason": null,
+          "server_metrics": null,
+          "speculative_decoding": null,
+          "saw_done": false,
+          "error": {
+            "type": "URLError",
+            "message": "<urlopen error [Errno 111] Connection refused>"
+          },
+          "retokenized_content_tokens": 0,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    },
+    {
+      "id": "code_event_reconcile",
+      "category": "coding",
+      "split": "tuning",
+      "pass": false,
+      "task_s": 0.002259619999676943,
+      "turns": 1,
+      "final_answer_received": false,
+      "final_tests": {
+        "pass": false,
+        "cases": [
+          {
+            "case": 0,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [],
+            "expected": []
+          },
+          {
+            "case": 1,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                "v1"
+              ],
+              [
+                "a",
+                "v2"
+              ]
+            ],
+            "expected": []
+          },
+          {
+            "case": 2,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "b",
+                "old"
+              ],
+              [
+                "b",
+                "new"
+              ],
+              [
+                "a",
+                "x"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "x"
+              ],
+              [
+                "b",
+                "new"
+              ]
+            ]
+          },
+          {
+            "case": 3,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "c",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "c",
+                "green"
+              ]
+            ]
+          },
+          {
+            "case": 4,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 5,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "d",
+                "green"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "a",
+                "green"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "green"
+              ]
+            ]
+          },
+          {
+            "case": 6,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "green"
+              ]
+            ]
+          },
+          {
+            "case": 7,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              [
+                "b",
+                "red"
+              ],
+              [
+                "d",
+                "green"
+              ]
+            ],
+            "expected": [
+              [
+                "b",
+                "red"
+              ],
+              [
+                "d",
+                "green"
+              ]
+            ]
+          },
+          {
+            "case": 8,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "d",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "a",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "d",
+                "red"
+              ]
+            ]
+          },
+          {
+            "case": 9,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "c",
+                "red"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "b",
+                "red"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "green"
+              ]
+            ]
+          },
+          {
+            "case": 10,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "a",
+                "green"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ]
+            ]
+          },
+          {
+            "case": 11,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              [
+                "c",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "c",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 12,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "d",
+                "green"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "red"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 13,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 14,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 15,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "b",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "a",
+                "red"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "red"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "red"
+              ]
+            ]
+          },
+          {
+            "case": 16,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "d",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "d",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 17,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "d",
+                "green"
+              ],
+              [
+                "a",
+                "green"
+              ],
+              [
+                "c",
+                "green"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "b",
+                "red"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "d",
+                "red"
+              ],
+              [
+                "c",
+                "blue"
+              ],
+              [
+                "a",
+                "red"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "c",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "d",
+                "green"
+              ],
+              [
+                "b",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "d",
+                "red"
+              ]
+            ]
+          },
+          {
+            "case": 18,
+            "pass": true,
+            "mutated_input": false,
+            "actual": [
+              [
+                "d",
+                "blue"
+              ]
+            ],
+            "expected": [
+              [
+                "d",
+                "blue"
+              ]
+            ]
+          },
+          {
+            "case": 19,
+            "pass": false,
+            "mutated_input": false,
+            "actual": [
+              [
+                "a",
+                "red"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "a",
+                "blue"
+              ],
+              [
+                "b",
+                "blue"
+              ],
+              [
+                "b",
+                "green"
+              ],
+              [
+                "b",
+                "red"
+              ]
+            ],
+            "expected": [
+              [
+                "b",
+                "red"
+              ]
+            ]
+          }
+        ]
+      },
+      "tools_executed": [],
+      "turn_metrics": [
+        {
+          "wall_started_unix": 1794866404.3392942,
+          "wall_finished_unix": 1794866404.3400698,
+          "response_s": 0.0007736058905720711,
+          "first_output_delta_s": null,
+          "first_content_delta_s": null,
+          "first_reasoning_delta_s": null,
+          "first_tool_delta_s": null,
+          "tool_call_ready_s": null,
+          "last_output_delta_s": null,
+          "output_chunk_count": 0,
+          "completion_tokens": null,
+          "completion_tokens_per_response_second": null,
+          "generation_span_normalized_tps": null,
+          "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+          "max_output_chunk_gap_s": null,
+          "usage": null,
+          "finish_reason": null,
+          "server_metrics": null,
+          "speculative_decoding": null,
+          "saw_done": false,
+          "error": {
+            "type": "URLError",
+            "message": "<urlopen error [Errno 111] Connection refused>"
+          },
+          "retokenized_content_tokens": 0,
+          "retokenized_reasoning_tokens": 0,
+          "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+        }
+      ],
+      "repetition": 0
+    }
+  ],
+  "scope": "Small deterministic local task suite; not TerminalBench/SWE-bench or a broad model-quality estimate.",
+  "sampled_memory_limit_pass": true
+}

@@ -1,0 +1,2261 @@
+{
+  "external_sources": [
+    {
+      "purpose": "GPU compute capability",
+      "status": "read 2026-11-16",
+      "url": "https://developer.nvidia.com/cuda/gpus",
+      "id": "gpu-sm"
+    },
+    {
+      "purpose": "SM100 and SM120 resource differences",
+      "status": "read 2026-11-16",
+      "url": "https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html",
+      "id": "blackwell-guide"
+    },
+    {
+      "purpose": "SM120 narrow precision GEMMs",
+      "status": "read in parent research 2026-11-16",
+      "url": "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell_functionality.html",
+      "id": "cutlass-blackwell"
+    },
+    {
+      "purpose": "timeline and focused profiling",
+      "status": "read 2026-11-16",
+      "url": "https://docs.nvidia.com/nsight-systems/UserGuide/index.html",
+      "id": "nsys"
+    },
+    {
+      "purpose": "kernel counters, replay and measurement overhead",
+      "status": "read 2026-11-16",
+      "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/",
+      "id": "ncu"
+    },
+    {
+      "purpose": "operator shapes, stacks and memory",
+      "status": "read 2026-11-16",
+      "url": "https://docs.pytorch.org/docs/stable/profiler.html",
+      "id": "torch-profiler"
+    },
+    {
+      "purpose": "search keys, configs, reset and restore",
+      "status": "read 2026-11-16",
+      "url": "https://triton-lang.org/main/python-api/generated/triton.autotune.html",
+      "id": "triton-autotune"
+    },
+    {
+      "purpose": "trial resources and concurrency",
+      "status": "read 2026-11-16",
+      "url": "https://docs.ray.io/en/latest/tune/tutorials/tune-resources.html",
+      "id": "ray-tune"
+    },
+    {
+      "purpose": "constrained multiobjective search",
+      "status": "read 2026-11-16",
+      "url": "https://optuna.readthedocs.io/en/stable/tutorial/20_recipes/002_multi_objective.html",
+      "id": "optuna"
+    },
+    {
+      "purpose": "scope of reported 1.56x result",
+      "status": "read in parent research 2026-11-16",
+      "url": "https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/",
+      "id": "kernelagent-evaluation"
+    },
+    {
+      "purpose": "KV scale calibration and dtype",
+      "status": "read in parent research 2026-11-16",
+      "url": "https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/",
+      "id": "vllm-fp8-kv"
+    },
+    {
+      "purpose": "GPU memory and race correctness",
+      "status": "read in parent research 2026-11-16",
+      "url": "https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html",
+      "id": "compute-sanitizer"
+    },
+    {
+      "purpose": "vLLM stable sweep documentation; pinned source also indexed",
+      "status": "read 2026-11-16",
+      "url": "https://docs.vllm.ai/en/stable/benchmarking/sweeps/",
+      "id": "vllm-sweeps-live"
+    },
+    {
+      "purpose": "AIPerf current documentation; versioned links available",
+      "status": "read 2026-11-16",
+      "url": "https://docs.nvidia.com/aiperf/latest/",
+      "id": "aiperf-latest"
+    }
+  ],
+  "schema_version": 1,
+  "checked_date": "2026-11-16",
+  "repositories": [
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T02:57:46.0000000Z",
+      "revision": "fc7d61eafa813d53c8c6056de5b64648cb60d843",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/api/search-history.md",
+          "sha256": "ef20dfe97f7064d11cee49b7f40a7c4b4a16338e287cc9dd6025fae68274d521",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/api/search-history.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__api__search-history.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/api/search-history.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/api/sweep-aggregates.md",
+          "sha256": "cad551f5bc84ed347a5a878dc90114b232e8e6368583b7e30974db0fe66acfb6",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/api/sweep-aggregates.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__api__sweep-aggregates.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/api/sweep-aggregates.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/benchmark-modes/timing-modes-reference.md",
+          "sha256": "171dfb39fc63104306341e76801046189b3a6d5ee8270ce672a4803a27c2cd20",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/benchmark-modes/timing-modes-reference.md",
+          "snapshot": "../../work/research/ai-dynamo__aiperf/docs__benchmark-modes__timing-modes-reference.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/benchmark-modes/timing-modes-reference.md",
+          "reference_ids": [
+            "aiperf-timing"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/benchmark-modes/trace-replay.md",
+          "sha256": "9aea7eeae4fa095d55413cdc17cdaa2897261049702933163430d782d75668a9",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/benchmark-modes/trace-replay.md",
+          "snapshot": "../../work/research/ai-dynamo__aiperf/docs__benchmark-modes__trace-replay.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/benchmark-modes/trace-replay.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/comprehensive-llm-benchmarking.md",
+          "sha256": "6d9bba9dfbd4f7e1e34cdaea4da7debbfe6d5f4714dafcab5ed9cc8d2a35d7af",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/comprehensive-llm-benchmarking.md",
+          "snapshot": "../../work/research/ai-dynamo__aiperf/docs__comprehensive-llm-benchmarking.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/comprehensive-llm-benchmarking.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/dev/sweep-orchestrator.md",
+          "sha256": "cbec50e030cb8b34c32e72fa5c002b9bf46fc668dde7f91fa92f71ce69e3b3ea",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/dev/sweep-orchestrator.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__dev__sweep-orchestrator.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/dev/sweep-orchestrator.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/kubernetes/adaptive-search.md",
+          "sha256": "3c524647516d7ce35e69242dba980ef2b31b8201e0c8e7d43d326209a8f3f0d0",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/kubernetes/adaptive-search.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__kubernetes__adaptive-search.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/kubernetes/adaptive-search.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/reference/conversation-context-mode.md",
+          "sha256": "d9006283f9827f8be16ef4c2130e7da2d48fa28bd12e9532f1164aafacf26b6e",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/reference/conversation-context-mode.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__reference__conversation-context-mode.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/reference/conversation-context-mode.md",
+          "reference_ids": [
+            "aiperf-conversation"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/reference/spec-decode-acceptance.md",
+          "sha256": "a1341c795ef8e53f7433a3e287e67d899e47ff740472995713f586cfc839af0c",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/reference/spec-decode-acceptance.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__reference__spec-decode-acceptance.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/reference/spec-decode-acceptance.md",
+          "reference_ids": [
+            "aiperf-spec"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/reference/vendor-usage-fields.md",
+          "sha256": "7ca83abd988701815c38161e9a5f6867f38dff39e40d0622734401b02bff51c2",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/reference/vendor-usage-fields.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__reference__vendor-usage-fields.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/reference/vendor-usage-fields.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/sweeping/bayesian-optimization.md",
+          "sha256": "d48c2fc0e4991935ee5a81a8901fc601ed2102cbf0f3a2eaa298b4ba2db42635",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/sweeping/bayesian-optimization.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__sweeping__bayesian-optimization.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/sweeping/bayesian-optimization.md",
+          "reference_ids": [
+            "aiperf-search"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/sweeping/search-recipes.md",
+          "sha256": "b5f4304c1d57297a036a5a8c9751ce9c276a97a966d6ea4871d9c1a76181d8da",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/sweeping/search-recipes.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__sweeping__search-recipes.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/sweeping/search-recipes.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/sweeping/space-filling.md",
+          "sha256": "011c7f99d4f3590ad05b23ab4034e035cf0f7550cedb44fe109c1f00db3d84ec",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/sweeping/space-filling.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__sweeping__space-filling.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/sweeping/space-filling.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/troubleshooting/sweeps.md",
+          "sha256": "46f5f71eabf98897e45165eacf6961519a165ee438c1bc25c9f8cb59d40d7fcd",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/troubleshooting/sweeps.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__troubleshooting__sweeps.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/troubleshooting/sweeps.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/tutorials/adaptive-search.md",
+          "sha256": "eea32a36f70d8268173a94ef656ede6e26a6fb2ba29a6f73d2133ef33b62308d",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/tutorials/adaptive-search.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__tutorials__adaptive-search.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/tutorials/adaptive-search.md",
+          "reference_ids": [
+            "aiperf-adaptive"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/tutorials/sweeps.md",
+          "sha256": "809d664a8beff4ebb9c20a4ef3f2b923e4c9d8d41ad8b58e938e681ca8b0eb05",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/tutorials/sweeps.md",
+          "snapshot": "../../work/reference-build/snapshots/ai-dynamo__aiperf/docs__tutorials__sweeps.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/docs/tutorials/sweeps.md",
+          "reference_ids": [
+            "aiperf-sweeps"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/fc7d61eafa813d53c8c6056de5b64648cb60d843/README.md",
+          "sha256": "b3b8955d1fbce86407004ab9bf28be7947f5b30dd3155dbbb30673d70efedfc2",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/ai-dynamo__aiperf/README.md",
+          "original_url": "https://github.com/ai-dynamo/aiperf/blob/fc7d61eafa813d53c8c6056de5b64648cb60d843/README.md",
+          "reference_ids": [
+            "aiperf"
+          ]
+        }
+      ],
+      "repository": "ai-dynamo/aiperf"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-13T17:02:21.0000000Z",
+      "revision": "be791cc1dbeb03a462c156dd415707e66f2728d2",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/AMD-AGI/Magpie/be791cc1dbeb03a462c156dd415707e66f2728d2/docs/how-to/benchmarking/benchmark.md",
+          "sha256": "db5bc27f81b563747a711ed158e89bd3baa55d1dcbcac6c4b42ff34bba68f922",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/how-to/benchmarking/benchmark.md",
+          "snapshot": "../../work/research/AMD-AGI__Magpie/docs__how-to__benchmarking__benchmark.md",
+          "original_url": "https://github.com/AMD-AGI/Magpie/blob/be791cc1dbeb03a462c156dd415707e66f2728d2/docs/how-to/benchmarking/benchmark.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/AMD-AGI/Magpie/be791cc1dbeb03a462c156dd415707e66f2728d2/docs/reference/api-reference.md",
+          "sha256": "c0096b8c41d61138a9dca45fde356cc1d203903259107e641479d1b5227e5537",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/reference/api-reference.md",
+          "snapshot": "../../work/research/AMD-AGI__Magpie/docs__reference__api-reference.md",
+          "original_url": "https://github.com/AMD-AGI/Magpie/blob/be791cc1dbeb03a462c156dd415707e66f2728d2/docs/reference/api-reference.md",
+          "reference_ids": [
+            "magpie-api"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/AMD-AGI/Magpie/be791cc1dbeb03a462c156dd415707e66f2728d2/docs/reference/compatibility-matrix.md",
+          "sha256": "4ae9846b10287a3b598f2053bb364bbe30c206bb5d9d2d768d733b7e2eb83ebb",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/reference/compatibility-matrix.md",
+          "snapshot": "../../work/research/AMD-AGI__Magpie/docs__reference__compatibility-matrix.md",
+          "original_url": "https://github.com/AMD-AGI/Magpie/blob/be791cc1dbeb03a462c156dd415707e66f2728d2/docs/reference/compatibility-matrix.md",
+          "reference_ids": [
+            "magpie-compat"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/AMD-AGI/Magpie/be791cc1dbeb03a462c156dd415707e66f2728d2/README.md",
+          "sha256": "3c213104dda422c3bc24dab605144a7089c568959e862c8ab40d4bfadae06c03",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/AMD-AGI__Magpie/README.md",
+          "original_url": "https://github.com/AMD-AGI/Magpie/blob/be791cc1dbeb03a462c156dd415707e66f2728d2/README.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/AMD-AGI/Magpie/be791cc1dbeb03a462c156dd415707e66f2728d2/skills/magpie/SKILL.md",
+          "sha256": "5874281483786973e5d0801113b965aee2c55746ac0ada4b41dfb1b75f478347",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/magpie/SKILL.md",
+          "snapshot": "../../work/research/AMD-AGI__Magpie/skills__magpie__SKILL.md",
+          "original_url": "https://github.com/AMD-AGI/Magpie/blob/be791cc1dbeb03a462c156dd415707e66f2728d2/skills/magpie/SKILL.md",
+          "reference_ids": [
+            "magpie"
+          ]
+        }
+      ],
+      "repository": "AMD-AGI/Magpie"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T07:13:16.0000000Z",
+      "revision": "ecfadca7e60a26105c72dfa384b4617c7d26ba44",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/AI-Infra-Auto-Driven-SKILLS/ecfadca7e60a26105c72dfa384b4617c7d26ba44/docs/upstream-source-contracts.md",
+          "sha256": "89ac88b80fdb4e8becec4262b63db632cd5c32d4162ccbc3389a3d0d23be4b14",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/upstream-source-contracts.md",
+          "snapshot": "../../work/research/BBuf__AI-Infra-Auto-Driven-SKILLS/docs__upstream-source-contracts.md",
+          "original_url": "https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS/blob/ecfadca7e60a26105c72dfa384b4617c7d26ba44/docs/upstream-source-contracts.md",
+          "reference_ids": [
+            "bbuf-contracts"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/AI-Infra-Auto-Driven-SKILLS/ecfadca7e60a26105c72dfa384b4617c7d26ba44/README.md",
+          "sha256": "e3d9d26545adafdcd5ebbd075a0211a8c8b52e16dc483d4c5cc10301a31cb548",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/BBuf__AI-Infra-Auto-Driven-SKILLS/README.md",
+          "original_url": "https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS/blob/ecfadca7e60a26105c72dfa384b4617c7d26ba44/README.md",
+          "reference_ids": [
+            "bbuf"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/AI-Infra-Auto-Driven-SKILLS/ecfadca7e60a26105c72dfa384b4617c7d26ba44/skills/llm-serving-auto-benchmark/SKILL.md",
+          "sha256": "93898a54626959a237a4fa0980e70d61beb5cafe63bc4a6280f73e4f9fca75ec",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/llm-serving-auto-benchmark/SKILL.md",
+          "snapshot": "../../work/research/BBuf__AI-Infra-Auto-Driven-SKILLS/skills__llm-serving-auto-benchmark__SKILL.md",
+          "original_url": "https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS/blob/ecfadca7e60a26105c72dfa384b4617c7d26ba44/skills/llm-serving-auto-benchmark/SKILL.md",
+          "reference_ids": [
+            "bbuf-benchmark"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/AI-Infra-Auto-Driven-SKILLS/ecfadca7e60a26105c72dfa384b4617c7d26ba44/skills/llm-serving-capacity-planner/SKILL.md",
+          "sha256": "33be99be83b4665302d6503b052023b3978eabdac17892e4838fd0d36b9b4c17",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/llm-serving-capacity-planner/SKILL.md",
+          "snapshot": "../../work/research/BBuf__AI-Infra-Auto-Driven-SKILLS/skills__llm-serving-capacity-planner__SKILL.md",
+          "original_url": "https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS/blob/ecfadca7e60a26105c72dfa384b4617c7d26ba44/skills/llm-serving-capacity-planner/SKILL.md",
+          "reference_ids": [
+            "bbuf-capacity"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/AI-Infra-Auto-Driven-SKILLS/ecfadca7e60a26105c72dfa384b4617c7d26ba44/skills/llm-torch-profiler-analysis/SKILL.md",
+          "sha256": "400be657dff6c48c63ceea5d94f2cdb5f0e831c4e27a06939c69fe3fb6b68b34",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/llm-torch-profiler-analysis/SKILL.md",
+          "snapshot": "../../work/research/BBuf__AI-Infra-Auto-Driven-SKILLS/skills__llm-torch-profiler-analysis__SKILL.md",
+          "original_url": "https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS/blob/ecfadca7e60a26105c72dfa384b4617c7d26ba44/skills/llm-torch-profiler-analysis/SKILL.md",
+          "reference_ids": [
+            "bbuf-profile"
+          ]
+        }
+      ],
+      "repository": "BBuf/AI-Infra-Auto-Driven-SKILLS"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-09-05T06:07:03.0000000Z",
+      "revision": "bac966ba09fe22f6220ff527c7c3555e539d5fe6",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/KDA-Pilot/bac966ba09fe22f6220ff527c7c3555e539d5fe6/llm/README.md",
+          "sha256": "4d2bae72a528ab36918f24e0bbb6427cb399c7941049b0b132e56eb7cf3549f0",
+          "inspection": "selected reference inspected for this guide",
+          "path": "llm/README.md",
+          "snapshot": "../../work/research/BBuf__KDA-Pilot/llm__README.md",
+          "original_url": "https://github.com/BBuf/KDA-Pilot/blob/bac966ba09fe22f6220ff527c7c3555e539d5fe6/llm/README.md",
+          "reference_ids": [
+            "kda-pilot"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/BBuf/KDA-Pilot/bac966ba09fe22f6220ff527c7c3555e539d5fe6/README.md",
+          "sha256": "9eb45f162531e992ec06cf744d4c89ddbecccf45ab710932a4efe7cc941dfc86",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/BBuf__KDA-Pilot/README.md",
+          "original_url": "https://github.com/BBuf/KDA-Pilot/blob/bac966ba09fe22f6220ff527c7c3555e539d5fe6/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "BBuf/KDA-Pilot"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-03-11T10:21:41.0000000Z",
+      "revision": "34cde0c5d9695c0249bb6ed58f97d5938e101244",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/dtunai/agent-skills-for-compute/34cde0c5d9695c0249bb6ed58f97d5938e101244/README.md",
+          "sha256": "fb8e534f55c49d864759c189c939537d6d3043bbde9cb746d6dce4e0666ee01b",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/dtunai__agent-skills-for-compute/README.md",
+          "original_url": "https://github.com/dtunai/agent-skills-for-compute/blob/34cde0c5d9695c0249bb6ed58f97d5938e101244/README.md",
+          "reference_ids": [
+            "compute-skills"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/dtunai/agent-skills-for-compute/34cde0c5d9695c0249bb6ed58f97d5938e101244/skills/flashinfer/SKILL.md",
+          "sha256": "2fe46013955a66a4b8ef3a1d73c880b8e8274beb89c874a5df83e0d7529a4837",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "skills/flashinfer/SKILL.md",
+          "snapshot": "../../work/research/dtunai__agent-skills-for-compute/skills__flashinfer__SKILL.md",
+          "original_url": "https://github.com/dtunai/agent-skills-for-compute/blob/34cde0c5d9695c0249bb6ed58f97d5938e101244/skills/flashinfer/SKILL.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/dtunai/agent-skills-for-compute/34cde0c5d9695c0249bb6ed58f97d5938e101244/skills/triton/SKILL.md",
+          "sha256": "c438c98d7019bdd29bfd0d8074fec2511578437c71eb6e5b9ca1aa538e0faa07",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "skills/triton/SKILL.md",
+          "snapshot": "../../work/research/dtunai__agent-skills-for-compute/skills__triton__SKILL.md",
+          "original_url": "https://github.com/dtunai/agent-skills-for-compute/blob/34cde0c5d9695c0249bb6ed58f97d5938e101244/skills/triton/SKILL.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "dtunai/agent-skills-for-compute"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T20:58:51.0000000Z",
+      "revision": "7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/docs/api/gemm.rst",
+          "sha256": "12ae411f962df5f6812b2a6c8e0eb16f1364177d772283957cc9d616689a3b34",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/api/gemm.rst",
+          "snapshot": "../../work/research/flashinfer-ai__flashinfer/docs__api__gemm.rst",
+          "original_url": "https://github.com/flashinfer-ai/flashinfer/blob/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/docs/api/gemm.rst",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/docs/sm120_w4a16_decode.md",
+          "sha256": "906f9503367996d3986b9c1483b8c921e4ea155c70847002552e8d564207abf0",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/sm120_w4a16_decode.md",
+          "snapshot": "../../work/research/flashinfer-ai__flashinfer/docs__sm120_w4a16_decode.md",
+          "original_url": "https://github.com/flashinfer-ai/flashinfer/blob/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/docs/sm120_w4a16_decode.md",
+          "reference_ids": [
+            "flashinfer-sm120"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/flashinfer/gemm/__init__.py",
+          "sha256": "dcf7a8c06bb6f3fe4be012151cccb47047bc72c5f3a18740719330d31634d331",
+          "inspection": "selected reference inspected for this guide",
+          "path": "flashinfer/gemm/__init__.py",
+          "snapshot": "../../work/research/flashinfer-ai__flashinfer/flashinfer__gemm____init__.py",
+          "original_url": "https://github.com/flashinfer-ai/flashinfer/blob/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/flashinfer/gemm/__init__.py",
+          "reference_ids": [
+            "flashinfer-gemm"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/README.md",
+          "sha256": "3d298f6dc1ecc10427697aa27e1107380e5b713e7cd0075f331550795c7ec7fe",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/flashinfer-ai__flashinfer/README.md",
+          "original_url": "https://github.com/flashinfer-ai/flashinfer/blob/7cbe547cbb2eeab8c1c5ccf44bf247ac7ab4d8ed/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "flashinfer-ai/flashinfer"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-09-25T20:04:59.0000000Z",
+      "revision": "15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer-bench/15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee/README.md",
+          "sha256": "721c1b39cb35f80d14317c69dc035a3b282a2d5ea94aff8885d60ef58b3ddf44",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/flashinfer-ai__flashinfer-bench/README.md",
+          "original_url": "https://github.com/flashinfer-ai/flashinfer-bench/blob/15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee/README.md",
+          "reference_ids": [
+            "flashinfer-bench"
+          ]
+        }
+      ],
+      "repository": "flashinfer-ai/flashinfer-bench"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-06-28T11:57:38.0000000Z",
+      "revision": "06bc24b92dc715996d3762b520e93184cfdae93a",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/ForgetMeAI/local-inference-optimizer-skill/06bc24b92dc715996d3762b520e93184cfdae93a/README.md",
+          "sha256": "9ff7cc2686c5d9382113696a4b24ae3d9dd9936b48a321a25ddfdb664dbec579",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/reference-build/snapshots/ForgetMeAI__local-inference-optimizer-skill/README.md",
+          "original_url": "https://github.com/ForgetMeAI/local-inference-optimizer-skill/blob/06bc24b92dc715996d3762b520e93184cfdae93a/README.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ForgetMeAI/local-inference-optimizer-skill/06bc24b92dc715996d3762b520e93184cfdae93a/scripts/export-agent-instructions.sh",
+          "sha256": "6b211bcefc78c9fb4599b8c469630ff7eba4af65731a8e83c735ea1073c95973",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "scripts/export-agent-instructions.sh",
+          "snapshot": "../../work/reference-build/snapshots/ForgetMeAI__local-inference-optimizer-skill/scripts__export-agent-instructions.sh",
+          "original_url": "https://github.com/ForgetMeAI/local-inference-optimizer-skill/blob/06bc24b92dc715996d3762b520e93184cfdae93a/scripts/export-agent-instructions.sh",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ForgetMeAI/local-inference-optimizer-skill/06bc24b92dc715996d3762b520e93184cfdae93a/scripts/validate-skill.py",
+          "sha256": "474b91d5d6a287f275deca1a1cdb7e77ec0336d32f0722b2e9d8a8300c5ac5ca",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "scripts/validate-skill.py",
+          "snapshot": "../../work/reference-build/snapshots/ForgetMeAI__local-inference-optimizer-skill/scripts__validate-skill.py",
+          "original_url": "https://github.com/ForgetMeAI/local-inference-optimizer-skill/blob/06bc24b92dc715996d3762b520e93184cfdae93a/scripts/validate-skill.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ForgetMeAI/local-inference-optimizer-skill/06bc24b92dc715996d3762b520e93184cfdae93a/SKILL.md",
+          "sha256": "be240678271bc2cfaac0b7408a39f0f3526ff44bf63933c9b094b70a6aa15ba9",
+          "inspection": "selected reference inspected for this guide",
+          "path": "SKILL.md",
+          "snapshot": "../../work/reference-build/snapshots/ForgetMeAI__local-inference-optimizer-skill/SKILL.md",
+          "original_url": "https://github.com/ForgetMeAI/local-inference-optimizer-skill/blob/06bc24b92dc715996d3762b520e93184cfdae93a/SKILL.md",
+          "reference_ids": [
+            "local-optimizer"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ForgetMeAI/local-inference-optimizer-skill/06bc24b92dc715996d3762b520e93184cfdae93a/templates/AGENTS.md",
+          "sha256": "594919002bc4d32f818570d80e4b2354a013705b628c3798120a7908471764d9",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "templates/AGENTS.md",
+          "snapshot": "../../work/reference-build/snapshots/ForgetMeAI__local-inference-optimizer-skill/templates__AGENTS.md",
+          "original_url": "https://github.com/ForgetMeAI/local-inference-optimizer-skill/blob/06bc24b92dc715996d3762b520e93184cfdae93a/templates/AGENTS.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/ForgetMeAI/local-inference-optimizer-skill/06bc24b92dc715996d3762b520e93184cfdae93a/templates/CLAUDE.md",
+          "sha256": "9a8e7f83ea6f3b84bc4542a14c64654fbb58ab99bba013e32c728b7be730de6c",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "templates/CLAUDE.md",
+          "snapshot": "../../work/reference-build/snapshots/ForgetMeAI__local-inference-optimizer-skill/templates__CLAUDE.md",
+          "original_url": "https://github.com/ForgetMeAI/local-inference-optimizer-skill/blob/06bc24b92dc715996d3762b520e93184cfdae93a/templates/CLAUDE.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "ForgetMeAI/local-inference-optimizer-skill"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T15:56:08.0000000Z",
+      "revision": "91196ce248da8f6b9e0237e8fa00d0eeaec90f7e",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/huggingface/kernels/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/docs/source/cli-skills.md",
+          "sha256": "afab3171faa8ed29aeba85f68b56c08724961d1ed70df6f1226b4bb1a49f196d",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/source/cli-skills.md",
+          "snapshot": "../../work/research/huggingface__kernels/docs__source__cli-skills.md",
+          "original_url": "https://github.com/huggingface/kernels/blob/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/docs/source/cli-skills.md",
+          "reference_ids": [
+            "hf-kernels"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/huggingface/kernels/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/kernel-builder/skills/cuda-kernels/SKILL.md",
+          "sha256": "fba19d37df83831302dbb453768410da44283d6eef88678f09e9757bfa84add6",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "kernel-builder/skills/cuda-kernels/SKILL.md",
+          "snapshot": "../../work/research/huggingface__kernels/kernel-builder__skills__cuda-kernels__SKILL.md",
+          "original_url": "https://github.com/huggingface/kernels/blob/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/kernel-builder/skills/cuda-kernels/SKILL.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/huggingface/kernels/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/kernel-builder/skills/triton-kernels/SKILL.md",
+          "sha256": "c4225b81fbdf6b809ff81fc7e0176d28696df7e56a1553a3f411f0befa07fbbe",
+          "inspection": "selected reference inspected for this guide",
+          "path": "kernel-builder/skills/triton-kernels/SKILL.md",
+          "snapshot": "../../work/research/huggingface__kernels/kernel-builder__skills__triton-kernels__SKILL.md",
+          "original_url": "https://github.com/huggingface/kernels/blob/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/kernel-builder/skills/triton-kernels/SKILL.md",
+          "reference_ids": [
+            "hf-triton"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/huggingface/kernels/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/README.md",
+          "sha256": "23ae001199af3fdfe5bb2d024534f9cba6dec85361e7f9431ba013158c3d30b8",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/huggingface__kernels/README.md",
+          "original_url": "https://github.com/huggingface/kernels/blob/91196ce248da8f6b9e0237e8fa00d0eeaec90f7e/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "huggingface/kernels"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T05:56:37.0000000Z",
+      "revision": "3b5309ec191139437c7c589fbd231e6be9d9e532",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/README.md",
+          "sha256": "f45c65fa19c6b56102c975f6a1a88bb8344eac18a42df821309800e8da9ff635",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/README.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__README.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/README.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/00-source-index.md",
+          "sha256": "836fd6932009aa4c0b99909bf46558f98d7dc1d0c40eed3cd059df9aa56218bc",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/references/00-source-index.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__00-source-index.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/00-source-index.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/01-deployment.md",
+          "sha256": "bbe63b0e4df573296f93cac49c86b4e34b8acd8ea15613696bbb4c42ed6b1269",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/references/01-deployment.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__01-deployment.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/01-deployment.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/02-model-configuration.md",
+          "sha256": "bf10374a82fd9276d31ecf2485cb0fa6deaeb5561950f0da50630a59c6f1c33f",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/references/02-model-configuration.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__02-model-configuration.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/02-model-configuration.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/03-openai-api.md",
+          "sha256": "f3eeaaba35add2af9a07294819056b18fafad371bd8b9ccbe75ac48915d2d49b",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/references/03-openai-api.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__03-openai-api.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/03-openai-api.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/04-benchmarking.md",
+          "sha256": "70afc0c9bbc5ab50fcfda0ee4815b1b00882dee56a12d21a727c2cffc2f06045",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/references/04-benchmarking.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__04-benchmarking.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/04-benchmarking.md",
+          "reference_ids": [
+            "magnus-benchmark"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/05-batching-and-tuning.md",
+          "sha256": "e4be2947e207e449bccc56e29a39b2ede72b543e897dedf204766ef421a9a693",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/references/05-batching-and-tuning.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__05-batching-and-tuning.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/05-batching-and-tuning.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/06-gpu-ops-and-lifecycle.md",
+          "sha256": "d4f17dbf7c22ec1d5d9d1818104d0b60f599a1ac2c29600fd212a9ed6a5265e9",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/references/06-gpu-ops-and-lifecycle.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__references__06-gpu-ops-and-lifecycle.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/references/06-gpu-ops-and-lifecycle.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/SKILL.md",
+          "sha256": "df22b71a012103888b877f4f8b44f6031749ce54e16cb8848708d2a016b743ed",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/SKILL.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__SKILL.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/SKILL.md",
+          "reference_ids": [
+            "magnus-vllm"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/templates/benchmark-run-record.md",
+          "sha256": "6de7f077500cd8b6010a4ac905cd25d4d0792f7a07beae12326d18a8bc44ad3a",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/templates/benchmark-run-record.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__templates__benchmark-run-record.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/templates/benchmark-run-record.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/magnus919/agent-skills/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/templates/serving-config.md",
+          "sha256": "1f5ffdee15ca454b019046655d54e01162721e912bf23e04f3df15c313a03451",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/templates/serving-config.md",
+          "snapshot": "../../work/reference-build/snapshots/magnus919__agent-skills/vllm__templates__serving-config.md",
+          "original_url": "https://github.com/magnus919/agent-skills/blob/3b5309ec191139437c7c589fbd231e6be9d9e532/vllm/templates/serving-config.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "magnus919/agent-skills"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-07-15T19:01:18.0000000Z",
+      "revision": "e0647170da36ef9b059ac0bd3d60103aa4ed378b",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/meta-pytorch/KernelAgent/e0647170da36ef9b059ac0bd3d60103aa4ed378b/README.md",
+          "sha256": "a44ab32292e4fbeb06c31ba4c476c8e5565878529ca94bab4168bff9d5e7ab0c",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/meta-pytorch__KernelAgent/README.md",
+          "original_url": "https://github.com/meta-pytorch/KernelAgent/blob/e0647170da36ef9b059ac0bd3d60103aa4ed378b/README.md",
+          "reference_ids": [
+            "kernelagent"
+          ]
+        }
+      ],
+      "repository": "meta-pytorch/KernelAgent"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-05-27T04:12:26.0000000Z",
+      "revision": "21f10bbe3c2dc854e533b62fcd306186f88c76c6",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/minho-fan/kernel-opt-agent/21f10bbe3c2dc854e533b62fcd306186f88c76c6/README.md",
+          "sha256": "49f3480e1b69672ce13e724c3e6a466eab9806b00f9d92dc50393ad3cc261ee6",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/minho-fan__kernel-opt-agent/README.md",
+          "original_url": "https://github.com/minho-fan/kernel-opt-agent/blob/21f10bbe3c2dc854e533b62fcd306186f88c76c6/README.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/minho-fan/kernel-opt-agent/21f10bbe3c2dc854e533b62fcd306186f88c76c6/skills/kernel-loop/SKILL.md",
+          "sha256": "76fefd5ea33fe64b46096d762b69135fb8d8089412c7c7e23b43c2a287fed0ae",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/kernel-loop/SKILL.md",
+          "snapshot": "../../work/research/minho-fan__kernel-opt-agent/skills__kernel-loop__SKILL.md",
+          "original_url": "https://github.com/minho-fan/kernel-opt-agent/blob/21f10bbe3c2dc854e533b62fcd306186f88c76c6/skills/kernel-loop/SKILL.md",
+          "reference_ids": [
+            "kernel-opt"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/minho-fan/kernel-opt-agent/21f10bbe3c2dc854e533b62fcd306186f88c76c6/skills/kernel-profile/SKILL.md",
+          "sha256": "ad0f89313666cf0646bf89db9f142682e9b2cf8382736d568ca1b466363bf84c",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "skills/kernel-profile/SKILL.md",
+          "snapshot": "../../work/research/minho-fan__kernel-opt-agent/skills__kernel-profile__SKILL.md",
+          "original_url": "https://github.com/minho-fan/kernel-opt-agent/blob/21f10bbe3c2dc854e533b62fcd306186f88c76c6/skills/kernel-profile/SKILL.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "minho-fan/kernel-opt-agent"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-08-26T19:15:39.0000000Z",
+      "revision": "b6b4301f15e8ce6955a56776690643ce5db369e6",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/mit-han-lab/KernelWiki/b6b4301f15e8ce6955a56776690643ce5db369e6/data/tool-versions.yaml",
+          "sha256": "f0e211ef4d430fc71de49fa793ef35bbad42c6244c55f102c19e70334f711f27",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "data/tool-versions.yaml",
+          "snapshot": "../../work/research/mit-han-lab__KernelWiki/data__tool-versions.yaml",
+          "original_url": "https://github.com/mit-han-lab/KernelWiki/blob/b6b4301f15e8ce6955a56776690643ce5db369e6/data/tool-versions.yaml",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/mit-han-lab/KernelWiki/b6b4301f15e8ce6955a56776690643ce5db369e6/README.md",
+          "sha256": "5ba4d90670ceafc0bbfea5690fc8c99e594ceed7cff1631d3b95d80c9436cc69",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/mit-han-lab__KernelWiki/README.md",
+          "original_url": "https://github.com/mit-han-lab/KernelWiki/blob/b6b4301f15e8ce6955a56776690643ce5db369e6/README.md",
+          "reference_ids": [
+            "kernelwiki"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/mit-han-lab/KernelWiki/b6b4301f15e8ce6955a56776690643ce5db369e6/references/primer.md",
+          "sha256": "3957265dd7d95b3131a4734e264058fcb89762e7529743e0833e28a8d72ec60c",
+          "inspection": "selected reference inspected for this guide",
+          "path": "references/primer.md",
+          "snapshot": "../../work/research/mit-han-lab__KernelWiki/references__primer.md",
+          "original_url": "https://github.com/mit-han-lab/KernelWiki/blob/b6b4301f15e8ce6955a56776690643ce5db369e6/references/primer.md",
+          "reference_ids": [
+            "kernelwiki-primer"
+          ]
+        }
+      ],
+      "repository": "mit-han-lab/KernelWiki"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T18:55:03.0000000Z",
+      "revision": "78c6f0c6aac2da84aa1d6b117899875eebf439d6",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/skills/78c6f0c6aac2da84aa1d6b117899875eebf439d6/README.md",
+          "sha256": "9ac48799159db08c186641e686d5ffdaed1565530da1f0fa767296a8eccb58e7",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/NVIDIA__skills/README.md",
+          "original_url": "https://github.com/NVIDIA/skills/blob/78c6f0c6aac2da84aa1d6b117899875eebf439d6/README.md",
+          "reference_ids": [
+            "nvidia-skills"
+          ]
+        }
+      ],
+      "repository": "NVIDIA/skills"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T20:58:05.0000000Z",
+      "revision": "2c5daa2924338200b8cbd0170f33d151c5e949a8",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/2c5daa2924338200b8cbd0170f33d151c5e949a8/.claude/skills/perf-analysis/SKILL.md",
+          "sha256": "87e190561a6cc1b83ce5a400f0ce744d024593632533e4bbe26fe737902c051f",
+          "inspection": "selected reference inspected for this guide",
+          "path": ".claude/skills/perf-analysis/SKILL.md",
+          "snapshot": "../../work/research/NVIDIA__TensorRT-LLM/.claude__skills__perf-analysis__SKILL.md",
+          "original_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/2c5daa2924338200b8cbd0170f33d151c5e949a8/.claude/skills/perf-analysis/SKILL.md",
+          "reference_ids": [
+            "nvidia-analysis"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/2c5daa2924338200b8cbd0170f33d151c5e949a8/.claude/skills/perf-optimization-casebook/SKILL.md",
+          "sha256": "c28fef69a23d8bdebe822e2b05da8c07dd5fe9f4d7729724bc4cfce12cf3c6b2",
+          "inspection": "selected reference inspected for this guide",
+          "path": ".claude/skills/perf-optimization-casebook/SKILL.md",
+          "snapshot": "../../work/research/NVIDIA__TensorRT-LLM/.claude__skills__perf-optimization-casebook__SKILL.md",
+          "original_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/2c5daa2924338200b8cbd0170f33d151c5e949a8/.claude/skills/perf-optimization-casebook/SKILL.md",
+          "reference_ids": [
+            "nvidia-casebook"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/2c5daa2924338200b8cbd0170f33d151c5e949a8/.claude/skills/perf-optimization/SKILL.md",
+          "sha256": "4a85bf2c1087868d851c618b23804248c998a9d4c6087ad1179d78c59a039413",
+          "inspection": "selected reference inspected for this guide",
+          "path": ".claude/skills/perf-optimization/SKILL.md",
+          "snapshot": "../../work/research/NVIDIA__TensorRT-LLM/.claude__skills__perf-optimization__SKILL.md",
+          "original_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/2c5daa2924338200b8cbd0170f33d151c5e949a8/.claude/skills/perf-optimization/SKILL.md",
+          "reference_ids": [
+            "nvidia-perf"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/2c5daa2924338200b8cbd0170f33d151c5e949a8/README.md",
+          "sha256": "c7c5ea4753713818efe82a24106efb20b681a3a75c92514f3c22b0a9d9fc1c77",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/NVIDIA__TensorRT-LLM/README.md",
+          "original_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/2c5daa2924338200b8cbd0170f33d151c5e949a8/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "NVIDIA/TensorRT-LLM"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-14T12:43:58.0000000Z",
+      "revision": "e5f28379af8036e711dee42af929a04837509703",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/TileGym/e5f28379af8036e711dee42af929a04837509703/README.md",
+          "sha256": "e72f61c04b595805cb57b8e12047038bd6d7e9f8418fd295ebeacb9b1fd9aad1",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/NVIDIA__TileGym/README.md",
+          "original_url": "https://github.com/NVIDIA/TileGym/blob/e5f28379af8036e711dee42af929a04837509703/README.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVIDIA/TileGym/e5f28379af8036e711dee42af929a04837509703/skills/tilegym-cutile-autotuning/SKILL.md",
+          "sha256": "f6ec77fb83a032497735ef41c90a370d7c9261d6ee413c590f289caf805de8af",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/tilegym-cutile-autotuning/SKILL.md",
+          "snapshot": "../../work/research/NVIDIA__TileGym/skills__tilegym-cutile-autotuning__SKILL.md",
+          "original_url": "https://github.com/NVIDIA/TileGym/blob/e5f28379af8036e711dee42af929a04837509703/skills/tilegym-cutile-autotuning/SKILL.md",
+          "reference_ids": [
+            "tilegym"
+          ]
+        }
+      ],
+      "repository": "NVIDIA/TileGym"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-10-19T06:05:09.0000000Z",
+      "revision": "acdd79343c5e9d0c7cb96289f26fd3f1051ce785",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVlabs/kda/acdd79343c5e9d0c7cb96289f26fd3f1051ce785/docs/agent-flow.md",
+          "sha256": "c0bf00c893197cbcebdb8dbbbe742c0fd4b51ac7b34e5bab5c3ea4cd94cdb7de",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/agent-flow.md",
+          "snapshot": "../../work/research/NVlabs__kda/docs__agent-flow.md",
+          "original_url": "https://github.com/NVlabs/kda/blob/acdd79343c5e9d0c7cb96289f26fd3f1051ce785/docs/agent-flow.md",
+          "reference_ids": [
+            "kda"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVlabs/kda/acdd79343c5e9d0c7cb96289f26fd3f1051ce785/prompts/basic-flow.md",
+          "sha256": "0ccd7f7c2a8a09bc1eaca287eb3c0026a99db7033a1a032d50c17f8cff96d038",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "prompts/basic-flow.md",
+          "snapshot": "../../work/research/NVlabs__kda/prompts__basic-flow.md",
+          "original_url": "https://github.com/NVlabs/kda/blob/acdd79343c5e9d0c7cb96289f26fd3f1051ce785/prompts/basic-flow.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/NVlabs/kda/acdd79343c5e9d0c7cb96289f26fd3f1051ce785/README.md",
+          "sha256": "0601f3bcdada46ddeaf71245a7975ca6d8bafacf5eb871cd32024c0981f7977d",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/NVlabs__kda/README.md",
+          "original_url": "https://github.com/NVlabs/kda/blob/acdd79343c5e9d0c7cb96289f26fd3f1051ce785/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "NVlabs/kda"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-05-01T13:06:51.0000000Z",
+      "revision": "d16011665dbea0847723076f3862af21552139ab",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/PrimaLabs-AI/llm-serving-autoresearch-wiki/d16011665dbea0847723076f3862af21552139ab/README.md",
+          "sha256": "3bd57d9279b1afd69f959e4714a5bbd5f01b7bbe78594bba9dd0a12142412850",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/PrimaLabs-AI__llm-serving-autoresearch-wiki/README.md",
+          "original_url": "https://github.com/PrimaLabs-AI/llm-serving-autoresearch-wiki/blob/d16011665dbea0847723076f3862af21552139ab/README.md",
+          "reference_ids": [
+            "autoresearch"
+          ]
+        }
+      ],
+      "repository": "PrimaLabs-AI/llm-serving-autoresearch-wiki"
+    },
+    {
+      "provider": "huggingface",
+      "commit_date": "2026-11-11T13:36:16.0000000Z",
+      "revision": "b23d6f294102d2266a77f166bd0a35574579810b",
+      "files": [
+        {
+          "raw_url": "https://huggingface.co/RedHatAI/Ripple-65B-Preview-NVFP4/resolve/b23d6f294102d2266a77f166bd0a35574579810b/config.json",
+          "sha256": "29337ac605c3e2f9a7d7756dd43a874480bc173849e07b6da162cabe6e0a6bed",
+          "inspection": "selected reference inspected for this guide",
+          "path": "config.json",
+          "snapshot": "../../work/research/HF__RedHatAI__Ripple-65B-Preview-NVFP4/config.json",
+          "original_url": "https://huggingface.co/RedHatAI/Ripple-65B-Preview-NVFP4/blob/b23d6f294102d2266a77f166bd0a35574579810b/config.json",
+          "reference_ids": [
+            "redhat-config"
+          ]
+        },
+        {
+          "raw_url": "https://huggingface.co/RedHatAI/Ripple-65B-Preview-NVFP4/resolve/b23d6f294102d2266a77f166bd0a35574579810b/README.md",
+          "sha256": "a645985ce1f6367a351e9656fd9201cc414caca02b0de7a2c01d00915bdd720f",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/HF__RedHatAI__Ripple-65B-Preview-NVFP4/README.md",
+          "original_url": "https://huggingface.co/RedHatAI/Ripple-65B-Preview-NVFP4/blob/b23d6f294102d2266a77f166bd0a35574579810b/README.md",
+          "reference_ids": [
+            "redhat-card"
+          ]
+        }
+      ],
+      "repository": "RedHatAI/Ripple-65B-Preview-NVFP4"
+    },
+    {
+      "provider": "huggingface",
+      "commit_date": "2026-11-10T09:31:23.0000000Z",
+      "revision": "b172323ffd63e62de9ce1ba3830dfffe493c7671",
+      "files": [
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/b172323ffd63e62de9ce1ba3830dfffe493c7671/config.json",
+          "sha256": "9a5654b256ead01855f0d74cf7a70fa65294267e6b7b754b5e5737457a45e14a",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "config.json",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview/config.json",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/b172323ffd63e62de9ce1ba3830dfffe493c7671/config.json",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/b172323ffd63e62de9ce1ba3830dfffe493c7671/inference/server/model.py",
+          "sha256": "98b1af38cda87dbb91589edb709b2e0f0ae8fbe79c5232fe123a774f24844475",
+          "inspection": "selected reference inspected for this guide",
+          "path": "inference/server/model.py",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview/inference__server__model.py",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/b172323ffd63e62de9ce1ba3830dfffe493c7671/inference/server/model.py",
+          "reference_ids": [
+            "ripple-sglang-model"
+          ]
+        },
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/b172323ffd63e62de9ce1ba3830dfffe493c7671/inference/server/README.md",
+          "sha256": "c3515e73f4854be6c4488004dd37de9517bf3db7b173cb58ee27739f782ae451",
+          "inspection": "selected reference inspected for this guide",
+          "path": "inference/server/README.md",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview/inference__server__README.md",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/b172323ffd63e62de9ce1ba3830dfffe493c7671/inference/server/README.md",
+          "reference_ids": [
+            "ripple-sglang"
+          ]
+        },
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/b172323ffd63e62de9ce1ba3830dfffe493c7671/inference/server/serve.py",
+          "sha256": "7f75dbf5037dd924f365e929f9e8fc1da806d21c12208719a9af8244e00736c7",
+          "inspection": "selected reference inspected for this guide",
+          "path": "inference/server/serve.py",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview/inference__server__serve.py",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/b172323ffd63e62de9ce1ba3830dfffe493c7671/inference/server/serve.py",
+          "reference_ids": [
+            "ripple-sglang-serve"
+          ]
+        },
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/b172323ffd63e62de9ce1ba3830dfffe493c7671/README.md",
+          "sha256": "ed70eb22e97599dedae352eacdd532f4bcf5ade5ac23f9c69fc70a9d552e73ae",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview/README.md",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/b172323ffd63e62de9ce1ba3830dfffe493c7671/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "ricursiveAI/Ripple-65B-Preview"
+    },
+    {
+      "provider": "huggingface",
+      "commit_date": "2026-11-04T16:49:43.0000000Z",
+      "revision": "35609b3be3dd08a822b3ba1257c1ea5dd6f87632",
+      "files": [
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview-DFlash2/resolve/35609b3be3dd08a822b3ba1257c1ea5dd6f87632/config.json",
+          "sha256": "868841f16379f34f97e8a17575c6a9f1f4cab4eae214e6d947e2641c38962171",
+          "inspection": "selected reference inspected for this guide",
+          "path": "config.json",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview-DFlash2/config.json",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview-DFlash2/blob/35609b3be3dd08a822b3ba1257c1ea5dd6f87632/config.json",
+          "reference_ids": [
+            "draft-config"
+          ]
+        },
+        {
+          "raw_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview-DFlash2/resolve/35609b3be3dd08a822b3ba1257c1ea5dd6f87632/README.md",
+          "sha256": "f36c71e6a0524fbe42a065c7acc9ea7e783047dc354f82634873bda275629837",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/HF__ricursiveAI__Ripple-65B-Preview-DFlash2/README.md",
+          "original_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview-DFlash2/blob/35609b3be3dd08a822b3ba1257c1ea5dd6f87632/README.md",
+          "reference_ids": [
+            "draft-card"
+          ]
+        }
+      ],
+      "repository": "ricursiveAI/Ripple-65B-Preview-DFlash2"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-03-05T08:38:15.0000000Z",
+      "revision": "423217d9fda91e0c2d67e4a43bf62f96f6d104f1",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/ScalingIntelligence/KernelBench/423217d9fda91e0c2d67e4a43bf62f96f6d104f1/README.md",
+          "sha256": "5428d91bcdebbfb09fbe97608177d485a3babfe0ea6dac7ab3c0dee809fa4196",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/ScalingIntelligence__KernelBench/README.md",
+          "original_url": "https://github.com/ScalingIntelligence/KernelBench/blob/423217d9fda91e0c2d67e4a43bf62f96f6d104f1/README.md",
+          "reference_ids": [
+            "kernelbench"
+          ]
+        }
+      ],
+      "repository": "ScalingIntelligence/KernelBench"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T20:54:13.0000000Z",
+      "revision": "045c9fbb6e58155086205ec004153b0a0a78d324",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/adaptive_speculative_decoding.mdx",
+          "sha256": "08b7ef41cbedc4eedd4cc7d0fe2a3d102275dafa4304247db9a20384ec7877ce",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/docs/advanced_features/adaptive_speculative_decoding.mdx",
+          "snapshot": "../../work/research/sgl-project__sglang/docs__docs__advanced_features__adaptive_speculative_decoding.mdx",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/adaptive_speculative_decoding.mdx",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/hyperparameter_tuning.mdx",
+          "sha256": "7da3f5cc743a9cf90377925349653f334ffc4bf890d93a7e182c94718850d330",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/docs/advanced_features/hyperparameter_tuning.mdx",
+          "snapshot": "../../work/research/sgl-project__sglang/docs__docs__advanced_features__hyperparameter_tuning.mdx",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/hyperparameter_tuning.mdx",
+          "reference_ids": [
+            "sglang-tune"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/server_arguments.mdx",
+          "sha256": "5f422230225c2f5ca57b71f898615422866ef82d734ba4f4ce8a84111480f601",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/docs/advanced_features/server_arguments.mdx",
+          "snapshot": "../../work/research/sgl-project__sglang/docs__docs__advanced_features__server_arguments.mdx",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/server_arguments.mdx",
+          "reference_ids": [
+            "sglang-args"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/speculative_decoding.mdx",
+          "sha256": "063dc57f9216deb4fffb73c9e5cdff224fe72b354d5ab1238a87d41b2d5acda1",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/docs/advanced_features/speculative_decoding.mdx",
+          "snapshot": "../../work/research/sgl-project__sglang/docs__docs__advanced_features__speculative_decoding.mdx",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/advanced_features/speculative_decoding.mdx",
+          "reference_ids": [
+            "sglang-spec"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/developer_guide/benchmark_and_profiling.mdx",
+          "sha256": "7bd844eacf8a7201cea8e4676a2eae57e922c827f39d556253ced59464e5bc95",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/docs/developer_guide/benchmark_and_profiling.mdx",
+          "snapshot": "../../work/research/sgl-project__sglang/docs__docs__developer_guide__benchmark_and_profiling.mdx",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/docs/docs/developer_guide/benchmark_and_profiling.mdx",
+          "reference_ids": [
+            "sglang-profile"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/python/sglang/srt/models/dflash.py",
+          "sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "python/sglang/srt/models/dflash.py",
+          "snapshot": "../../work/research/sgl-project__sglang/python__sglang__srt__models__dflash.py",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/python/sglang/srt/models/dflash.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/sgl-project/sglang/045c9fbb6e58155086205ec004153b0a0a78d324/README.md",
+          "sha256": "ce4b68b485b2dad70359cc0885d0e47091e0705698e3535bcc96ef2b5aadd26b",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/sgl-project__sglang/README.md",
+          "original_url": "https://github.com/sgl-project/sglang/blob/045c9fbb6e58155086205ec004153b0a0a78d324/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "sgl-project/sglang"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-06-21T20:51:18.0000000Z",
+      "revision": "7b7337a123f8711aa8e3d0452351d8fd30dde4b7",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/tensormux/kernel-skills/7b7337a123f8711aa8e3d0452351d8fd30dde4b7/README.md",
+          "sha256": "8288f5aacd9fe83822b8f99a38c03b55e9fd4cd315d6d1b08ed5f89b1bdff02b",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/tensormux__kernel-skills/README.md",
+          "original_url": "https://github.com/tensormux/kernel-skills/blob/7b7337a123f8711aa8e3d0452351d8fd30dde4b7/README.md",
+          "reference_ids": [
+            "kernel-skills"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/tensormux/kernel-skills/7b7337a123f8711aa8e3d0452351d8fd30dde4b7/skills/inference/optimize-prefill-vs-decode-kernels/SKILL.md",
+          "sha256": "3edbe29f6bd72eda145bd2061b57d1570b34819a0f6daaef1846a1954cf3e162",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "skills/inference/optimize-prefill-vs-decode-kernels/SKILL.md",
+          "snapshot": "../../work/research/tensormux__kernel-skills/skills__inference__optimize-prefill-vs-decode-kernels__SKILL.md",
+          "original_url": "https://github.com/tensormux/kernel-skills/blob/7b7337a123f8711aa8e3d0452351d8fd30dde4b7/skills/inference/optimize-prefill-vs-decode-kernels/SKILL.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/tensormux/kernel-skills/7b7337a123f8711aa8e3d0452351d8fd30dde4b7/skills/patterns/write-kernel-test-plan/SKILL.md",
+          "sha256": "522b7196dbd083fc71febe8b9bee250048b507d5e20b26031b94fcb872c93a19",
+          "inspection": "selected reference inspected for this guide",
+          "path": "skills/patterns/write-kernel-test-plan/SKILL.md",
+          "snapshot": "../../work/research/tensormux__kernel-skills/skills__patterns__write-kernel-test-plan__SKILL.md",
+          "original_url": "https://github.com/tensormux/kernel-skills/blob/7b7337a123f8711aa8e3d0452351d8fd30dde4b7/skills/patterns/write-kernel-test-plan/SKILL.md",
+          "reference_ids": [
+            "kernel-testplan"
+          ]
+        }
+      ],
+      "repository": "tensormux/kernel-skills"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T18:45:10.0000000Z",
+      "revision": "22b502958a40d240d5d47cac9d8b82c45602a83d",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/guidellm/22b502958a40d240d5d47cac9d8b82c45602a83d/docs/en/getting-started/benchmark.md",
+          "sha256": "943bdc2a708c85d5602ddc6be676a60b77e1ff7b3e839076acaa4b57afee61f2",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/en/getting-started/benchmark.md",
+          "snapshot": "../../work/research/vllm-project__guidellm/docs__en__getting-started__benchmark.md",
+          "original_url": "https://github.com/vllm-project/guidellm/blob/22b502958a40d240d5d47cac9d8b82c45602a83d/docs/en/getting-started/benchmark.md",
+          "reference_ids": [
+            "guidellm"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/guidellm/22b502958a40d240d5d47cac9d8b82c45602a83d/docs/en/guides/metrics.md",
+          "sha256": "fd58223b4eedd4fdc16c05f9fc005ef7edc9a087d348de0469337cb1bd9eb7a5",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/en/guides/metrics.md",
+          "snapshot": "../../work/research/vllm-project__guidellm/docs__en__guides__metrics.md",
+          "original_url": "https://github.com/vllm-project/guidellm/blob/22b502958a40d240d5d47cac9d8b82c45602a83d/docs/en/guides/metrics.md",
+          "reference_ids": [
+            "guidellm-metrics"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/guidellm/22b502958a40d240d5d47cac9d8b82c45602a83d/README.md",
+          "sha256": "68918d7bee533d52aec420e5286412f3e8bed23b6b4f11920a6b7ed466ac07f9",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/vllm-project__guidellm/README.md",
+          "original_url": "https://github.com/vllm-project/guidellm/blob/22b502958a40d240d5d47cac9d8b82c45602a83d/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "vllm-project/guidellm"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-16T20:53:26.0000000Z",
+      "revision": "78aa0f15f7f8d4a4b550503b07069188a6bef10f",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/benchmarks/auto_tune/auto_tune.sh",
+          "sha256": "8798fc9f7e8479724c30d6e8829a8acf30b3f8400eee06d1e0238ef182690162",
+          "inspection": "selected reference inspected for this guide",
+          "path": "benchmarks/auto_tune/auto_tune.sh",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/benchmarks__auto_tune__auto_tune.sh",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/benchmarks/auto_tune/auto_tune.sh",
+          "reference_ids": [
+            "vllm-auto-script"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/benchmarks/auto_tune/batch_auto_tune.sh",
+          "sha256": "ca866cdad7c18bfe691ba1cf8c19c0ec215426c78fad6fe1e052b207d13c798c",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "benchmarks/auto_tune/batch_auto_tune.sh",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/benchmarks__auto_tune__batch_auto_tune.sh",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/benchmarks/auto_tune/batch_auto_tune.sh",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/benchmarks/auto_tune/README.md",
+          "sha256": "26161432d898d94e6dd0f3cfcf7913a060d9203ee7f6723880648a29385b2c37",
+          "inspection": "selected reference inspected for this guide",
+          "path": "benchmarks/auto_tune/README.md",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/benchmarks__auto_tune__README.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/benchmarks/auto_tune/README.md",
+          "reference_ids": [
+            "vllm-auto-readme"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/benchmarking/sweeps.md",
+          "sha256": "d04616c7fb90bc7c186733ea2c8159b66de7821e48ee916e5079b6cd52a392c3",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/benchmarking/sweeps.md",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/docs__benchmarking__sweeps.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/benchmarking/sweeps.md",
+          "reference_ids": [
+            "vllm-sweeps"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/configuration/optimization.md",
+          "sha256": "59e751196f05fb556acf0af1f88ca813913fe62e27dc324f3dc630bf1675ec7e",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/configuration/optimization.md",
+          "snapshot": "../../work/research/vllm-project__vllm/docs__configuration__optimization.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/configuration/optimization.md",
+          "reference_ids": [
+            "vllm-tune"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/contributing/profiling.md",
+          "sha256": "e09de7886770608876c3bf021460ac7225075570138e2bb3f08d7eaa94b0cdaa",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/contributing/profiling.md",
+          "snapshot": "../../work/research/vllm-project__vllm/docs__contributing__profiling.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/contributing/profiling.md",
+          "reference_ids": [
+            "vllm-profile"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/design/hybrid_kv_cache_manager.md",
+          "sha256": "f42303bb084b577e899f4165e1bf8f48cb2f464f2ece52f07d362d664b983d2b",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/design/hybrid_kv_cache_manager.md",
+          "snapshot": "../../work/research/vllm-project__vllm/docs__design__hybrid_kv_cache_manager.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/design/hybrid_kv_cache_manager.md",
+          "reference_ids": [
+            "vllm-hybrid"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/features/speculative_decoding/acceptance_metrics.md",
+          "sha256": "6fa2cdba2d998d4f5d0766931cacb4100b54da7cf125a8fa19f40a12942f5cf8",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/features/speculative_decoding/acceptance_metrics.md",
+          "snapshot": "../../work/research/vllm-project__vllm/docs__features__speculative_decoding__acceptance_metrics.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/features/speculative_decoding/acceptance_metrics.md",
+          "reference_ids": [
+            "vllm-acceptance"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/features/speculative_decoding/dynamic_speculative_decoding.md",
+          "sha256": "453caed638c323727440047aea520b099cdb9d874f1eee079524bcdad4d14046",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "docs/features/speculative_decoding/dynamic_speculative_decoding.md",
+          "snapshot": "../../work/research/vllm-project__vllm/docs__features__speculative_decoding__dynamic_speculative_decoding.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/features/speculative_decoding/dynamic_speculative_decoding.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/features/speculative_decoding/README.md",
+          "sha256": "5ca7809f24524d2b4ee6bfd0fc056dff95b2fba88f46fbb02c01da4b82886e33",
+          "inspection": "selected reference inspected for this guide",
+          "path": "docs/features/speculative_decoding/README.md",
+          "snapshot": "../../work/research/vllm-project__vllm/docs__features__speculative_decoding__README.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/docs/features/speculative_decoding/README.md",
+          "reference_ids": [
+            "vllm-spec"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/README.md",
+          "sha256": "ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/research/vllm-project__vllm/README.md",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/README.md",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/recipes/models/ricursiveAI/Ripple-65B-Preview.yaml",
+          "sha256": "8388cd2250dfea11c8f2338f4477700d38f4a7166f242a4bcfa719e432f2f5b6",
+          "inspection": "selected reference inspected for this guide",
+          "path": "recipes/models/ricursiveAI/Ripple-65B-Preview.yaml",
+          "snapshot": "../../work/research/vllm-project__vllm/recipes__models__ricursiveAI__Ripple-65B-Preview.yaml",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/recipes/models/ricursiveAI/Ripple-65B-Preview.yaml",
+          "reference_ids": [
+            "vllm-recipe"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/benchmarks/sweep/__init__.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep____init__.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/__init__.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/cli.py",
+          "sha256": "cd7dd40c65bfa44739929132db2b5016ecb38ba078025d6ae3618257eea610fc",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/benchmarks/sweep/cli.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__cli.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/cli.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/param_sweep.py",
+          "sha256": "e44956fc11f09ea01ce9da2bf028e6cf7671fbde08203a169edcf5cc2ffaf126",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/benchmarks/sweep/param_sweep.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__param_sweep.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/param_sweep.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/plot_pareto.py",
+          "sha256": "c99a464eea8f9ccf1eca29f06dd1c73f0d87893f97918a9a37c812aeea4f4a7a",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/benchmarks/sweep/plot_pareto.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__plot_pareto.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/plot_pareto.py",
+          "reference_ids": [
+            "vllm-sweep-pareto"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/plot.py",
+          "sha256": "3b6e346fc9c110e16a0778903e49a9653ba2cfc97bb5347623fcb859f365fe5e",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/benchmarks/sweep/plot.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__plot.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/plot.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/serve_workload.py",
+          "sha256": "cc7187dd4c519a34fe27d256fa80426f1d3de3f9641db06fc3ca1852c845c3a2",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/benchmarks/sweep/serve_workload.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__serve_workload.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/serve_workload.py",
+          "reference_ids": [
+            "vllm-sweep-workload"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/serve.py",
+          "sha256": "11b32403ebbb6895c441c9ec35abee253adcb03077e466e36c26b9aa43794bd2",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/benchmarks/sweep/serve.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__serve.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/serve.py",
+          "reference_ids": [
+            "vllm-sweep-run"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/server.py",
+          "sha256": "becec051c1b4f85dcdcb120b86283afcd0e68266fe78f832cd06a1bba499b7ce",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/benchmarks/sweep/server.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__server.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/server.py",
+          "reference_ids": [
+            "vllm-sweep-server"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/startup.py",
+          "sha256": "8fc862c838b2810211a192cf189f9c39fe3363bb01563b0c0abc76347f8f2f11",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/benchmarks/sweep/startup.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__startup.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/startup.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/utils.py",
+          "sha256": "633862a84e2398437b4f3527cd05e7966f132c446436382843f485ea327c841e",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/benchmarks/sweep/utils.py",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm/vllm__benchmarks__sweep__utils.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/benchmarks/sweep/utils.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/config/cache.py",
+          "sha256": "b47a78ed5e82fe5edc9cec7b551f19794bc059cbacf2e89bd4023541b38dd080",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/config/cache.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__config__cache.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/config/cache.py",
+          "reference_ids": [
+            "vllm-cache"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/config/speculative.py",
+          "sha256": "e00597d44490d5062ca0b0c007acb6965c8850cbaf3c42e2c30088a29d34b6eb",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/config/speculative.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__config__speculative.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/config/speculative.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/kernels/linear/nvfp4/cutlass.py",
+          "sha256": "f843799e9f0c5b2f882aad7ffc1e84c4022f7216011dae9b336af543fa6d1fba",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/model_executor/kernels/linear/nvfp4/cutlass.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__model_executor__kernels__linear__nvfp4__cutlass.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/kernels/linear/nvfp4/cutlass.py",
+          "reference_ids": [
+            "vllm-cutlass"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/kernels/linear/nvfp4/flashinfer.py",
+          "sha256": "e252bbd41aade747ba9080adda93c926bcffc03b76ddaab46353b1de3b83e026",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/model_executor/kernels/linear/nvfp4/flashinfer.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__model_executor__kernels__linear__nvfp4__flashinfer.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/kernels/linear/nvfp4/flashinfer.py",
+          "reference_ids": [
+            "vllm-nvfp4"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/qwen3_dflash2.py",
+          "sha256": "1dcab5ff1416174af2380eea16d3b74fdad66bb75bcb008a7f9806bbac7bf318",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/model_executor/models/qwen3_dflash2.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__model_executor__models__qwen3_dflash2.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/qwen3_dflash2.py",
+          "reference_ids": [
+            "vllm-dflash-core"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/registry.py",
+          "sha256": "645b16f34a7ff7fbd567b02d7cf1ec3c569eb8cb2098202015e841baa94300ef",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/model_executor/models/registry.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__model_executor__models__registry.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/registry.py",
+          "reference_ids": [
+            null
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/ricursive_dflash2.py",
+          "sha256": "9d197b15d4c39023fd37a66a98b7bedc1ddfc699902662bfb5c58841160116da",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/model_executor/models/ricursive_dflash2.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__model_executor__models__ricursive_dflash2.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/ricursive_dflash2.py",
+          "reference_ids": [
+            "vllm-dflash"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/ricursive.py",
+          "sha256": "009c3dda1d79cb84fbf6bc090e76c5ebeb39e24a1980f21307c2a835bd55d460",
+          "inspection": "selected reference inspected for this guide",
+          "path": "vllm/model_executor/models/ricursive.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__model_executor__models__ricursive.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/model_executor/models/ricursive.py",
+          "reference_ids": [
+            "vllm-ripple"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/transformers_utils/configs/ricursive.py",
+          "sha256": "cd421078a704258a19d1d523ebfec3639cb6b4448c196dd9f4408087f2062a06",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "vllm/transformers_utils/configs/ricursive.py",
+          "snapshot": "../../work/research/vllm-project__vllm/vllm__transformers_utils__configs__ricursive.py",
+          "original_url": "https://github.com/vllm-project/vllm/blob/78aa0f15f7f8d4a4b550503b07069188a6bef10f/vllm/transformers_utils/configs/ricursive.py",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "vllm-project/vllm"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-04-03T14:11:13.0000000Z",
+      "revision": "c99623410c1531148ff9b39fe1dcb27efbf4bf23",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm-skills/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-bench-random-synthetic/SKILL.md",
+          "sha256": "85ed844f11e03632597eddb7b0f52037211f1f2d1651ac7b64229ef460b85fe9",
+          "inspection": "selected reference inspected for this guide",
+          "path": "plugins/vllm-skills/skills/vllm-bench-random-synthetic/SKILL.md",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm-skills/plugins__vllm-skills__skills__vllm-bench-random-synthetic__SKILL.md",
+          "original_url": "https://github.com/vllm-project/vllm-skills/blob/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-bench-random-synthetic/SKILL.md",
+          "reference_ids": [
+            "vllm-skills-random"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm-skills/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-bench-serve/SKILL.md",
+          "sha256": "cb397fad2c5ea8a2d96f083c574647803f649748ac97e15026c0ada6e38476f6",
+          "inspection": "selected reference inspected for this guide",
+          "path": "plugins/vllm-skills/skills/vllm-bench-serve/SKILL.md",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm-skills/plugins__vllm-skills__skills__vllm-bench-serve__SKILL.md",
+          "original_url": "https://github.com/vllm-project/vllm-skills/blob/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-bench-serve/SKILL.md",
+          "reference_ids": [
+            "vllm-skills-bench"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm-skills/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-prefix-cache-bench/SKILL.md",
+          "sha256": "6e7c9f96b7d49b6f7c4294337625f08639d1746915d21219f117f8144b60e46e",
+          "inspection": "selected reference inspected for this guide",
+          "path": "plugins/vllm-skills/skills/vllm-prefix-cache-bench/SKILL.md",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm-skills/plugins__vllm-skills__skills__vllm-prefix-cache-bench__SKILL.md",
+          "original_url": "https://github.com/vllm-project/vllm-skills/blob/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-prefix-cache-bench/SKILL.md",
+          "reference_ids": [
+            "vllm-skills-prefix"
+          ]
+        },
+        {
+          "raw_url": "https://raw.githubusercontent.com/vllm-project/vllm-skills/c99623410c1531148ff9b39fe1dcb27efbf4bf23/README.md",
+          "sha256": "dcf148c276c29e533bae579a84dd688825832ff059bd19266b4da766bce4c8a2",
+          "inspection": "downloaded source snapshot; not all contents audited",
+          "path": "README.md",
+          "snapshot": "../../work/reference-build/snapshots/vllm-project__vllm-skills/README.md",
+          "original_url": "https://github.com/vllm-project/vllm-skills/blob/c99623410c1531148ff9b39fe1dcb27efbf4bf23/README.md",
+          "reference_ids": [
+            null
+          ]
+        }
+      ],
+      "repository": "vllm-project/vllm-skills"
+    },
+    {
+      "provider": "github",
+      "commit_date": "2026-11-05T07:33:16.0000000Z",
+      "revision": "fbbb981d466ce7d281f3520cd468b02cff3ca3a0",
+      "files": [
+        {
+          "raw_url": "https://raw.githubusercontent.com/youyve/awesome-kernel-agent/fbbb981d466ce7d281f3520cd468b02cff3ca3a0/README.md",
+          "sha256": "872853e99b4ae515ca6b5c0f139937b0bf93ad853a14efe108f15548b739e7b3",
+          "inspection": "selected reference inspected for this guide",
+          "path": "README.md",
+          "snapshot": "../../work/research/youyve__awesome-kernel-agent/README.md",
+          "original_url": "https://github.com/youyve/awesome-kernel-agent/blob/fbbb981d466ce7d281f3520cd468b02cff3ca3a0/README.md",
+          "reference_ids": [
+            "awesome"
+          ]
+        }
+      ],
+      "repository": "youyve/awesome-kernel-agent"
+    }
+  ],
+  "aliases": [
+    {
+      "id": "bbuf",
+      "repo": "BBuf/AI-Infra-Auto-Driven-SKILLS",
+      "path": "README.md",
+      "topic": "agent workflow"
+    },
+    {
+      "id": "bbuf-benchmark",
+      "repo": "BBuf/AI-Infra-Auto-Driven-SKILLS",
+      "path": "skills/llm-serving-auto-benchmark/SKILL.md",
+      "topic": "cross-engine benchmark"
+    },
+    {
+      "id": "bbuf-capacity",
+      "repo": "BBuf/AI-Infra-Auto-Driven-SKILLS",
+      "path": "skills/llm-serving-capacity-planner/SKILL.md",
+      "topic": "memory accounting"
+    },
+    {
+      "id": "bbuf-profile",
+      "repo": "BBuf/AI-Infra-Auto-Driven-SKILLS",
+      "path": "skills/llm-torch-profiler-analysis/SKILL.md",
+      "topic": "trace attribution"
+    },
+    {
+      "id": "bbuf-contracts",
+      "repo": "BBuf/AI-Infra-Auto-Driven-SKILLS",
+      "path": "docs/upstream-source-contracts.md",
+      "topic": "version contracts"
+    },
+    {
+      "id": "autoresearch",
+      "repo": "PrimaLabs-AI/llm-serving-autoresearch-wiki",
+      "path": "README.md",
+      "topic": "experiment history"
+    },
+    {
+      "id": "compute-skills",
+      "repo": "dtunai/agent-skills-for-compute",
+      "path": "README.md",
+      "topic": "general compute references"
+    },
+    {
+      "id": "kernelagent",
+      "repo": "meta-pytorch/KernelAgent",
+      "path": "README.md",
+      "topic": "kernel synthesis"
+    },
+    {
+      "id": "kda",
+      "repo": "NVlabs/kda",
+      "path": "docs/agent-flow.md",
+      "topic": "kernel experiment workflow"
+    },
+    {
+      "id": "kda-pilot",
+      "repo": "BBuf/KDA-Pilot",
+      "path": "llm/README.md",
+      "topic": "production shape extraction"
+    },
+    {
+      "id": "kernel-opt",
+      "repo": "minho-fan/kernel-opt-agent",
+      "path": "skills/kernel-loop/SKILL.md",
+      "topic": "kernel optimization loop"
+    },
+    {
+      "id": "kernelwiki",
+      "repo": "mit-han-lab/KernelWiki",
+      "path": "README.md",
+      "topic": "kernel evidence retrieval"
+    },
+    {
+      "id": "kernelwiki-primer",
+      "repo": "mit-han-lab/KernelWiki",
+      "path": "references/primer.md",
+      "topic": "kernel topic routing"
+    },
+    {
+      "id": "kernel-skills",
+      "repo": "tensormux/kernel-skills",
+      "path": "README.md",
+      "topic": "kernel engineering playbooks"
+    },
+    {
+      "id": "kernel-testplan",
+      "repo": "tensormux/kernel-skills",
+      "path": "skills/patterns/write-kernel-test-plan/SKILL.md",
+      "topic": "kernel correctness"
+    },
+    {
+      "id": "awesome",
+      "repo": "youyve/awesome-kernel-agent",
+      "path": "README.md",
+      "topic": "discovery catalog"
+    },
+    {
+      "id": "magpie",
+      "repo": "AMD-AGI/Magpie",
+      "path": "skills/magpie/SKILL.md",
+      "topic": "benchmark and profiler orchestration"
+    },
+    {
+      "id": "magpie-compat",
+      "repo": "AMD-AGI/Magpie",
+      "path": "docs/reference/compatibility-matrix.md",
+      "topic": "validated platforms"
+    },
+    {
+      "id": "magpie-api",
+      "repo": "AMD-AGI/Magpie",
+      "path": "docs/reference/api-reference.md",
+      "topic": "MCP and CLI"
+    },
+    {
+      "id": "nvidia-perf",
+      "repo": "NVIDIA/TensorRT-LLM",
+      "path": ".claude/skills/perf-optimization/SKILL.md",
+      "topic": "optimization coordination"
+    },
+    {
+      "id": "nvidia-analysis",
+      "repo": "NVIDIA/TensorRT-LLM",
+      "path": ".claude/skills/perf-analysis/SKILL.md",
+      "topic": "bottleneck classification"
+    },
+    {
+      "id": "nvidia-casebook",
+      "repo": "NVIDIA/TensorRT-LLM",
+      "path": ".claude/skills/perf-optimization-casebook/SKILL.md",
+      "topic": "optimization precedents"
+    },
+    {
+      "id": "hf-kernels",
+      "repo": "huggingface/kernels",
+      "path": "docs/source/cli-skills.md",
+      "topic": "kernel build and packaging"
+    },
+    {
+      "id": "hf-triton",
+      "repo": "huggingface/kernels",
+      "path": "kernel-builder/skills/triton-kernels/SKILL.md",
+      "topic": "Triton development"
+    },
+    {
+      "id": "nvidia-skills",
+      "repo": "NVIDIA/skills",
+      "path": "README.md",
+      "topic": "NVIDIA skill discovery"
+    },
+    {
+      "id": "tilegym",
+      "repo": "NVIDIA/TileGym",
+      "path": "skills/tilegym-cutile-autotuning/SKILL.md",
+      "topic": "CuTile autotuning"
+    },
+    {
+      "id": "aiperf",
+      "repo": "ai-dynamo/aiperf",
+      "path": "README.md",
+      "topic": "serving load generation"
+    },
+    {
+      "id": "aiperf-timing",
+      "repo": "ai-dynamo/aiperf",
+      "path": "docs/benchmark-modes/timing-modes-reference.md",
+      "topic": "load and timing semantics"
+    },
+    {
+      "id": "guidellm",
+      "repo": "vllm-project/guidellm",
+      "path": "docs/en/getting-started/benchmark.md",
+      "topic": "serving sweeps"
+    },
+    {
+      "id": "guidellm-metrics",
+      "repo": "vllm-project/guidellm",
+      "path": "docs/en/guides/metrics.md",
+      "topic": "metric definitions"
+    },
+    {
+      "id": "kernelbench",
+      "repo": "ScalingIntelligence/KernelBench",
+      "path": "README.md",
+      "topic": "kernel correctness and timing"
+    },
+    {
+      "id": "flashinfer-bench",
+      "repo": "flashinfer-ai/flashinfer-bench",
+      "path": "README.md",
+      "topic": "inference kernel workloads"
+    },
+    {
+      "id": "flashinfer-gemm",
+      "repo": "flashinfer-ai/flashinfer",
+      "path": "flashinfer/gemm/__init__.py",
+      "topic": "GEMM dispatch"
+    },
+    {
+      "id": "flashinfer-sm120",
+      "repo": "flashinfer-ai/flashinfer",
+      "path": "docs/sm120_w4a16_decode.md",
+      "topic": "bounded SM120 MoE example"
+    },
+    {
+      "id": "sglang-tune",
+      "repo": "sgl-project/sglang",
+      "path": "docs/docs/advanced_features/hyperparameter_tuning.mdx",
+      "topic": "SGLang tuning"
+    },
+    {
+      "id": "sglang-profile",
+      "repo": "sgl-project/sglang",
+      "path": "docs/docs/developer_guide/benchmark_and_profiling.mdx",
+      "topic": "SGLang profiling"
+    },
+    {
+      "id": "sglang-spec",
+      "repo": "sgl-project/sglang",
+      "path": "docs/docs/advanced_features/speculative_decoding.mdx",
+      "topic": "SGLang speculation"
+    },
+    {
+      "id": "sglang-args",
+      "repo": "sgl-project/sglang",
+      "path": "docs/docs/advanced_features/server_arguments.mdx",
+      "topic": "SGLang configuration"
+    },
+    {
+      "id": "vllm-tune",
+      "repo": "vllm-project/vllm",
+      "path": "docs/configuration/optimization.md",
+      "topic": "vLLM tuning"
+    },
+    {
+      "id": "vllm-profile",
+      "repo": "vllm-project/vllm",
+      "path": "docs/contributing/profiling.md",
+      "topic": "vLLM profiling"
+    },
+    {
+      "id": "vllm-hybrid",
+      "repo": "vllm-project/vllm",
+      "path": "docs/design/hybrid_kv_cache_manager.md",
+      "topic": "hybrid KV allocation"
+    },
+    {
+      "id": "vllm-acceptance",
+      "repo": "vllm-project/vllm",
+      "path": "docs/features/speculative_decoding/acceptance_metrics.md",
+      "topic": "draft metrics"
+    },
+    {
+      "id": "vllm-spec",
+      "repo": "vllm-project/vllm",
+      "path": "docs/features/speculative_decoding/README.md",
+      "topic": "speculation methods"
+    },
+    {
+      "id": "vllm-recipe",
+      "repo": "vllm-project/vllm",
+      "path": "recipes/models/ricursiveAI/Ripple-65B-Preview.yaml",
+      "topic": "Ripple serving recipe"
+    },
+    {
+      "id": "vllm-ripple",
+      "repo": "vllm-project/vllm",
+      "path": "vllm/model_executor/models/ricursive.py",
+      "topic": "Ripple implementation"
+    },
+    {
+      "id": "vllm-dflash",
+      "repo": "vllm-project/vllm",
+      "path": "vllm/model_executor/models/ricursive_dflash2.py",
+      "topic": "Ripple DFlash2 NoPE handling"
+    },
+    {
+      "id": "vllm-dflash-core",
+      "repo": "vllm-project/vllm",
+      "path": "vllm/model_executor/models/qwen3_dflash2.py",
+      "topic": "DFlash2 shared implementation"
+    },
+    {
+      "id": "vllm-cache",
+      "repo": "vllm-project/vllm",
+      "path": "vllm/config/cache.py",
+      "topic": "KV memory and dtype configuration"
+    },
+    {
+      "id": "vllm-nvfp4",
+      "repo": "vllm-project/vllm",
+      "path": "vllm/model_executor/kernels/linear/nvfp4/flashinfer.py",
+      "topic": "NVFP4 architecture guards"
+    },
+    {
+      "id": "vllm-cutlass",
+      "repo": "vllm-project/vllm",
+      "path": "vllm/model_executor/kernels/linear/nvfp4/cutlass.py",
+      "topic": "SM120 CUTLASS integration"
+    },
+    {
+      "id": "redhat-config",
+      "repo": "RedHatAI/Ripple-65B-Preview-NVFP4",
+      "path": "config.json",
+      "provider": "huggingface",
+      "topic": "model geometry and compression"
+    },
+    {
+      "id": "redhat-card",
+      "repo": "RedHatAI/Ripple-65B-Preview-NVFP4",
+      "path": "README.md",
+      "provider": "huggingface",
+      "topic": "quantization recipe and evaluation"
+    },
+    {
+      "id": "draft-config",
+      "repo": "ricursiveAI/Ripple-65B-Preview-DFlash2",
+      "path": "config.json",
+      "provider": "huggingface",
+      "topic": "DFlash2 geometry"
+    },
+    {
+      "id": "draft-card",
+      "repo": "ricursiveAI/Ripple-65B-Preview-DFlash2",
+      "path": "README.md",
+      "provider": "huggingface",
+      "topic": "DFlash2 constraints"
+    },
+    {
+      "id": "ripple-sglang",
+      "repo": "ricursiveAI/Ripple-65B-Preview",
+      "path": "inference/server/README.md",
+      "provider": "huggingface",
+      "topic": "published SGLang recipe"
+    },
+    {
+      "id": "ripple-sglang-model",
+      "repo": "ricursiveAI/Ripple-65B-Preview",
+      "path": "inference/server/model.py",
+      "provider": "huggingface",
+      "topic": "quantized weight rejection"
+    },
+    {
+      "id": "ripple-sglang-serve",
+      "repo": "ricursiveAI/Ripple-65B-Preview",
+      "path": "inference/server/serve.py",
+      "provider": "huggingface",
+      "topic": "BF16 KV restriction"
+    },
+    {
+      "id": "local-optimizer",
+      "path": "SKILL.md",
+      "topic": "hardware and workload triage",
+      "repo": "ForgetMeAI/local-inference-optimizer-skill"
+    },
+    {
+      "id": "vllm-skills-bench",
+      "path": "plugins/vllm-skills/skills/vllm-bench-serve/SKILL.md",
+      "topic": "official vLLM serving benchmark workflow",
+      "repo": "vllm-project/vllm-skills"
+    },
+    {
+      "id": "vllm-skills-random",
+      "path": "plugins/vllm-skills/skills/vllm-bench-random-synthetic/SKILL.md",
+      "topic": "synthetic benchmark shapes",
+      "repo": "vllm-project/vllm-skills"
+    },
+    {
+      "id": "vllm-skills-prefix",
+      "path": "plugins/vllm-skills/skills/vllm-prefix-cache-bench/SKILL.md",
+      "topic": "cache-reuse benchmark controls",
+      "repo": "vllm-project/vllm-skills"
+    },
+    {
+      "id": "magnus-vllm",
+      "path": "vllm/SKILL.md",
+      "topic": "vLLM operations evidence",
+      "repo": "magnus919/agent-skills"
+    },
+    {
+      "id": "magnus-benchmark",
+      "path": "vllm/references/04-benchmarking.md",
+      "topic": "capacity and task outcome evidence",
+      "repo": "magnus919/agent-skills"
+    },
+    {
+      "id": "vllm-auto-readme",
+      "path": "benchmarks/auto_tune/README.md",
+      "topic": "legacy shell parameter tuner",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "vllm-auto-script",
+      "path": "benchmarks/auto_tune/auto_tune.sh",
+      "topic": "autotuner lifecycle and search limitations",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "vllm-sweeps",
+      "path": "docs/benchmarking/sweeps.md",
+      "topic": "official serving parameter sweeps",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "vllm-sweep-server",
+      "path": "vllm/benchmarks/sweep/server.py",
+      "topic": "sweep subprocess and cache lifecycle",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "vllm-sweep-run",
+      "path": "vllm/benchmarks/sweep/serve.py",
+      "topic": "repeated measurements and failure evidence",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "vllm-sweep-workload",
+      "path": "vllm/benchmarks/sweep/serve_workload.py",
+      "topic": "load exploration bounds",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "vllm-sweep-pareto",
+      "path": "vllm/benchmarks/sweep/plot_pareto.py",
+      "topic": "aggregate per-user throughput proxy",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "id": "aiperf-sweeps",
+      "path": "docs/tutorials/sweeps.md",
+      "topic": "client parameter exploration",
+      "repo": "ai-dynamo/aiperf"
+    },
+    {
+      "id": "aiperf-adaptive",
+      "path": "docs/tutorials/adaptive-search.md",
+      "topic": "adaptive optimization limits",
+      "repo": "ai-dynamo/aiperf"
+    },
+    {
+      "id": "aiperf-search",
+      "path": "docs/sweeping/bayesian-optimization.md",
+      "topic": "objective and constraint semantics",
+      "repo": "ai-dynamo/aiperf"
+    },
+    {
+      "id": "aiperf-spec",
+      "path": "docs/reference/spec-decode-acceptance.md",
+      "topic": "engine-neutral speculative acceptance",
+      "repo": "ai-dynamo/aiperf"
+    },
+    {
+      "id": "aiperf-conversation",
+      "path": "docs/reference/conversation-context-mode.md",
+      "topic": "multi-turn history modes",
+      "repo": "ai-dynamo/aiperf"
+    }
+  ],
+  "scope": "Research evidence, not a runtime compatibility or performance certification"
+}

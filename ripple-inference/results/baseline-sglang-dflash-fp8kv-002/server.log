@@ -1,0 +1,821 @@
+{"checkpoint_format_preflight": "passed", "target_kv_scales_in_config": null, "warning": "Shape/format check does not verify weight content or runtime correctness"}
+{"sglang_argv": ["--model-path", "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4", "--served-model-name", "ripple-redhat-sglang-candidate", "--chat-template", "/workspace/ripple-opt/sglang-candidate/chat_template.jinja", "--host", "127.0.0.1", "--port", "31000", "--trust-remote-code", "--dtype", "bfloat16", "--kv-cache-dtype", "fp8_e4m3", "--tp-size", "1", "--attention-backend", "flashinfer", "--fp4-gemm-backend", "flashinfer_cutlass", "--flashinfer-autotune-skip-ops", "fp8_gemm", "--context-length", "131072", "--max-total-tokens", "262400", "--max-running-requests", "2", "--chunked-prefill-size", "2048", "--mem-fraction-static", "0.62", "--cuda-graph-backend-prefill", "disabled", "--cuda-graph-backend-decode", "disabled", "--disable-radix-cache", "--model-loader-extra-config", "{\"enable_multithread_load\":false}", "--json-model-override-args", "{\"ripple_spark_kernels\":\"stock\"}", "--grammar-backend", "xgrammar", "--reasoning-parser", "ripple", "--tool-call-parser", "ripple", "--enable-metrics", "--random-seed", "0", "--watchdog-timeout", "1800", "--speculative-draft-model-path", "/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2", "--speculative-algorithm", "DFLASH", "--speculative-draft-model-quantization", "unquant", "--speculative-draft-kv-cache-dtype", "fp8_e4m3", "--speculative-num-draft-tokens", "8", "--speculative-draft-window-size", "16384", "--speculative-draft-attention-backend", "triton"], "runtime_validated": false, "memory_warning": "Static fraction is NOT a total-memory ceiling. External NVML guard required."}
+[2026-11-16 22:28:22] Hybrid SWA model detected. architectures=['RicursiveForCausalLM']
+[2026-11-16 22:28:22] Compiled-kernel caches now live under SGLANG_CACHE_DIR (/root/.cache/sglang). These older directories are no longer used by sglang, but may still be used by other frameworks on this machine, so they were left alone: /root/.triton, /root/.cache/flashinfer. Remove them yourself if nothing else needs them.
+[2026-11-16 22:28:22] Available plugins for group sglang.srt.plugins:
+[2026-11-16 22:28:22]   - smg-servicer -> smg_grpc_servicer.sglang.plugin:register
+[2026-11-16 22:28:22]   - smg-zmq -> smg_grpc_servicer.sglang.zmq_plugin:register
+[2026-11-16 22:28:22] Loaded plugin smg-servicer from group sglang.srt.plugins
+[2026-11-16 22:28:22] Loaded plugin smg-zmq from group sglang.srt.plugins
+[2026-11-16 22:28:22] Executed general plugin: smg-servicer
+[2026-11-16 22:28:22] Executed general plugin: smg-zmq
+[2026-11-16 22:28:22] Applied 1 hook(s) to sglang.srt.server_args.ServerArgs.add_cli_args (from: plugin=smg-servicer, dist=smg-grpc-servicer)
+[2026-11-16 22:28:22] server_args={'model_path': '/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4', 'tokenizer_path': '/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{"enable_multithread_load":false}', 'trust_remote_code': True, 'context_length': 131072, 'is_embedding': False, 'enable_multimodal': None, 'revision': None, 'model_impl': 'auto', 'model_config_parser': 'auto', 'json_model_override_args': '{"ripple_spark_kernels":"stock"}', 'dtype': 'bfloat16', 'quantization': None, 'quantization_param_path': None, 'kv_cache_dtype': 'fp8_e4m3', 'enable_fp32_lm_head': False, 'modelopt_quant': None, 'modelopt_checkpoint_restore_path': None, 'modelopt_checkpoint_save_path': None, 'modelopt_export_path': None, 'quantize_and_serve': False, 'rl_quant_profile': None, 'enable_tf32_matmul': False, 'mem_fraction_static': 0.62, 'max_running_requests': 2, 'max_queued_requests': None, 'max_total_tokens': 262400, 'chunked_prefill_size': 2048, 'prefill_decode_interval': 0, 'enable_dynamic_chunking': False, 'max_prefill_tokens': 16384, 'prefill_max_requests': None, 'schedule_policy': 'fcfs', 'enable_priority_scheduling': False, 'disable_priority_preemption': False, 'default_priority_value': None, 'abort_on_priority_when_disabled': False, 'schedule_low_priority_values_first': False, 'priority_scheduling_preemption_threshold': 10, 'retraction_policy': 'length', 'schedule_conservativeness': 1.0, 'page_size': 1, 'c128_page_size': 16, 'swa_full_tokens_ratio': 0.8, 'disable_hybrid_swa_memory': False, 'radix_eviction_policy': 'lru', 'prefill_only_disable_kv_cache': False, 'disable_radix_cache': True, 'enable_page_major_kv_layout': False, 'enable_unified_memory': False, 'disable_chunked_prefix_cache': False, 'disable_overlap_schedule': False, 'num_continuous_decode_steps': 1, 'scheduler_recv_interval': 1, 'enable_mixed_chunk': False, 'nccl_port': None, 'dist_timeout': None, 'dist_init_addr': None, 'gated_launch_port': None, 'nnodes': 1, 'node_rank': 0, 'tp_size': 1, 'dcp_size': 1, 'pp_size': 1, 'pp_max_micro_batch_size': None, 'pp_async_batch_depth': 0, 'dp_size': 1, 'load_balance_method': 'round_robin', 'attn_cp_size': 1, 'moe_dp_size': 1, 'dwdp_size': 1, 'dcp_comm_backend': 'ag_rs', 'dcp_replicate_q_proj': None, 'enable_prefill_cp': False, 'cp_strategy': None, 'enable_dsa_cache_layer_split': False, 'enable_dsa_prefill_context_parallel': False, 'dsa_prefill_cp_mode': 'round-robin-split', 'enable_prefill_context_parallel': False, 'prefill_cp_mode': 'in-seq-split', 'enable_cp_decode_attn_tp': False, 'enable_dp_attention': False, 'enable_dp_attention_local_control_broadcast': False, 'enable_dp_lm_head': False, 'enable_tp_lm_head_all_to_all': False, 'enable_attn_tp_input_scattered': False, 'enable_shared_experts_attn_tp': False, 'enable_dense_mlp_attn_tp': False, 'enable_layernorm_sp': False, 'disable_attn_tp_gather': False, 'enable_p2p_check': False, 'device': 'cuda', 'base_gpu_id': 0, 'gpu_id_step': 1, 'random_seed': 0, 'mlx_enable_sampling': False, 'watchdog_timeout': 1800.0, 'soft_watchdog_timeout': None, 'sleep_on_idle': False, 'use_ray': False, 'custom_sigquit_handler': None, 'numa_node': None, 'gc_threshold': None, 'host': '127.0.0.1', 'port': 31000, 'fastapi_root_path': '', 'smg_grpc_mode': False, 'grpc_mode': False, 'grpc_port': None, 'grpc_worker_threads': 4, 'sidecar': None, 'sidecar_args': None, 'skip_server_warmup': False, 'warmups': None, 'enable_http2': False, 'http2_max_concurrent_streams': 200, 'http2_initial_connection_window_size': 1048576, 'ssl_keyfile': None, 'ssl_certfile': None, 'ssl_ca_certs': None, 'ssl_keyfile_password': None, 'enable_ssl_refresh': False, 'api_key': '[REDACTED]', 'admin_api_key': None, 'served_model_name': 'ripple-redhat-sglang-candidate', 'weight_version': 'default', 'chat_template': '/workspace/ripple-opt/sglang-candidate/chat_template.jinja', 'hf_chat_template_name': None, 'completion_template': None, 'file_storage_path': 'sglang_storage', 'enable_cache_report': False, 'reasoning_parser': 'ripple', 'default_chat_template_kwargs': None, 'strip_thinking_cache': False, 'enable_strict_thinking': False, 'tool_call_parser': 'ripple', 'tool_server': None, 'sampling_defaults': 'model', 'asr_max_buffer_seconds': 60, 'asr_max_concurrent_sessions': 32, 'preferred_sampling_params': None, 'allow_auto_truncate': False, 'stream_interval': 1, 'batch_notify_size': 16, 'stream_response_default_include_usage': False, 'incremental_streaming_output': False, 'enable_streaming_session': False, 'enable_session_radix_cache': False, 'log_level': 'info', 'log_level_http': None, 'log_requests': False, 'log_requests_level': 2, 'log_requests_format': 'text', 'log_requests_target': None, 'uvicorn_access_log_exclude_prefixes': [], 'crash_dump_folder': None, 'show_time_cost': False, 'enable_metrics': True, 'smg_http_sidecar_port': None, 'enable_mfu_metrics': False, 'enable_metrics_for_all_schedulers': False, 'load_snapshot_publish_interval': 15, 'tokenizer_metrics_custom_labels_header': 'x-custom-labels', 'tokenizer_metrics_allowed_custom_labels': None, 'extra_metric_labels': None, 'bucket_time_to_first_token': None, 'bucket_inter_token_latency': None, 'bucket_e2e_request_latency': None, 'prompt_tokens_buckets': None, 'generation_tokens_buckets': None, 'gc_warning_threshold_secs': 0.0, 'decode_log_interval': 40, 'enable_request_time_stats_logging': False, 'kv_events_config': None, 'load_publish_endpoint': None, 'enable_forward_pass_metrics': False, 'forward_pass_metrics_worker_id': '', 'forward_pass_metrics_ipc_name': None, 'enable_trace': False, 'trace_modules': 'request', 'otlp_traces_endpoint': 'localhost:4317', 'export_metrics_to_file': False, 'export_metrics_to_file_dir': None, 'stat_loggers': None, 'constrained_json_whitespace_pattern': None, 'constrained_json_disable_any_whitespace': False, 'attention_backend': 'flashinfer', 'decode_attention_backend': None, 'enable_lean_attention': None, 'prefill_attention_backend': None, 'sampling_backend': 'flashinfer', 'grammar_backend': 'xgrammar', 'radix_cache_backend': None, 'mm_attention_backend': None, 'fp8_gemm_runner_backend': 'auto', 'fp4_gemm_runner_backend': 'flashinfer_cutlass', 'bf16_gemm_backend': 'auto', 'dsa_prefill_backend': None, 'dsv4_prefill_backend': 'auto', 'dsa_decode_backend': None, 'dsa_paged_mqa_logits_backend': 'auto', 'dsa_topk_backend': 'sgl-kernel', 'disable_flashinfer_autotune': False, 'flashinfer_autotune_skip_ops': ['fp8_gemm'], 'mamba_backend': 'triton', 'cuda_graph_config': {'decode': {'backend': 'disabled', 'max_bs': 256, 'bs': [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 40, 44, 48, 52, 56, 60, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None}, 'prefill': {'backend': 'disabled', 'max_bs': 2048, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None}}, 'cuda_graph_backend_decode': 'disabled', 'cuda_graph_backend_prefill': 'disabled', 'cuda_graph_max_bs_decode': None, 'cuda_graph_max_bs_prefill': None, 'cuda_graph_bs_decode': None, 'cuda_graph_bs_prefill': None, 'cuda_graph_tc_compiler': None, 'disable_prefill_cuda_graph': False, 'disable_decode_cuda_graph': False, 'disable_cuda_graph': False, 'disable_cuda_graph_padding': False, 'enable_profile_cuda_graph': False, 'enable_cudagraph_gc': False, 'debug_cuda_graph': False, 'enable_layerwise_nvtx_marker': False, 'enable_nccl_nvls': False, 'enable_symm_mem': False, 'triton_attention_reduce_in_fp32': False, 'triton_attention_num_kv_splits': 8, 'triton_attention_split_tile_size': None, 'flashinfer_mla_disable_ragged': False, 'enable_fused_qk_norm_rope': False, 'enable_precise_embedding_interpolation': False, 'enable_fused_moe_sum_all_reduce': False, 'enable_deepseek_v4_fp4_indexer': False, 'disable_custom_all_reduce': False, 'enable_mscclpp': False, 'enable_torch_symm_mem': False, 'enable_scattered_sconv': False, 'pre_warm_nccl': False, 'enable_quant_communications': False, 'enable_flashinfer_allreduce_fusion': False, 'enforce_disable_flashinfer_allreduce_fusion': False, 'flashinfer_allreduce_fusion_backend': None, 'enable_aiter_allreduce_fusion': False, 'enable_torch_compile': False, 'enable_torch_compile_debug_mode': False, 'torch_compile_max_bs': 32, 'speculative_algorithm': 'DFLASH', 'speculative_draft_model_path': '/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2', 'speculative_draft_model_revision': 'main', 'speculative_draft_load_format': None, 'speculative_num_steps': 1, 'speculative_eagle_topk': 1, 'speculative_num_draft_tokens': 8, 'speculative_dflash_block_size': None, 'speculative_dspark_block_size': None, 'speculative_dspark_sps_table_path': None, 'speculative_dspark_confidence_sts_path': None, 'speculative_dspark_align_verify_tokens_to_graph_tier': False, 'speculative_accept_threshold_single': 1.0, 'speculative_accept_threshold_acc': 1.0, 'speculative_use_rejection_sampling': False, 'speculative_token_map': None, 'speculative_attention_mode': 'prefill', 'speculative_draft_attention_backend': 'triton', 'speculative_dsa_topk_backend': 'sgl-kernel', 'speculative_draft_kv_cache_dtype': 'fp8_e4m3', 'speculative_draft_window_size': 16384, 'speculative_moe_runner_backend': 'auto', 'speculative_moe_a2a_backend': None, 'speculative_draft_model_quantization': None, '_speculative_draft_quantization_explicitly_set': True, 'speculative_skip_dp_mlp_sync': False, 'enable_multi_layer_eagle': False, 'speculative_adaptive': False, 'speculative_adaptive_config': None, 'decoupled_spec_bind_endpoint': None, 'decoupled_spec_connect_endpoints': None, 'decoupled_spec_rank': None, 'decoupled_spec_role': 'null', 'spec_trace_dir': None, 'speculative_ngram_min_bfs_breadth': 1, 'speculative_ngram_max_bfs_breadth': 10, 'speculative_ngram_match_type': 'BFS', 'speculative_ngram_max_trie_depth': 18, 'speculative_ngram_capacity': 10000000, 'speculative_ngram_external_corpus_path': None, 'speculative_ngram_external_sam_budget': 0, 'speculative_ngram_external_corpus_max_tokens': 10000000, 'ep_size': 1, 'moe_a2a_backend': 'none', 'enable_w4a4_mxfp4_megamoe': False, 'deepep_v2_mode': 'direct', 'moe_runner_backend': 'auto', 'flashinfer_mxfp4_moe_precision': 'default', 'deepep_mode': 'auto', 'fuseep_mode': 2, 'deepep_dispatcher_output_dtype': 'auto', 'ep_num_redundant_experts': 0, 'ep_dispatch_algorithm': None, 'init_expert_location': 'trivial', 'enable_eplb': False, 'eplb_algorithm': 'auto', 'eplb_rebalance_num_iterations': 1000, 'eplb_rebalance_layers_per_chunk': None, 'eplb_min_rebalancing_utilization_threshold': 1.0, 'expert_distribution_recorder_mode': None, 'expert_distribution_recorder_buffer_size': 1000, 'expert_balancedness_report_mode': 'off', 'deepep_config': None, 'moe_dense_tp_size': None, 'elastic_ep_backend': None, 'enable_elastic_expert_backup': False, 'mooncake_ib_device': None, 'enable_waterfill': False, 'ep_join_mode': None, 'ep_join_rank_offset': 0, 'elastic_ep_initial_size': None, 'max_ep_size': None, 'elastic_ep_scale_timeout': 600, 'elastic_ep_rejoin': False, 'disable_flashinfer_cutlass_moe_fp4_allgather': False, 'disable_shared_experts_fusion': False, 'enforce_shared_experts_fusion': False, 'max_mamba_cache_size': None, 'mamba_ssm_dtype': None, 'mamba_max_states_per_path': -1, 'enable_mamba_cache_stochastic_rounding': False, 'mamba_cache_philox_rounds': 0, 'mamba_full_memory_ratio': 0.9, 'mamba_radix_cache_strategy': 'auto', 'uses_mamba_radix_cache': False, 'mamba_track_interval': 256, 'enable_int8_mamba_checkpoint': False, 'int8_mamba_ckpt_size': None, 'linear_attn_backend': 'triton', 'linear_attn_decode_backend': None, 'linear_attn_prefill_backend': None, 'linear_attn_verify_backend': None, 'enable_linear_replayssm': False, 'linear_replayssm_cache_len': 16, 'enable_linear_replayssm_spec': False, 'enable_hierarchical_cache': False, 'hicache_host_memory_mode': 'cache', 'hicache_ratio': 2.0, 'hicache_size': 0, 'hicache_write_policy': 'write_through', 'hicache_io_backend': 'kernel', 'hicache_mem_layout': 'page_first', 'hicache_storage_backend': None, 'hicache_storage_prefetch_policy': 'timeout', 'hicache_storage_backend_extra_config': None, 'hicache_storage_prefetch_retry_poll_interval': 0, 'hicache_storage_prefetch_retry_max_attempts': 4, 'enable_hisparse': False, 'hisparse_config': None, 'enable_broadcast_mm_inputs_process': False, 'enable_prefix_mm_cache': False, 'mm_enable_dp_encoder': False, 'mm_process_config': {}, 'mm_processor_worker_num': 0, 'mm_io_worker_num': 0, 'allowed_media_domains': [], 'media_url_max_file_size_mb': 64, 'mm_preprocess_cache_size_mb': None, 'trust_mm_content_hashes': False, 'limit_mm_data_per_request': None, 'enable_mm_global_cache': False, 'image_processor_backend': 'auto', 'mm_global_cache_backend': 'mooncake', 'disable_fast_image_processor': False, 'mm_feature_transport': 'cpu', 'keep_mm_feature_on_device': False, 'enable_lora': None, 'enable_lora_overlap_loading': None, 'max_lora_rank': None, 'lora_target_modules': None, 'lora_paths': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8, 'lora_eviction_policy': 'lru', 'lora_backend': 'csgmv', 'max_lora_chunk_size': 16, 'experts_shared_outer_loras': None, 'lora_use_virtual_experts': False, 'lora_strict_loading': False, 'lora_drain_wait_threshold': 0.0, 'enable_two_batch_overlap': False, 'enable_single_batch_overlap': False, 'tbo_token_distribution_threshold': 0.48, 'cpu_offload_gb': 0, 'offload_group_size': -1, 'offload_num_in_group': 1, 'offload_prefetch_step': 1, 'offload_mode': 'cpu', 'enable_lmcache': False, 'lmcache_config_file': None, 'enable_flexkv': False, 'flexkv_config_file': None, 'kt_weight_path': None, 'kt_method': 'AMXINT4', 'kt_cpuinfer': None, 'kt_threadpool_count': 2, 'kt_num_gpu_experts': None, 'kt_max_deferred_experts_per_token': None, 'dllm_algorithm': None, 'dllm_algorithm_config': None, 'dllm_fdfo': True, 'disaggregation_mode': 'null', 'disaggregation_transfer_backend': 'mooncake', 'disaggregation_bootstrap_port': 8998, 'disaggregation_ib_device': None, 'disaggregation_decode_enable_radix_cache': False, 'disaggregation_decode_enable_offload_kvcache': False, 'disaggregation_decode_retraction_backup': None, 'num_reserved_decode_tokens': 512, 'disaggregation_decode_extra_slots': None, 'disaggregation_decode_polling_interval': 1, 'optimistic_prefill_attempts': 0, 'encoder_only': False, 'language_only': False, 'language_model_only': False, 'encoder_transfer_backend': 'zmq_to_scheduler', 'encoder_urls': [], 'encoder_bootstrap_port': 8997, 'encoder_register_urls': [], 'enable_adaptive_dispatch_to_encoder': False, 'enable_pdmux': False, 'pdmux_config_path': None, 'sm_group_num': 8, 'startup_weight_load_mode': 'serial', 'custom_weight_loader': [], 'weight_loader_disable_mmap': False, 'weight_loader_prefetch_checkpoints': False, 'weight_loader_prefetch_num_threads': 4, 'weight_loader_drop_cache_after_load': False, 'remote_instance_weight_loader_seed_instance_ip': None, 'remote_instance_weight_loader_seed_instance_service_port': None, 'remote_instance_weight_loader_send_weights_group_ports': None, 'remote_instance_weight_loader_backend': 'nccl', 'remote_instance_weight_loader_start_seed_via_transfer_engine': False, 'engine_info_bootstrap_port': 6789, 'modelexpress_config': None, 'download_dir': None, 'model_checksum': None, 'delete_ckpt_after_loading': False, 'decrypted_config_file': None, 'decrypted_draft_config_file': None, 'checkpoint_engine_wait_weights_before_ready': False, 'enable_prefill_delayer': False, 'prefill_delayer_max_delay_passes': 30, 'prefill_delayer_token_usage_low_watermark': None, 'prefill_delayer_forward_passes_buckets': None, 'prefill_delayer_wait_seconds_buckets': None, 'prefill_delayer_queue_min_ratio': None, 'prefill_delayer_max_delay_ms': None, 'min_free_slots_delay': None, 'enable_deterministic_inference': False, 'rl_on_policy_target': None, 'kv_canary': 'none', 'kv_canary_real_data': 'none', 'kv_canary_sweep_interval': 0, 'enable_dynamic_batch_tokenizer': False, 'dynamic_batch_tokenizer_batch_size': 32, 'dynamic_batch_tokenizer_batch_timeout': 0.002, 'enable_tokenizer_batch_encode': False, 'disable_tokenizer_batch_decode': False, 'debug_tensor_dump_output_folder': None, 'debug_tensor_dump_layers': None, 'debug_tensor_dump_input_file': None, 'enable_memory_saver': False, 'enable_weights_cpu_backup': False, 'enable_draft_weights_cpu_backup': False, 'enable_custom_logit_processor': False, 'enable_return_hidden_states': False, 'return_hidden_states_mode': None, 'enable_return_routed_experts': False, 'enable_return_indexer_topk': False, 'disable_outlines_disk_cache': False, 'enable_mis': False, 'weight_cache_mode': 'off', 'weight_cache_socket': None, 'weight_cache_timeout': 1800, 'forward_hooks': None, 'msprobe_dump_config': None}
+[2026-11-16 22:28:23] Tokenizer for /workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4 is still TokenizersBackend after retries with --trust-remote-code. Model-specific tokenizer attributes may be missing.
+[2026-11-16 22:28:23] Loading chat template from argument: /workspace/ripple-opt/sglang-candidate/chat_template.jinja
+[2026-11-16 22:28:23] Detected user specified Jinja chat template with content format: string
+[2026-11-16 22:28:24] Auto-detected template features: reasoning_parser=deepseek-r1
+[2026-11-16 22:28:33] Tokenizer for /workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4 is still TokenizersBackend after retries with --trust-remote-code. Model-specific tokenizer attributes may be missing.
+[2026-11-16 22:28:33] Tokenizer for /workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4 is still TokenizersBackend after retries with --trust-remote-code. Model-specific tokenizer attributes may be missing.
+[2026-11-16 22:28:33] Init torch distributed begin.
+[2026-11-16 22:28:33] Init torch distributed ends. elapsed=0.04 s, mem usage=0.12 GB
+[2026-11-16 22:28:33] Load weight begin. avail mem=94.24 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:01<00:03,  1.60s/it]Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:03<00:01,  1.94s/it]Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:04<00:00,  1.45s/it]Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:04<00:00,  1.55s/it]
+{"target_load_coverage": "passed", "parameter_names": 2003, "loaded_parameter_names": 2003}
+[2026-11-16 22:28:46] Using FP8 KV cache but no scaling factors provided. Defaulting to scaling factors of 1.0. This may lead to less accurate results!
+[2026-11-16 22:28:46] Load weight end. elapsed=12.75 s, type=RicursiveForCausalLM, quant=compressed-tensors, avail mem=53.17 GB, mem usage=41.07 GB.
+[2026-11-16 22:28:48] Tokenizer for /workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4 is still TokenizersBackend after retries with --trust-remote-code. Model-specific tokenizer attributes may be missing.
+[2026-11-16 22:28:48] Init torch distributed begin.
+[2026-11-16 22:28:48] Init torch distributed ends. elapsed=0.00 s, mem usage=0.00 GB
+[2026-11-16 22:28:48] Load weight begin. avail mem=53.17 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.61it/s]Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.61it/s]
+[2026-11-16 22:28:49] Using FP8 KV cache but no scaling factors provided. Defaulting to scaling factors of 1.0. This may lead to less accurate results!
+[2026-11-16 22:28:49] Load weight end. elapsed=0.87 s, type=DFlash2DraftModel, avail mem=45.55 GB, mem usage=7.62 GB.
+[2026-11-16 22:28:49] DFLASH block size mismatch: using speculative_num_draft_tokens=8 but draft config block_size=16.
+[2026-11-16 22:28:49] Initialized DFLASH draft runner. attention_backend=triton, model=DFlash2DraftModel, block_size=8, draft_window_size=16384, compact_cache=True
+[2026-11-16 22:28:49] DFLASH draft runner ready. mask_token=<|MASK|>, mask_token_id=100278, mask_token_id_override=100278, noise_embed_scale=1.0
+[2026-11-16 22:28:49] DFLASH fused KV materialization disabled: non-neox RoPE is not supported for fused KV path: layer=4, rope_is_neox_style=False
+[2026-11-16 22:28:49] Full KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 262400, K size: 4.00 GB, V size: 4.00 GB
+[2026-11-16 22:28:49] SWA KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 8225, K size: 0.50 GB, V size: 0.50 GB
+[2026-11-16 22:28:49] SWAKVPool mem usage: 9.01 GB, swa size: 8225, full size: 262400
+[2026-11-16 22:28:49] Memory pool end. avail mem=36.27 GB
+[2026-11-16 22:28:49] KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 262400, K size: 1.25 GB, V size: 1.25 GB
+[2026-11-16 22:28:49] Memory pool end. avail mem=33.75 GB
+[2026-11-16 22:28:50] Overriding draft attention backend to triton.
+[2026-11-16 22:28:50] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-11-16 22:28:50] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-11-16 22:28:50] max_total_num_tokens=262400, chunked_prefill_size=2048, max_prefill_tokens=16384, max_running_requests=2, context_len=131072, available_gpu_mem=33.26 GB
+[2026-11-16 22:28:50] Tree cache initialized: source=default impl=SWAChunkCache hybrid_swa=True hybrid_ssm=False hicache_attached=False streaming_wrapped=False
+[2026-11-16 22:28:50] Engine startup timings (s): load_weight=13.61, kv_cache_allocation=0.66, scheduler_e2e=18.46, cuda_graph={prefill=0.00, decode=0.00, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=28.38
+[2026-11-16 22:28:50] INFO:     Started server process [15180]
+[2026-11-16 22:28:50] INFO:     Waiting for application startup.
+[2026-11-16 22:28:50] INFO:     Application startup complete.
+[2026-11-16 22:28:50] INFO:     Uvicorn running on http://127.0.0.1:31000 (Press CTRL+C to quit)
+[2026-11-16 22:28:51] INFO:     127.0.0.1:34230 - "GET /model_info HTTP/1.1" 200 OK
+/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/lib/python3.12/site-packages/sglang/srt/entrypoints/http_server.py:454: FastAPIDeprecationWarning: ORJSONResponse is deprecated, FastAPI now serializes data directly to JSON bytes via Pydantic when a return type or response model is set, which is faster and doesn't need a custom response class. Read more in the FastAPI docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model and https://fastapi.tiangolo.com/tutorial/response-model/
+  return await original_handler(ORJSONRequest(request.scope, request.receive))
+[2026-11-16 22:28:52] INFO:     127.0.0.1:34252 - "GET /v1/models HTTP/1.1" 200 OK
+[2026-11-16 22:28:54] Triton kernel '_fwd_kernel' took 1.13 s to compile after serving started. Serving-time compilation can stall the engine; pre-compile it during engine init.
+[2026-11-16 22:31:16] INFO:     127.0.0.1:55864 - "GET /v1/models HTTP/1.1" 200 OK
+[2026-11-16 22:31:48] Prefill batch, #new-seq: 1, #new-token: 6, #cached-token: 0, full token usage: 0.00, swa token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.03
+[2026-11-16 22:31:49] Triton kernel '_fwd_kernel' took 1.06 s to compile after serving started. Serving-time compilation can stall the engine; pre-compile it during engine init.
+[2026-11-16 22:31:51] Prefill batch, #new-seq: 1, #new-token: 13, #cached-token: 0, full token usage: 0.00, swa token usage: 0.01, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 4.17
+[2026-11-16 22:31:51] INFO:     127.0.0.1:55874 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:31:51] INFO:     127.0.0.1:34240 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-16 22:31:52] Freezing GC in Tokenizer Manager process. gen0: 1111->0, gen1: 2030->0, gen2: 987545->0
+[2026-11-16 22:31:52] INFO:     127.0.0.1:49238 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-11-16 22:31:52] The server is fired up and ready to roll!
+[2026-11-16 22:31:52] Freezing GC in Scheduler process. gen0: 241->0, gen1: 769->0, gen2: 1109471->0
+[2026-11-16 22:31:52] Freezing GC in Detokenizer Manager process. gen0: 573->0, gen1: 1198->0, gen2: 940924->0
+[2026-11-16 22:31:52] Prefill batch, #new-seq: 1, #new-token: 32, #cached-token: 0, full token usage: 0.00, swa token usage: 0.01, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 26.80
+[2026-11-16 22:31:52] INFO:     127.0.0.1:49224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:31:53] Prefill batch, #new-seq: 1, #new-token: 23, #cached-token: 0, full token usage: 0.00, swa token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 30.74
+[2026-11-16 22:31:53] INFO:     127.0.0.1:49254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:31:54] Prefill batch, #new-seq: 1, #new-token: 241, #cached-token: 0, full token usage: 0.00, swa token usage: 0.03, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 160.03
+[2026-11-16 22:31:54] INFO:     127.0.0.1:49268 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:31:56] Prefill batch, #new-seq: 1, #new-token: 319, #cached-token: 0, full token usage: 0.00, swa token usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 212.94
+[2026-11-16 22:31:56] INFO:     127.0.0.1:49272 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:33:27] INFO:     127.0.0.1:38032 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:27] INFO:     127.0.0.1:38072 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:28] INFO:     127.0.0.1:38076 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:28] INFO:     127.0.0.1:43442 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:28] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.02, swa token usage: 0.50, #running-req: 0, #queue-req: 1, #pending-token: 126944, cuda graph: False, input throughput (token/s): 22.21
+[2026-11-16 22:33:28] INFO:     127.0.0.1:43450 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:29] INFO:     127.0.0.1:43452 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:29] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.02, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 253887, cuda graph: False, input throughput (token/s): 4416.67
+[2026-11-16 22:33:29] INFO:     127.0.0.1:43458 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:29] INFO:     127.0.0.1:43472 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:29] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.03, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 251839, cuda graph: False, input throughput (token/s): 4330.63
+[2026-11-16 22:33:29] INFO:     127.0.0.1:43478 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:30] INFO:     127.0.0.1:43490 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:30] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.04, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 249791, cuda graph: False, input throughput (token/s): 4251.41
+[2026-11-16 22:33:30] INFO:     127.0.0.1:43494 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:30] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.05, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 247743, cuda graph: False, input throughput (token/s): 4172.88
+[2026-11-16 22:33:30] INFO:     127.0.0.1:43498 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:30] INFO:     127.0.0.1:43502 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:31] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.05, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 245695, cuda graph: False, input throughput (token/s): 4101.08
+[2026-11-16 22:33:31] INFO:     127.0.0.1:43504 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:31] INFO:     127.0.0.1:43510 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:31] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.06, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 243647, cuda graph: False, input throughput (token/s): 4026.25
+[2026-11-16 22:33:31] INFO:     127.0.0.1:43522 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:31] INFO:     127.0.0.1:43524 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:32] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.07, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 241599, cuda graph: False, input throughput (token/s): 3959.09
+[2026-11-16 22:33:32] INFO:     127.0.0.1:43530 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:32] INFO:     127.0.0.1:43546 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:32] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.08, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 239551, cuda graph: False, input throughput (token/s): 3888.82
+[2026-11-16 22:33:32] INFO:     127.0.0.1:43560 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:33] INFO:     127.0.0.1:43570 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:33] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.09, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 237503, cuda graph: False, input throughput (token/s): 3826.26
+[2026-11-16 22:33:33] INFO:     127.0.0.1:43584 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:33] INFO:     127.0.0.1:43592 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:33] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.09, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 235455, cuda graph: False, input throughput (token/s): 3763.39
+[2026-11-16 22:33:33] INFO:     127.0.0.1:43600 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:34] INFO:     127.0.0.1:43604 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:34] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.10, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 233407, cuda graph: False, input throughput (token/s): 3700.01
+[2026-11-16 22:33:34] INFO:     127.0.0.1:43612 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:34] INFO:     127.0.0.1:43622 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:34] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.11, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 231359, cuda graph: False, input throughput (token/s): 3642.34
+[2026-11-16 22:33:34] INFO:     127.0.0.1:43634 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:35] INFO:     127.0.0.1:43648 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:35] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.12, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 229311, cuda graph: False, input throughput (token/s): 3584.42
+[2026-11-16 22:33:35] INFO:     127.0.0.1:43656 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:35] INFO:     127.0.0.1:43668 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:36] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.12, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 227263, cuda graph: False, input throughput (token/s): 3530.25
+[2026-11-16 22:33:36] INFO:     127.0.0.1:43676 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:36] INFO:     127.0.0.1:43690 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:36] INFO:     127.0.0.1:43692 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:36] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.13, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 225215, cuda graph: False, input throughput (token/s): 3472.82
+[2026-11-16 22:33:36] INFO:     127.0.0.1:43708 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:37] INFO:     127.0.0.1:43722 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:37] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.14, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 223167, cuda graph: False, input throughput (token/s): 3423.46
+[2026-11-16 22:33:37] INFO:     127.0.0.1:43724 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:37] INFO:     127.0.0.1:43736 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:37] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.15, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 221119, cuda graph: False, input throughput (token/s): 3370.63
+[2026-11-16 22:33:37] INFO:     127.0.0.1:43746 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:38] INFO:     127.0.0.1:43762 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:38] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.16, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 219071, cuda graph: False, input throughput (token/s): 3320.61
+[2026-11-16 22:33:38] INFO:     127.0.0.1:54320 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:38] INFO:     127.0.0.1:54336 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:39] INFO:     127.0.0.1:54344 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:39] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.16, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 217023, cuda graph: False, input throughput (token/s): 3275.69
+[2026-11-16 22:33:39] INFO:     127.0.0.1:54348 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:39] INFO:     127.0.0.1:54362 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:39] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.17, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 214975, cuda graph: False, input throughput (token/s): 3227.57
+[2026-11-16 22:33:39] INFO:     127.0.0.1:54368 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:40] INFO:     127.0.0.1:54370 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:40] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.18, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 212927, cuda graph: False, input throughput (token/s): 3181.40
+[2026-11-16 22:33:40] INFO:     127.0.0.1:54384 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:40] INFO:     127.0.0.1:54394 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:40] INFO:     127.0.0.1:54408 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:40] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.19, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 210879, cuda graph: False, input throughput (token/s): 3139.75
+[2026-11-16 22:33:41] INFO:     127.0.0.1:54416 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:41] INFO:     127.0.0.1:54432 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:41] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.20, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 208831, cuda graph: False, input throughput (token/s): 3097.66
+[2026-11-16 22:33:41] INFO:     127.0.0.1:54446 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:42] INFO:     127.0.0.1:54448 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:42] INFO:     127.0.0.1:54450 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:42] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.20, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 206783, cuda graph: False, input throughput (token/s): 3058.04
+[2026-11-16 22:33:42] INFO:     127.0.0.1:54454 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:42] INFO:     127.0.0.1:54464 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:42] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.21, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 204735, cuda graph: False, input throughput (token/s): 3014.44
+[2026-11-16 22:33:43] INFO:     127.0.0.1:54466 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:43] INFO:     127.0.0.1:54472 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:43] INFO:     127.0.0.1:54474 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:43] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.22, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 202687, cuda graph: False, input throughput (token/s): 2976.69
+[2026-11-16 22:33:43] INFO:     127.0.0.1:54486 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:44] INFO:     127.0.0.1:54488 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:44] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.23, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 200639, cuda graph: False, input throughput (token/s): 2937.06
+[2026-11-16 22:33:44] INFO:     127.0.0.1:54492 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:44] INFO:     127.0.0.1:54500 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:45] INFO:     127.0.0.1:54514 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:45] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.23, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 198591, cuda graph: False, input throughput (token/s): 2899.72
+[2026-11-16 22:33:45] INFO:     127.0.0.1:54526 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:45] INFO:     127.0.0.1:54530 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:45] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.24, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 196543, cuda graph: False, input throughput (token/s): 2861.80
+[2026-11-16 22:33:45] INFO:     127.0.0.1:54544 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:46] INFO:     127.0.0.1:54546 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:46] INFO:     127.0.0.1:54556 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:46] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.25, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 194495, cuda graph: False, input throughput (token/s): 2827.63
+[2026-11-16 22:33:46] INFO:     127.0.0.1:54564 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:46] INFO:     127.0.0.1:54580 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:47] INFO:     127.0.0.1:54586 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:47] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.26, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 192447, cuda graph: False, input throughput (token/s): 2792.37
+[2026-11-16 22:33:47] INFO:     127.0.0.1:54598 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:47] INFO:     127.0.0.1:54612 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:47] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.27, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 190399, cuda graph: False, input throughput (token/s): 2760.44
+[2026-11-16 22:33:47] INFO:     127.0.0.1:54624 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:48] INFO:     127.0.0.1:54628 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:48] INFO:     127.0.0.1:43684 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:48] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.27, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 188351, cuda graph: False, input throughput (token/s): 2726.28
+[2026-11-16 22:33:48] INFO:     127.0.0.1:43690 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:49] INFO:     127.0.0.1:43692 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:49] INFO:     127.0.0.1:43706 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:49] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.28, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 186303, cuda graph: False, input throughput (token/s): 2694.37
+[2026-11-16 22:33:49] INFO:     127.0.0.1:43718 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:49] INFO:     127.0.0.1:43728 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:50] INFO:     127.0.0.1:43730 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:50] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.29, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 184255, cuda graph: False, input throughput (token/s): 2663.87
+[2026-11-16 22:33:50] INFO:     127.0.0.1:43746 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:50] INFO:     127.0.0.1:43756 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:50] INFO:     127.0.0.1:43764 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:51] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.30, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 182207, cuda graph: False, input throughput (token/s): 2633.60
+[2026-11-16 22:33:51] INFO:     127.0.0.1:43774 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:51] INFO:     127.0.0.1:43784 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:51] INFO:     127.0.0.1:43794 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:51] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.30, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 180159, cuda graph: False, input throughput (token/s): 2602.49
+[2026-11-16 22:33:52] INFO:     127.0.0.1:43796 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:52] INFO:     127.0.0.1:43806 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:52] INFO:     127.0.0.1:43816 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:52] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.31, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 178111, cuda graph: False, input throughput (token/s): 2573.35
+[2026-11-16 22:33:52] INFO:     127.0.0.1:43824 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:53] INFO:     127.0.0.1:43836 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:53] INFO:     127.0.0.1:43838 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:53] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.32, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 176063, cuda graph: False, input throughput (token/s): 2544.58
+[2026-11-16 22:33:53] INFO:     127.0.0.1:43842 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:53] INFO:     127.0.0.1:43848 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:54] INFO:     127.0.0.1:43862 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:54] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.33, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 174015, cuda graph: False, input throughput (token/s): 2517.76
+[2026-11-16 22:33:54] INFO:     127.0.0.1:43878 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:54] INFO:     127.0.0.1:43880 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:55] INFO:     127.0.0.1:43896 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:55] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.34, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 171967, cuda graph: False, input throughput (token/s): 2489.99
+[2026-11-16 22:33:55] INFO:     127.0.0.1:43906 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:55] INFO:     127.0.0.1:43914 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:55] INFO:     127.0.0.1:43926 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:55] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.34, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 169919, cuda graph: False, input throughput (token/s): 2461.73
+[2026-11-16 22:33:56] INFO:     127.0.0.1:43942 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:56] INFO:     127.0.0.1:43952 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:56] INFO:     127.0.0.1:43960 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:56] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.35, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 167871, cuda graph: False, input throughput (token/s): 2436.47
+[2026-11-16 22:33:56] INFO:     127.0.0.1:43976 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:57] INFO:     127.0.0.1:43988 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:57] INFO:     127.0.0.1:44004 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:57] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.36, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 165823, cuda graph: False, input throughput (token/s): 2410.95
+[2026-11-16 22:33:57] INFO:     127.0.0.1:44012 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:58] INFO:     127.0.0.1:44026 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:58] INFO:     127.0.0.1:56528 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:58] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.37, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 163775, cuda graph: False, input throughput (token/s): 2385.38
+[2026-11-16 22:33:58] INFO:     127.0.0.1:56544 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:58] INFO:     127.0.0.1:56548 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:59] INFO:     127.0.0.1:56550 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:59] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.37, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 161727, cuda graph: False, input throughput (token/s): 2360.77
+[2026-11-16 22:33:59] INFO:     127.0.0.1:56560 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:59] INFO:     127.0.0.1:56566 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:33:59] INFO:     127.0.0.1:56568 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:00] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.38, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 159679, cuda graph: False, input throughput (token/s): 2336.29
+[2026-11-16 22:34:00] INFO:     127.0.0.1:56572 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:00] INFO:     127.0.0.1:56586 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:00] INFO:     127.0.0.1:56588 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:01] INFO:     127.0.0.1:56590 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:01] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.39, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 157631, cuda graph: False, input throughput (token/s): 2313.69
+[2026-11-16 22:34:01] INFO:     127.0.0.1:56600 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:01] INFO:     127.0.0.1:56604 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:01] INFO:     127.0.0.1:56618 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:01] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.40, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 155583, cuda graph: False, input throughput (token/s): 2287.99
+[2026-11-16 22:34:02] INFO:     127.0.0.1:56630 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:02] INFO:     127.0.0.1:56638 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:02] INFO:     127.0.0.1:56642 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:02] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.41, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 153535, cuda graph: False, input throughput (token/s): 2266.44
+[2026-11-16 22:34:02] INFO:     127.0.0.1:56654 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:03] INFO:     127.0.0.1:56656 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:03] INFO:     127.0.0.1:56670 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:03] INFO:     127.0.0.1:56684 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:03] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.41, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 151487, cuda graph: False, input throughput (token/s): 2242.82
+[2026-11-16 22:34:03] INFO:     127.0.0.1:56696 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:04] INFO:     127.0.0.1:56712 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:04] INFO:     127.0.0.1:56718 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:04] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.42, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 149439, cuda graph: False, input throughput (token/s): 2222.59
+[2026-11-16 22:34:04] INFO:     127.0.0.1:56726 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:05] INFO:     127.0.0.1:56738 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:05] INFO:     127.0.0.1:56748 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:05] INFO:     127.0.0.1:56758 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:05] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.43, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 147391, cuda graph: False, input throughput (token/s): 2199.33
+[2026-11-16 22:34:05] INFO:     127.0.0.1:56764 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:06] INFO:     127.0.0.1:56776 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:06] INFO:     127.0.0.1:56792 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:06] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.44, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 145343, cuda graph: False, input throughput (token/s): 2177.01
+[2026-11-16 22:34:06] INFO:     127.0.0.1:56796 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:06] INFO:     127.0.0.1:56800 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:07] INFO:     127.0.0.1:56802 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:07] INFO:     127.0.0.1:56818 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:07] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.44, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 143295, cuda graph: False, input throughput (token/s): 2157.60
+[2026-11-16 22:34:07] INFO:     127.0.0.1:56820 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:08] INFO:     127.0.0.1:56834 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:08] INFO:     127.0.0.1:48556 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:08] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.45, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 141247, cuda graph: False, input throughput (token/s): 2137.34
+[2026-11-16 22:34:08] INFO:     127.0.0.1:48572 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:08] INFO:     127.0.0.1:48580 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:09] INFO:     127.0.0.1:48594 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:09] INFO:     127.0.0.1:48608 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:09] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.46, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 139199, cuda graph: False, input throughput (token/s): 2114.14
+[2026-11-16 22:34:09] INFO:     127.0.0.1:48618 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:09] INFO:     127.0.0.1:48622 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:10] INFO:     127.0.0.1:48626 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:10] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.47, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 137151, cuda graph: False, input throughput (token/s): 2094.14
+[2026-11-16 22:34:10] INFO:     127.0.0.1:48636 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:10] INFO:     127.0.0.1:48638 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:11] INFO:     127.0.0.1:48642 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:11] INFO:     127.0.0.1:48658 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:11] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.48, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 135103, cuda graph: False, input throughput (token/s): 2075.08
+[2026-11-16 22:34:11] INFO:     127.0.0.1:48660 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:11] INFO:     127.0.0.1:48676 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:12] INFO:     127.0.0.1:48688 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:12] INFO:     127.0.0.1:48694 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:12] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.48, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 133055, cuda graph: False, input throughput (token/s): 2056.34
+[2026-11-16 22:34:12] INFO:     127.0.0.1:48702 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:12] INFO:     127.0.0.1:48708 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:13] INFO:     127.0.0.1:48722 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:13] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.49, swa token usage: 0.62, #running-req: 0, #queue-req: 1, #pending-token: 131007, cuda graph: False, input throughput (token/s): 2044.13
+[2026-11-16 22:34:13] INFO:     127.0.0.1:48734 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:13] INFO:     127.0.0.1:48746 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:13] Prefill batch, #new-seq: 1, #new-token: 2016, #cached-token: 0, full token usage: 0.50, swa token usage: 0.87, #running-req: 0, #queue-req: 0, #pending-token: 128991, cuda graph: False, input throughput (token/s): 4542.18
+[2026-11-16 22:34:13] INFO:     127.0.0.1:38046 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:34:14] INFO:     127.0.0.1:48752 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:14] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.50, swa token usage: 1.00, #running-req: 1, #queue-req: 0, #pending-token: 126943, cuda graph: False, input throughput (token/s): 8431.66
+[2026-11-16 22:34:14] retract_decode: aborted last request 75d80f6540984d1ea0a540e15c53b337 due to OOM
+[2026-11-16 22:34:14] KV cache pool is full. Retract requests. #retracted_reqs: 0, #new_tokens_gained: 5087, #new_token_ratio: 0.7000 -> 0.0000
+[2026-11-16 22:34:14] Prefill batch, #new-seq: 1, #new-token: 1089, #cached-token: 0, full token usage: 0.01, swa token usage: 0.38, #running-req: 1, #queue-req: 0, #pending-token: 125854, cuda graph: False, input throughput (token/s): 567966.66
+[2026-11-16 22:34:14] INFO:     127.0.0.1:48766 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:14] INFO:     127.0.0.1:48778 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:14] INFO:     127.0.0.1:48784 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:15] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.03, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 123806, cuda graph: False, input throughput (token/s): 2201.53
+[2026-11-16 22:34:15] INFO:     127.0.0.1:48794 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:15] INFO:     127.0.0.1:48804 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:15] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.04, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 121758, cuda graph: False, input throughput (token/s): 4257.19
+[2026-11-16 22:34:15] INFO:     127.0.0.1:48818 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:15] INFO:     127.0.0.1:48830 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:16] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.04, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 119710, cuda graph: False, input throughput (token/s): 4193.61
+[2026-11-16 22:34:16] INFO:     127.0.0.1:48846 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:16] INFO:     127.0.0.1:48862 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:16] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.05, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 117662, cuda graph: False, input throughput (token/s): 4117.75
+[2026-11-16 22:34:16] INFO:     127.0.0.1:48872 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:17] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.06, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 115614, cuda graph: False, input throughput (token/s): 4045.39
+[2026-11-16 22:34:17] INFO:     127.0.0.1:48880 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:17] INFO:     127.0.0.1:48892 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:17] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.07, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 113566, cuda graph: False, input throughput (token/s): 3974.49
+[2026-11-16 22:34:17] INFO:     127.0.0.1:48896 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:17] INFO:     127.0.0.1:48906 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:18] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.07, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 111518, cuda graph: False, input throughput (token/s): 3908.35
+[2026-11-16 22:34:18] INFO:     127.0.0.1:48920 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:18] INFO:     127.0.0.1:38280 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:18] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.08, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 109470, cuda graph: False, input throughput (token/s): 3835.66
+[2026-11-16 22:34:18] INFO:     127.0.0.1:38286 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:18] INFO:     127.0.0.1:38296 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:19] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.09, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 107422, cuda graph: False, input throughput (token/s): 3772.85
+[2026-11-16 22:34:19] INFO:     127.0.0.1:38302 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:19] INFO:     127.0.0.1:38318 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:19] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.10, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 105374, cuda graph: False, input throughput (token/s): 3718.07
+[2026-11-16 22:34:19] INFO:     127.0.0.1:38328 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:20] INFO:     127.0.0.1:38344 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:20] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.11, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 103326, cuda graph: False, input throughput (token/s): 3660.44
+[2026-11-16 22:34:20] INFO:     127.0.0.1:38348 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:20] INFO:     127.0.0.1:38364 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:20] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.11, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 101278, cuda graph: False, input throughput (token/s): 3602.00
+[2026-11-16 22:34:20] INFO:     127.0.0.1:38366 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:21] INFO:     127.0.0.1:38382 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:21] INFO:     127.0.0.1:38392 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:21] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.12, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 99230, cuda graph: False, input throughput (token/s): 3546.72
+[2026-11-16 22:34:21] INFO:     127.0.0.1:38408 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:21] INFO:     127.0.0.1:38412 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:21] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.13, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 97182, cuda graph: False, input throughput (token/s): 3493.05
+[2026-11-16 22:34:22] INFO:     127.0.0.1:38420 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:22] INFO:     127.0.0.1:38422 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:22] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.14, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 95134, cuda graph: False, input throughput (token/s): 3437.78
+[2026-11-16 22:34:22] INFO:     127.0.0.1:38426 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:23] INFO:     127.0.0.1:38432 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:23] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.14, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 93086, cuda graph: False, input throughput (token/s): 3387.10
+[2026-11-16 22:34:23] INFO:     127.0.0.1:38446 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:23] INFO:     127.0.0.1:38452 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:23] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.15, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 91038, cuda graph: False, input throughput (token/s): 3339.35
+[2026-11-16 22:34:23] INFO:     127.0.0.1:38462 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:24] INFO:     127.0.0.1:38466 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:24] INFO:     127.0.0.1:38482 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:24] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.16, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 88990, cuda graph: False, input throughput (token/s): 3290.95
+[2026-11-16 22:34:24] INFO:     127.0.0.1:38484 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:24] INFO:     127.0.0.1:38496 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:25] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.17, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 86942, cuda graph: False, input throughput (token/s): 3247.43
+[2026-11-16 22:34:25] INFO:     127.0.0.1:38498 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:25] INFO:     127.0.0.1:38506 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:25] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.18, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 84894, cuda graph: False, input throughput (token/s): 3198.81
+[2026-11-16 22:34:25] INFO:     127.0.0.1:38520 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:25] INFO:     127.0.0.1:38534 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:26] INFO:     127.0.0.1:38546 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:26] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.18, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 82846, cuda graph: False, input throughput (token/s): 3154.42
+[2026-11-16 22:34:26] INFO:     127.0.0.1:38556 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:26] INFO:     127.0.0.1:38564 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:26] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.19, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 80798, cuda graph: False, input throughput (token/s): 3111.67
+[2026-11-16 22:34:27] INFO:     127.0.0.1:38576 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:27] INFO:     127.0.0.1:38578 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:27] INFO:     127.0.0.1:38588 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:27] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.20, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 78750, cuda graph: False, input throughput (token/s): 3070.27
+[2026-11-16 22:34:27] INFO:     127.0.0.1:38596 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:28] INFO:     127.0.0.1:38608 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:28] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.21, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 76702, cuda graph: False, input throughput (token/s): 3029.75
+[2026-11-16 22:34:28] INFO:     127.0.0.1:47994 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:28] INFO:     127.0.0.1:48000 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:28] INFO:     127.0.0.1:48014 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:29] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.21, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 74654, cuda graph: False, input throughput (token/s): 2990.16
+[2026-11-16 22:34:29] INFO:     127.0.0.1:48028 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:29] INFO:     127.0.0.1:48044 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:29] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.22, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 72606, cuda graph: False, input throughput (token/s): 2951.22
+[2026-11-16 22:34:29] INFO:     127.0.0.1:48050 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:30] INFO:     127.0.0.1:48062 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:30] INFO:     127.0.0.1:48068 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:30] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.23, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 70558, cuda graph: False, input throughput (token/s): 2913.40
+[2026-11-16 22:34:30] INFO:     127.0.0.1:48082 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:30] INFO:     127.0.0.1:48094 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:31] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.24, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 68510, cuda graph: False, input throughput (token/s): 2877.49
+[2026-11-16 22:34:31] INFO:     127.0.0.1:48096 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:31] INFO:     127.0.0.1:48098 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:31] INFO:     127.0.0.1:48106 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:31] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.25, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 66462, cuda graph: False, input throughput (token/s): 2840.68
+[2026-11-16 22:34:31] INFO:     127.0.0.1:48120 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:32] INFO:     127.0.0.1:48130 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:32] INFO:     127.0.0.1:48134 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:32] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.25, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 64414, cuda graph: False, input throughput (token/s): 2805.70
+[2026-11-16 22:34:32] INFO:     127.0.0.1:48140 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:33] INFO:     127.0.0.1:48156 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:33] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.26, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 62366, cuda graph: False, input throughput (token/s): 2771.61
+[2026-11-16 22:34:33] INFO:     127.0.0.1:48166 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:33] INFO:     127.0.0.1:48178 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:33] INFO:     127.0.0.1:48192 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:34] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.27, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 60318, cuda graph: False, input throughput (token/s): 2739.59
+[2026-11-16 22:34:34] INFO:     127.0.0.1:48200 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:34] INFO:     127.0.0.1:48206 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:34] INFO:     127.0.0.1:48208 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:34] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.28, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 58270, cuda graph: False, input throughput (token/s): 2706.48
+[2026-11-16 22:34:34] INFO:     127.0.0.1:48218 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:35] INFO:     127.0.0.1:48228 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:35] INFO:     127.0.0.1:48230 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:35] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.29, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 56222, cuda graph: False, input throughput (token/s): 2675.29
+[2026-11-16 22:34:35] INFO:     127.0.0.1:48232 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:36] INFO:     127.0.0.1:48234 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:36] INFO:     127.0.0.1:48238 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:36] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.29, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 54174, cuda graph: False, input throughput (token/s): 2645.41
+[2026-11-16 22:34:36] INFO:     127.0.0.1:48250 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:36] INFO:     127.0.0.1:48260 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:37] INFO:     127.0.0.1:48262 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:37] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.30, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 52126, cuda graph: False, input throughput (token/s): 2613.41
+[2026-11-16 22:34:37] INFO:     127.0.0.1:48278 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:37] INFO:     127.0.0.1:48280 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:37] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.31, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 50078, cuda graph: False, input throughput (token/s): 2584.62
+[2026-11-16 22:34:37] INFO:     127.0.0.1:48284 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:38] INFO:     127.0.0.1:48288 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:38] INFO:     127.0.0.1:42748 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:38] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.32, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 48030, cuda graph: False, input throughput (token/s): 2555.96
+[2026-11-16 22:34:38] INFO:     127.0.0.1:42752 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:39] INFO:     127.0.0.1:42764 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:39] INFO:     127.0.0.1:42774 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:39] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.32, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 45982, cuda graph: False, input throughput (token/s): 2526.49
+[2026-11-16 22:34:39] INFO:     127.0.0.1:42784 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:39] INFO:     127.0.0.1:42792 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:40] INFO:     127.0.0.1:42794 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:40] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.33, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 43934, cuda graph: False, input throughput (token/s): 2500.62
+[2026-11-16 22:34:40] INFO:     127.0.0.1:42802 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:40] INFO:     127.0.0.1:42806 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:40] INFO:     127.0.0.1:42810 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:41] INFO:     127.0.0.1:42816 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:41] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.34, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 41886, cuda graph: False, input throughput (token/s): 2473.43
+[2026-11-16 22:34:41] INFO:     127.0.0.1:42828 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:41] INFO:     127.0.0.1:42830 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:42] INFO:     127.0.0.1:42846 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:42] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.35, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 39838, cuda graph: False, input throughput (token/s): 2448.04
+[2026-11-16 22:34:42] INFO:     127.0.0.1:42856 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:42] INFO:     127.0.0.1:42870 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:42] INFO:     127.0.0.1:42884 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:42] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.36, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 37790, cuda graph: False, input throughput (token/s): 2420.00
+[2026-11-16 22:34:43] INFO:     127.0.0.1:42896 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:43] INFO:     127.0.0.1:42902 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:43] INFO:     127.0.0.1:42918 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:43] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.36, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 35742, cuda graph: False, input throughput (token/s): 2395.61
+[2026-11-16 22:34:43] INFO:     127.0.0.1:42934 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:44] INFO:     127.0.0.1:42942 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:44] INFO:     127.0.0.1:42958 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:44] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.37, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 33694, cuda graph: False, input throughput (token/s): 2370.21
+[2026-11-16 22:34:44] INFO:     127.0.0.1:42972 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:44] INFO:     127.0.0.1:42986 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:45] INFO:     127.0.0.1:42990 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:45] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.38, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 31646, cuda graph: False, input throughput (token/s): 2345.48
+[2026-11-16 22:34:45] INFO:     127.0.0.1:43002 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:45] INFO:     127.0.0.1:43012 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:46] INFO:     127.0.0.1:43028 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:46] INFO:     127.0.0.1:43034 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:46] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.39, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 29598, cuda graph: False, input throughput (token/s): 2323.32
+[2026-11-16 22:34:46] INFO:     127.0.0.1:43046 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:46] INFO:     127.0.0.1:43056 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:47] INFO:     127.0.0.1:43060 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:47] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.39, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 27550, cuda graph: False, input throughput (token/s): 2299.59
+[2026-11-16 22:34:47] INFO:     127.0.0.1:43070 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:47] INFO:     127.0.0.1:43080 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:47] INFO:     127.0.0.1:43094 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:48] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.40, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 25502, cuda graph: False, input throughput (token/s): 2275.45
+[2026-11-16 22:34:48] INFO:     127.0.0.1:43108 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:48] INFO:     127.0.0.1:38520 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:48] INFO:     127.0.0.1:38522 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:49] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.41, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 23454, cuda graph: False, input throughput (token/s): 2254.13
+[2026-11-16 22:34:49] INFO:     127.0.0.1:38528 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:49] INFO:     127.0.0.1:38544 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:49] INFO:     127.0.0.1:38556 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:49] INFO:     127.0.0.1:38568 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:49] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.42, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 21406, cuda graph: False, input throughput (token/s): 2230.85
+[2026-11-16 22:34:50] INFO:     127.0.0.1:38582 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:50] INFO:     127.0.0.1:38592 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:50] INFO:     127.0.0.1:38602 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:50] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.43, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 19358, cuda graph: False, input throughput (token/s): 2207.41
+[2026-11-16 22:34:50] INFO:     127.0.0.1:38610 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:51] INFO:     127.0.0.1:38622 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:51] INFO:     127.0.0.1:38628 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:51] INFO:     127.0.0.1:38630 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:51] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.43, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 17310, cuda graph: False, input throughput (token/s): 2186.45
+[2026-11-16 22:34:52] INFO:     127.0.0.1:38646 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:52] INFO:     127.0.0.1:38648 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:52] INFO:     127.0.0.1:38650 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:52] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.44, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 15262, cuda graph: False, input throughput (token/s): 2166.78
+[2026-11-16 22:34:52] INFO:     127.0.0.1:38660 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:53] INFO:     127.0.0.1:38666 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:53] INFO:     127.0.0.1:38680 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:53] INFO:     127.0.0.1:38684 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:53] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.45, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 13214, cuda graph: False, input throughput (token/s): 2143.80
+[2026-11-16 22:34:53] INFO:     127.0.0.1:38688 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:54] INFO:     127.0.0.1:38704 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:54] INFO:     127.0.0.1:38718 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:54] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.46, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 11166, cuda graph: False, input throughput (token/s): 2123.66
+[2026-11-16 22:34:54] INFO:     127.0.0.1:38730 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:55] INFO:     127.0.0.1:38738 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:55] INFO:     127.0.0.1:38746 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:55] INFO:     127.0.0.1:38748 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:55] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.46, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 9118, cuda graph: False, input throughput (token/s): 2104.36
+[2026-11-16 22:34:55] INFO:     127.0.0.1:38760 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:56] INFO:     127.0.0.1:38764 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:56] INFO:     127.0.0.1:38774 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:56] INFO:     127.0.0.1:38788 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:56] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.47, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 7070, cuda graph: False, input throughput (token/s): 2084.73
+[2026-11-16 22:34:56] INFO:     127.0.0.1:38796 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:57] INFO:     127.0.0.1:38808 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:57] INFO:     127.0.0.1:38818 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:57] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.48, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 5022, cuda graph: False, input throughput (token/s): 2063.13
+[2026-11-16 22:34:57] INFO:     127.0.0.1:38822 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:58] INFO:     127.0.0.1:38826 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:58] INFO:     127.0.0.1:38832 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:58] INFO:     127.0.0.1:45016 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:58] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.49, swa token usage: 0.62, #running-req: 0, #queue-req: 0, #pending-token: 2974, cuda graph: False, input throughput (token/s): 2044.60
+[2026-11-16 22:34:58] INFO:     127.0.0.1:45022 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:59] INFO:     127.0.0.1:45032 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:59] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.49, swa token usage: 0.49, #running-req: 0, #queue-req: 0, #pending-token: 926, cuda graph: False, input throughput (token/s): 4111.00
+[2026-11-16 22:34:59] Prefill batch, #new-seq: 1, #new-token: 926, #cached-token: 0, full token usage: 0.49, swa token usage: 0.49, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 7202.72
+[2026-11-16 22:34:59] INFO:     127.0.0.1:38062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:34:59] INFO:     127.0.0.1:45046 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:59] Decode batch, #running-req: 1, #full token: 129015, full token usage: 0.49, #swa token: 1047, swa token usage: 0.13, accept len: 4.24, accept rate: 0.46, cuda graph: False, gen throughput (token/s): 0.48, #queue-req: 0
+[2026-11-16 22:34:59] INFO:     127.0.0.1:45052 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:34:59] INFO:     127.0.0.1:45054 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:00] INFO:     127.0.0.1:45064 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:00] INFO:     127.0.0.1:45072 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:00] INFO:     127.0.0.1:45078 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:01] INFO:     127.0.0.1:45092 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:01] INFO:     127.0.0.1:45096 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:01] INFO:     127.0.0.1:45106 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:01] INFO:     127.0.0.1:45116 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:02] INFO:     127.0.0.1:45126 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:02] INFO:     127.0.0.1:45128 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:02] INFO:     127.0.0.1:45136 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:02] INFO:     127.0.0.1:45146 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:03] INFO:     127.0.0.1:45154 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:03] INFO:     127.0.0.1:45158 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:03] INFO:     127.0.0.1:45160 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:04] INFO:     127.0.0.1:45170 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:04] INFO:     127.0.0.1:45186 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:04] Decode batch, #running-req: 1, #full token: 129144, full token usage: 0.49, #swa token: 1047, swa token usage: 0.13, accept len: 3.25, accept rate: 0.32, cuda graph: False, gen throughput (token/s): 25.97, #queue-req: 0
+[2026-11-16 22:35:04] INFO:     127.0.0.1:45198 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:04] INFO:     127.0.0.1:45204 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:05] INFO:     127.0.0.1:45218 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:05] INFO:     127.0.0.1:45232 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:05] INFO:     127.0.0.1:45244 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:05] INFO:     127.0.0.1:45258 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:06] INFO:     127.0.0.1:45268 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:06] INFO:     127.0.0.1:45270 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:06] INFO:     127.0.0.1:45278 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:06] INFO:     127.0.0.1:45284 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:07] INFO:     127.0.0.1:45286 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:07] INFO:     127.0.0.1:45296 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:07] INFO:     127.0.0.1:45306 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:08] INFO:     127.0.0.1:45310 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:08] INFO:     127.0.0.1:46568 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:08] INFO:     127.0.0.1:46576 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:08] INFO:     127.0.0.1:46590 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:09] INFO:     127.0.0.1:46606 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:09] INFO:     127.0.0.1:46616 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:09] Decode batch, #running-req: 1, #full token: 129327, full token usage: 0.49, #swa token: 1099, swa token usage: 0.13, accept len: 4.50, accept rate: 0.50, cuda graph: False, gen throughput (token/s): 35.81, #queue-req: 0
+[2026-11-16 22:35:09] INFO:     127.0.0.1:46632 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:09] INFO:     127.0.0.1:46634 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:10] INFO:     127.0.0.1:46640 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:10] INFO:     127.0.0.1:46652 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:10] INFO:     127.0.0.1:46658 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:11] INFO:     127.0.0.1:46668 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:11] INFO:     127.0.0.1:46684 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:11] INFO:     127.0.0.1:46696 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:11] INFO:     127.0.0.1:46712 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:12] INFO:     127.0.0.1:46718 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:12] INFO:     127.0.0.1:46726 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:12] INFO:     127.0.0.1:46736 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:12] INFO:     127.0.0.1:46746 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:13] INFO:     127.0.0.1:46762 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:13] INFO:     127.0.0.1:46766 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:13] INFO:     127.0.0.1:46780 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:14] INFO:     127.0.0.1:46792 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:14] INFO:     127.0.0.1:46794 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:14] Decode batch, #running-req: 1, #full token: 129502, full token usage: 0.49, #swa token: 1139, swa token usage: 0.14, accept len: 4.45, accept rate: 0.49, cuda graph: False, gen throughput (token/s): 35.51, #queue-req: 0
+[2026-11-16 22:35:14] INFO:     127.0.0.1:46796 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:14] INFO:     127.0.0.1:46806 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:15] INFO:     127.0.0.1:46820 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:15] INFO:     127.0.0.1:46828 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:15] INFO:     127.0.0.1:46832 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:15] INFO:     127.0.0.1:46840 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:16] INFO:     127.0.0.1:46854 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:16] INFO:     127.0.0.1:46862 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:16] INFO:     127.0.0.1:46864 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:17] INFO:     127.0.0.1:46876 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:17] INFO:     127.0.0.1:46878 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:17] INFO:     127.0.0.1:46890 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:17] INFO:     127.0.0.1:46900 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:18] INFO:     127.0.0.1:46912 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:18] INFO:     127.0.0.1:54274 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:18] INFO:     127.0.0.1:54278 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:18] INFO:     127.0.0.1:54294 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:19] INFO:     127.0.0.1:54298 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:19] INFO:     127.0.0.1:54314 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:19] Decode batch, #running-req: 1, #full token: 129670, full token usage: 0.49, #swa token: 1050, swa token usage: 0.13, accept len: 4.12, accept rate: 0.45, cuda graph: False, gen throughput (token/s): 33.03, #queue-req: 0
+[2026-11-16 22:35:19] INFO:     127.0.0.1:54318 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:20] INFO:     127.0.0.1:54334 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:20] INFO:     127.0.0.1:54338 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:20] INFO:     127.0.0.1:54346 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:20] INFO:     127.0.0.1:54354 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:21] INFO:     127.0.0.1:54364 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:21] INFO:     127.0.0.1:54376 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:21] INFO:     127.0.0.1:54386 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:21] INFO:     127.0.0.1:54394 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:22] INFO:     127.0.0.1:54400 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:22] INFO:     127.0.0.1:54404 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:22] INFO:     127.0.0.1:54416 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:23] INFO:     127.0.0.1:54428 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:23] INFO:     127.0.0.1:54436 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:23] INFO:     127.0.0.1:54450 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:23] INFO:     127.0.0.1:54458 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:24] INFO:     127.0.0.1:54464 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:24] INFO:     127.0.0.1:54468 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:24] Decode batch, #running-req: 1, #full token: 129821, full token usage: 0.49, #swa token: 1073, swa token usage: 0.13, accept len: 3.70, accept rate: 0.39, cuda graph: False, gen throughput (token/s): 29.60, #queue-req: 0
+[2026-11-16 22:35:24] INFO:     127.0.0.1:54484 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:24] INFO:     127.0.0.1:54494 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:25] INFO:     127.0.0.1:54500 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:25] INFO:     127.0.0.1:54506 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:25] INFO:     127.0.0.1:54512 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:26] INFO:     127.0.0.1:54518 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:26] INFO:     127.0.0.1:54520 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:26] INFO:     127.0.0.1:54536 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:26] INFO:     127.0.0.1:54540 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:27] INFO:     127.0.0.1:54550 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:27] INFO:     127.0.0.1:54558 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:27] INFO:     127.0.0.1:54572 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:27] INFO:     127.0.0.1:54584 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:28] INFO:     127.0.0.1:54586 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:28] INFO:     127.0.0.1:53170 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:28] INFO:     127.0.0.1:53182 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:29] INFO:     127.0.0.1:53198 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:29] INFO:     127.0.0.1:53204 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:29] INFO:     127.0.0.1:53206 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:29] Decode batch, #running-req: 1, #full token: 129999, full token usage: 0.50, #swa token: 1116, swa token usage: 0.14, accept len: 4.60, accept rate: 0.51, cuda graph: False, gen throughput (token/s): 36.85, #queue-req: 0
+[2026-11-16 22:35:29] INFO:     127.0.0.1:53212 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:30] INFO:     127.0.0.1:53218 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:30] INFO:     127.0.0.1:53234 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:30] INFO:     127.0.0.1:53238 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:30] INFO:     127.0.0.1:53244 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:31] INFO:     127.0.0.1:53248 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:31] INFO:     127.0.0.1:53256 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:31] INFO:     127.0.0.1:53258 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:31] INFO:     127.0.0.1:53260 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:32] INFO:     127.0.0.1:53262 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:32] INFO:     127.0.0.1:53278 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:32] INFO:     127.0.0.1:53282 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:33] INFO:     127.0.0.1:53292 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:33] INFO:     127.0.0.1:53298 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:33] INFO:     127.0.0.1:53312 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:33] INFO:     127.0.0.1:53314 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:34] INFO:     127.0.0.1:53328 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:34] INFO:     127.0.0.1:53332 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:34] Decode batch, #running-req: 1, #full token: 130133, full token usage: 0.50, #swa token: 1122, swa token usage: 0.14, accept len: 3.20, accept rate: 0.31, cuda graph: False, gen throughput (token/s): 25.37, #queue-req: 0
+[2026-11-16 22:35:34] INFO:     127.0.0.1:53338 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:35] INFO:     127.0.0.1:53348 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:35] INFO:     127.0.0.1:53362 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:35] INFO:     127.0.0.1:53370 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:35] INFO:     127.0.0.1:53376 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:36] INFO:     127.0.0.1:53378 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:36] INFO:     127.0.0.1:53388 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:36] INFO:     127.0.0.1:53404 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:36] INFO:     127.0.0.1:53420 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:37] INFO:     127.0.0.1:53422 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:37] INFO:     127.0.0.1:53430 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:37] INFO:     127.0.0.1:53446 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:37] INFO:     127.0.0.1:53454 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:38] INFO:     127.0.0.1:53470 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:38] INFO:     127.0.0.1:56120 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:38] INFO:     127.0.0.1:56134 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:39] INFO:     127.0.0.1:56144 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:39] INFO:     127.0.0.1:56156 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:39] INFO:     127.0.0.1:56164 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:39] Decode batch, #running-req: 1, #full token: 130241, full token usage: 0.50, #swa token: 1100, swa token usage: 0.13, accept len: 2.85, accept rate: 0.26, cuda graph: False, gen throughput (token/s): 22.67, #queue-req: 0
+[2026-11-16 22:35:39] INFO:     127.0.0.1:56174 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:40] INFO:     127.0.0.1:56186 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:40] INFO:     127.0.0.1:56192 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:40] INFO:     127.0.0.1:56206 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:40] INFO:     127.0.0.1:56218 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:41] INFO:     127.0.0.1:56234 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:41] INFO:     127.0.0.1:56244 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:41] INFO:     127.0.0.1:56250 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:42] INFO:     127.0.0.1:56254 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:42] INFO:     127.0.0.1:56268 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:42] INFO:     127.0.0.1:56280 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:42] INFO:     127.0.0.1:56296 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:43] INFO:     127.0.0.1:56304 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:43] INFO:     127.0.0.1:56308 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:43] INFO:     127.0.0.1:56324 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:43] INFO:     127.0.0.1:56336 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:44] INFO:     127.0.0.1:56344 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:44] INFO:     127.0.0.1:56356 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:44] Decode batch, #running-req: 1, #full token: 130405, full token usage: 0.50, #swa token: 1134, swa token usage: 0.14, accept len: 3.95, accept rate: 0.42, cuda graph: False, gen throughput (token/s): 31.44, #queue-req: 0
+[2026-11-16 22:35:44] INFO:     127.0.0.1:56362 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:45] INFO:     127.0.0.1:56372 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:45] INFO:     127.0.0.1:56386 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:45] INFO:     127.0.0.1:56400 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:45] INFO:     127.0.0.1:56414 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:46] INFO:     127.0.0.1:56418 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:46] INFO:     127.0.0.1:56434 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:46] INFO:     127.0.0.1:56436 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:46] INFO:     127.0.0.1:56438 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:47] INFO:     127.0.0.1:56454 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:47] INFO:     127.0.0.1:56460 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:47] INFO:     127.0.0.1:56464 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:48] INFO:     127.0.0.1:56466 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:48] INFO:     127.0.0.1:38986 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:48] INFO:     127.0.0.1:38992 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:48] INFO:     127.0.0.1:39006 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:49] INFO:     127.0.0.1:39014 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:49] INFO:     127.0.0.1:39022 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:49] INFO:     127.0.0.1:39030 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:49] Decode batch, #running-req: 1, #full token: 130553, full token usage: 0.50, #swa token: 1153, swa token usage: 0.14, accept len: 3.75, accept rate: 0.39, cuda graph: False, gen throughput (token/s): 29.70, #queue-req: 0
+[2026-11-16 22:35:49] INFO:     127.0.0.1:39034 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:50] INFO:     127.0.0.1:39036 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:50] INFO:     127.0.0.1:39044 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:50] INFO:     127.0.0.1:39046 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:51] INFO:     127.0.0.1:39048 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:51] INFO:     127.0.0.1:39054 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:51] INFO:     127.0.0.1:39066 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:51] INFO:     127.0.0.1:39082 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:52] INFO:     127.0.0.1:39092 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:52] INFO:     127.0.0.1:39098 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:52] INFO:     127.0.0.1:39102 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:52] INFO:     127.0.0.1:39114 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:53] INFO:     127.0.0.1:39116 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:53] INFO:     127.0.0.1:39128 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:53] INFO:     127.0.0.1:39130 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:54] INFO:     127.0.0.1:39132 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:54] INFO:     127.0.0.1:39136 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:54] INFO:     127.0.0.1:39138 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:54] Decode batch, #running-req: 1, #full token: 130764, full token usage: 0.50, #swa token: 1101, swa token usage: 0.13, accept len: 5.38, accept rate: 0.62, cuda graph: False, gen throughput (token/s): 42.63, #queue-req: 0
+[2026-11-16 22:35:54] INFO:     127.0.0.1:39146 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:55] INFO:     127.0.0.1:39154 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:55] INFO:     127.0.0.1:39162 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:55] INFO:     127.0.0.1:39178 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:55] INFO:     127.0.0.1:39184 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:56] INFO:     127.0.0.1:39188 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:56] INFO:     127.0.0.1:39196 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:56] INFO:     127.0.0.1:39198 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:57] INFO:     127.0.0.1:39208 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:57] INFO:     127.0.0.1:39224 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:57] INFO:     127.0.0.1:39234 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:57] INFO:     127.0.0.1:39236 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:58] INFO:     127.0.0.1:39242 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:58] INFO:     127.0.0.1:42494 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:58] INFO:     127.0.0.1:42498 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:58] INFO:     127.0.0.1:42502 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:59] INFO:     127.0.0.1:42514 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:59] INFO:     127.0.0.1:42522 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:59] INFO:     127.0.0.1:42536 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:35:59] Decode batch, #running-req: 1, #full token: 130931, full token usage: 0.50, #swa token: 1140, swa token usage: 0.14, accept len: 4.00, accept rate: 0.43, cuda graph: False, gen throughput (token/s): 31.87, #queue-req: 0
+[2026-11-16 22:36:00] INFO:     127.0.0.1:42552 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:00] INFO:     127.0.0.1:42562 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:00] INFO:     127.0.0.1:42574 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:00] INFO:     127.0.0.1:42578 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:01] INFO:     127.0.0.1:42580 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:01] INFO:     127.0.0.1:42590 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:01] INFO:     127.0.0.1:42604 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:01] INFO:     127.0.0.1:42614 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:02] INFO:     127.0.0.1:42620 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:02] INFO:     127.0.0.1:42626 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:02] INFO:     127.0.0.1:42640 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:03] INFO:     127.0.0.1:42650 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:03] INFO:     127.0.0.1:42660 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:36:03] INFO:     127.0.0.1:42664 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:25] INFO:     127.0.0.1:41958 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:25] Prefill batch, #new-seq: 1, #new-token: 37, #cached-token: 0, full token usage: 0.00, swa token usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.18
+[2026-11-16 22:38:25] INFO:     127.0.0.1:41946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:38:25] INFO:     127.0.0.1:41970 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:25] INFO:     127.0.0.1:41978 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:26] INFO:     127.0.0.1:42004 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:26] Prefill batch, #new-seq: 1, #new-token: 40, #cached-token: 0, full token usage: 0.00, swa token usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 63.91
+[2026-11-16 22:38:26] INFO:     127.0.0.1:41994 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-16 22:38:26] INFO:     127.0.0.1:42008 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:26] INFO:     127.0.0.1:42020 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:26] INFO:     127.0.0.1:42022 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:27] INFO:     127.0.0.1:42030 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:27] Decode batch, #running-req: 1, #full token: 84, full token usage: 0.00, #swa token: 84, swa token usage: 0.01, accept len: 4.28, accept rate: 0.47, cuda graph: False, gen throughput (token/s): 1.16, #queue-req: 0
+[2026-11-16 22:38:27] INFO:     127.0.0.1:42042 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:27] INFO:     127.0.0.1:42054 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:27] INFO:     127.0.0.1:42064 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:28] INFO:     127.0.0.1:42068 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:28] INFO:     127.0.0.1:32832 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:38:28] INFO:     127.0.0.1:32846 - "GET /metrics HTTP/1.1" 200 OK
+[2026-11-16 22:48:43] SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-11-16 22:48:44] Subprocess scheduler_0 (pid=15319) crashed with exit code -15. Triggering SIGQUIT for cleanup...
+[2026-11-16 22:48:44] SIGQUIT received. signum=None, frame=None. It usually means one child failed.
+[2026-11-16 22:48:44] Sleeping 5 seconds before crash diagnostics to let GPU activity settle.
+[2026-11-16 22:48:49] No live scheduler processes found; skipping py-spy and CUDA coredump.
+[2026-11-16 22:48:49] kill_process_tree called: parent_pid=15180, include_parent=True, pid=15180

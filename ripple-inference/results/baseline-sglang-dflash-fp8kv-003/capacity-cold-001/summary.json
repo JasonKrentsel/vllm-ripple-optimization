@@ -1,0 +1,246 @@
+{
+  "mode": "capacity",
+  "engine": "sglang",
+  "pass": true,
+  "checks": {
+    "transport": true,
+    "near_limit_prompt_usage": true,
+    "required_output_completed": true,
+    "sampled_memory_within_limit": true,
+    "overlapping_decode_and_running_gauge": true,
+    "retrieval_answers": false
+  },
+  "concurrency": 2,
+  "context_tokens": 131072,
+  "prompt_target": 128992,
+  "reserved_generation_tokens": 2048,
+  "wall_s": 126.26357447798364,
+  "decode_intersection_s": 33.01636743545532,
+  "telemetry": {
+    "engine": "sglang",
+    "sample_count": 468,
+    "sampled_peak_gpu_memory_bytes": 68723671040,
+    "primary_memory_source": "nvml_total_minus_free",
+    "primary_memory_samples": 468,
+    "primary_memory_evidence_complete": true,
+    "fallback_memory_samples": 0,
+    "sampled_peak_fallback_gpu_memory_bytes": null,
+    "maximum_sampled_running_requests": 2.0,
+    "counter_deltas": {
+      "sglang:spec_verify_calls_total{engine_type=\"unified\",model_name=\"ripple-redhat-sglang-candidate\"}": 892.0
+    },
+    "maximum_sampled_waiting_requests": 1.0,
+    "interruption_kind": "retraction",
+    "interruption_counter_deltas": {},
+    "no_observed_preemptions_or_retractions": null,
+    "memory_note": "Primary is NVML whole-device total minus free; NVML reported used is retained separately. nvidia-smi fallback cannot certify the same ceiling. Samples are not an allocation hard cap; keep the supervisor guard active.",
+    "counter_note": "Raw engine metric names are retained. Preemption and retraction are related capacity-disruption signals, not identical scheduler events. Server-wide deltas require an otherwise idle endpoint. Missing counters are not zero.",
+    "server_samples": 468,
+    "gpu_samples": 468
+  },
+  "request_metrics": [
+    {
+      "engine": "sglang",
+      "wall_started_unix": 1794869476.8546524,
+      "wall_finished_unix": 1794869603.098965,
+      "response_s": 126.24412306793965,
+      "first_output_delta_s": 92.6470660379855,
+      "first_content_delta_s": null,
+      "first_reasoning_delta_s": 92.6470660379855,
+      "first_tool_delta_s": null,
+      "tool_call_ready_s": null,
+      "last_output_delta_s": 126.24280834093224,
+      "output_chunk_count": 450,
+      "completion_tokens": 2048,
+      "completion_tokens_per_response_second": 16.222537336631873,
+      "generation_span_normalized_tps": 60.93033996812309,
+      "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+      "max_output_chunk_gap_s": 0.0941403970355168,
+      "usage": {
+        "prompt_tokens": 128992,
+        "total_tokens": 131040,
+        "completion_tokens": 2048,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      },
+      "finish_reason": "length",
+      "server_metrics": null,
+      "speculative_decoding": {
+        "num_spec_steps": 450,
+        "num_accepted_draft_tokens": 1602,
+        "num_draft_tokens": null,
+        "num_verified_draft_tokens": null,
+        "num_draft_tokens_nominal": 3150,
+        "acceptance_histogram": [
+          86,
+          74,
+          34,
+          45,
+          29,
+          27,
+          11,
+          144
+        ],
+        "draft_acceptance_rate": null,
+        "nominal_draft_acceptance_rate": 0.5085714285714286,
+        "mean_acceptance_length": 4.5600000000000005,
+        "mean_acceptance_length_definition": "1 + verifier-accepted drafts / verification rounds; includes one nominal bonus per round, before grammar truncation",
+        "server_reported_mean_acceptance_length": 4.551111111111111,
+        "server_reported_mean_acceptance_length_definition": "SGLang completion_tokens / verification rounds",
+        "server_reported_draft_acceptance_rate": 0.5085714285714286,
+        "proposal_denominator_kind": "configured_width_times_verification_rounds",
+        "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts"
+      },
+      "speculative_decoding_normalization": {
+        "engine": "sglang",
+        "source": "sglext.spec_tokens_details",
+        "schema_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+        "snapshot_count": 1,
+        "proposal_denominator_kind": "configured_width_times_verification_rounds",
+        "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts",
+        "location": "event",
+        "snapshot_policy": "last details object; all raw occurrences retained",
+        "status": "validated",
+        "actual_proposed_and_verified_counts": "unavailable in this pinned response schema"
+      },
+      "speculation_active": true,
+      "sglext_raw": [
+        {
+          "elapsed_s": 126.24345736892428,
+          "location": "event",
+          "value": {
+            "spec_tokens_details": {
+              "spec_accept_rate": 0.5085714285714286,
+              "spec_accept_length": 4.551111111111111,
+              "spec_cap_length": 0.0,
+              "spec_block_accept_length": 0.0,
+              "spec_num_correct_drafts": 1602,
+              "spec_num_proposed_drafts": 3150,
+              "spec_verify_ct": 450,
+              "spec_correct_drafts_histogram": [
+                86,
+                74,
+                34,
+                45,
+                29,
+                27,
+                11,
+                144
+              ],
+              "spec_cap_lens_histogram": []
+            }
+          }
+        }
+      ],
+      "saw_done": true,
+      "error": null,
+      "retokenized_content_tokens": 0,
+      "retokenized_reasoning_tokens": 2045,
+      "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+    },
+    {
+      "engine": "sglang",
+      "wall_started_unix": 1794869476.8546112,
+      "wall_finished_unix": 1794869602.51939,
+      "response_s": 125.66444106504787,
+      "first_output_delta_s": 92.64671586395707,
+      "first_content_delta_s": 123.26678690500557,
+      "first_reasoning_delta_s": 92.64671586395707,
+      "first_tool_delta_s": null,
+      "tool_call_ready_s": null,
+      "last_output_delta_s": 125.66347489203326,
+      "output_chunk_count": 441,
+      "completion_tokens": 2048,
+      "completion_tokens_per_response_second": 16.29737086038437,
+      "generation_span_normalized_tps": 61.99881697229305,
+      "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+      "max_output_chunk_gap_s": 0.14983231492806226,
+      "usage": {
+        "prompt_tokens": 128991,
+        "total_tokens": 131039,
+        "completion_tokens": 2048,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      },
+      "finish_reason": "length",
+      "server_metrics": null,
+      "speculative_decoding": {
+        "num_spec_steps": 442,
+        "num_accepted_draft_tokens": 1610,
+        "num_draft_tokens": null,
+        "num_verified_draft_tokens": null,
+        "num_draft_tokens_nominal": 3094,
+        "acceptance_histogram": [
+          76,
+          70,
+          44,
+          33,
+          34,
+          30,
+          18,
+          137
+        ],
+        "draft_acceptance_rate": null,
+        "nominal_draft_acceptance_rate": 0.5203619909502263,
+        "mean_acceptance_length": 4.642533936651583,
+        "mean_acceptance_length_definition": "1 + verifier-accepted drafts / verification rounds; includes one nominal bonus per round, before grammar truncation",
+        "server_reported_mean_acceptance_length": 4.633484162895928,
+        "server_reported_mean_acceptance_length_definition": "SGLang completion_tokens / verification rounds",
+        "server_reported_draft_acceptance_rate": 0.5203619909502263,
+        "proposal_denominator_kind": "configured_width_times_verification_rounds",
+        "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts"
+      },
+      "speculative_decoding_normalization": {
+        "engine": "sglang",
+        "source": "sglext.spec_tokens_details",
+        "schema_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+        "snapshot_count": 1,
+        "proposal_denominator_kind": "configured_width_times_verification_rounds",
+        "accepted_semantics": "verifier-accepted draft tokens before terminal grammar-retained truncation; may exceed useful emitted drafts",
+        "location": "event",
+        "snapshot_policy": "last details object; all raw occurrences retained",
+        "status": "validated",
+        "actual_proposed_and_verified_counts": "unavailable in this pinned response schema"
+      },
+      "speculation_active": true,
+      "sglext_raw": [
+        {
+          "elapsed_s": 125.66390767495614,
+          "location": "event",
+          "value": {
+            "spec_tokens_details": {
+              "spec_accept_rate": 0.5203619909502263,
+              "spec_accept_length": 4.633484162895928,
+              "spec_cap_length": 0.0,
+              "spec_block_accept_length": 0.0,
+              "spec_num_correct_drafts": 1610,
+              "spec_num_proposed_drafts": 3094,
+              "spec_verify_ct": 442,
+              "spec_correct_drafts_histogram": [
+                76,
+                70,
+                44,
+                33,
+                34,
+                30,
+                18,
+                137
+              ],
+              "spec_cap_lens_histogram": []
+            }
+          }
+        }
+      ],
+      "saw_done": true,
+      "error": null,
+      "retokenized_content_tokens": 171,
+      "retokenized_reasoning_tokens": 1869,
+      "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+    }
+  ],
+  "retrieval_per_request": [
+    false,
+    true
+  ],
+  "scope": "Capacity stress forces output length via vLLM min_tokens/ignore_eos; long-quality separately evaluates natural completion. Memory is sampled, not allocation-level peak proof."
+}

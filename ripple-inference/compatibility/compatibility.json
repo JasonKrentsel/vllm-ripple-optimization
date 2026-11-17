@@ -1,0 +1,33 @@
+{
+  "audit_date": "2026-11-16",
+  "audit_kind": "source_inspection",
+  "remote_changes_by_compatibility_agent": false,
+  "runtime_tests_by_compatibility_agent": false,
+  "vllm": {
+    "commit": "2deea9af98f5d26334fa98cde44df2db4a09ba72",
+    "wheel_version_from_primary": "0.34.0rc1.dev643",
+    "cuda_wheel_from_primary": "cu132",
+    "decision": "prioritize_runtime_gate",
+    "source_supported": ["Ripple target architecture", "RedHat CT scheme families", "Ripple DFlash2 NoPE dispatch", "FP8 target KV", "separate BF16 draft KV", "grammar masks for speculative positions", "Ripple tool/reasoning parsers"],
+    "unverified": ["CT0.20.1 parses exporter0.20.2.a20261102 config", "exact tuple on SM120", "JSON-schema + speculation correctness", "streaming tools + speculation correctness", "two independent131072 contexts", "total peak below70000000000bytes", "speculation speedup"],
+    "runtime_passed": [],
+    "runtime_failed": []
+  },
+  "sglang": {
+    "version": "0.5.19",
+    "commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+    "adapter_revision": "6a2221d3a54e5b364249b7eeccc1d98807666c09",
+    "decision": "retain_for_bounded_smoke_no_model_port",
+    "source_supported": ["quantization-aware vendor Ripple adapter", "RH weight-key mappings match CT parameters", "mixed per-group format reader", "FP8 target KV and BF16 draft KV flags", "DFlash grammar verification", "vendor streaming tool/reasoning parsers", "SM120 FlashInfer CUTLASS FP4 route"],
+    "unverified": ["CT0.18.0 parses RH exporter schema", "staged launcher imports", "exact target load", "FP8 KV attention backend compatibility", "speculation correctness", "strict JSON/tool streaming interactions", "two independent131072 contexts", "total peak below70000000000bytes", "speculation speedup"],
+    "runtime_passed": [],
+    "runtime_failed": [],
+    "exclude_if": "Requires quantized Ripple model-support port or fails mandatory capability/capacity gate",
+    "staged_launcher": "sglang-candidate/serve_redhat.py"
+  },
+  "target": {"repo": "RedHatAI/Ripple-65B-Preview-NVFP4", "revision": "b23d6f294102d2266a77f166bd0a35574579810b", "kv_scale_scheme_in_checkpoint": null},
+  "draft": {"repo": "ricursiveAI/Ripple-65B-Preview-DFlash2", "revision": "35609b3be3dd08a822b3ba1257c1ea5dd6f87632", "max_position_embeddings": 131072, "sliding_layers": 4, "sliding_window": 4096, "global_nope_layers": [4]},
+  "required_context_per_request": 131072,
+  "required_concurrency": 2,
+  "total_gpu_memory_ceiling_bytes": 70000000000
+}

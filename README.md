@@ -1,111 +1,69 @@
-<!-- markdownlint-disable MD001 MD041 -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vllm-project/vllm/main/docs/assets/logos/vllm-logo-text-dark.png">
-    <img alt="vLLM" src="https://raw.githubusercontent.com/vllm-project/vllm/main/docs/assets/logos/vllm-logo-text-light.png" width=55%>
-  </picture>
-</p>
+# vLLM Ripple inference optimization
 
-<h3 align="center">
-Easy, fast, and cheap LLM serving for everyone
-</h3>
+Private working derivative of vLLM at **`2deea9af98f5d26334fa98cde44df2db4a09ba72`**, the source revision of the deployed `0.34.0rc1.dev643+g2deea9af9` wheel. The original upstream README is preserved as `README.upstream.md`. No vLLM core or custom GPU kernel patches have been deployed so far; added deployment, benchmark, research and experimental plugin files live in [`ripple-inference/`](ripple-inference/).
 
-<p align="center">
-| <a href="https://docs.vllm.ai"><b>Documentation</b></a> | <a href="https://blog.vllm.ai/"><b>Blog</b></a> | <a href="https://arxiv.org/abs/2309.06180"><b>Paper</b></a> | <a href="https://x.com/vllm_project"><b>Twitter/X</b></a> | <a href="https://discuss.vllm.ai"><b>User Forum</b></a> | <a href="https://slack.vllm.ai"><b>Developer Slack</b></a> |
-</p>
+**Status: optimization paused by the owner.** This repository preserves progress, including failures and unfinished experiments. It does not claim the optimization goal is complete.
 
-🔥 We have built a vLLM website to help you get started with vLLM. Please visit [vllm.ai](https://vllm.ai) to learn more.
-For events, please visit [vllm.ai/events](https://vllm.ai/events) to join us.
+## Goal and hardware
 
----
+Maximize measured output tokens per second for general responses, coding and long natural reasoning, at concurrency one and two. GPU memory is a pass/fail constraint, not the optimization score. Required capabilities: FP8 target KV, accelerating speculative decoding, JSON-schema output, tool calling, streaming, multi-turn reasoning, and two simultaneous independent requests with **131,072 total tokens each** (input plus output).
 
-## About
+Measurements used one RTX PRO 6000 Blackwell Server Edition, SM120, with total device usage below **70,000,000,000 bytes**. The intended deployment is a future 72 GB card. Capacity and speed on that actual card remain untested. See the [full goal](ripple-inference/GOAL.md) and [paused state](ripple-inference/goal-state.json).
 
-vLLM is a fast and easy-to-use library for LLM inference and serving.
+## Exact models and environment
 
-Originally developed in the [Sky Computing Lab](https://sky.cs.berkeley.edu) at UC Berkeley, vLLM has grown into one of the most active open-source AI projects built and maintained by a diverse community of many dozens of academic institutions and companies from over 2000 contributors.
+| Component | Pinned identity |
+|---|---|
+| Target | `RedHatAI/Ripple-65B-Preview-NVFP4@b23d6f294102d2266a77f166bd0a35574579810b` |
+| DFlash2 draft | `ricursiveAI/Ripple-65B-Preview-DFlash2@35609b3be3dd08a822b3ba1257c1ea5dd6f87632` |
+| vLLM wheel SHA256 | `8e4e78e2a16b790ac7d7a966cc43184b46f1ddccd153c9c4815a9ecf10c4d73b` |
+| Container | `runpod/pytorch@sha256:0e4233027c75e504110202dfd5c5ccc0b315826d9c5cb808738982dffcfda2ec` |
+| Measured host driver | `595.91.07` |
 
-vLLM is fast with:
+The target retains Red Hat's mixed NVFP4 MLP / FP8 attention-projection checkpoint. Target KV is FP8 E4M3; supplied calibrated KV scales were absent, and the recorded implementation defaults to scales of 1.0. Full model-file hashes, package hashes and provenance are in [`environment/`](ripple-inference/environment/). A source build from this tree is not automatically equivalent to the tested wheel; restore the hashed wheel lock for reproduction.
 
-- State-of-the-art serving throughput
-- Efficient management of attention key and value memory with [**PagedAttention**](https://blog.vllm.ai/2023/06/20/vllm.html)
-- Continuous batching of incoming requests, chunked prefill, prefix caching
-- Fast and flexible model execution with piecewise and full CUDA/HIP graphs
-- Quantization: FP8, MXFP8/MXFP4, NVFP4, INT8, INT4, GPTQ/AWQ, GGUF, compressed-tensors, ModelOpt, TorchAO, and [more](https://docs.vllm.ai/en/latest/features/quantization/index.html)
-- Optimized attention kernels including FlashAttention, FlashInfer, TRTLLM-GEN, FlashMLA, and Triton
-- Optimized GEMM/MoE kernels for various precisions using CUTLASS, TRTLLM-GEN, CuTeDSL
-- Speculative decoding including n-gram, suffix, EAGLE, DFlash
-- Automatic kernel generation and graph-level transformations using torch.compile
-- Disaggregated prefill, decode, and encode
+## Best measured configuration and preserved baseline
 
-vLLM is flexible and easy to use with:
+**Fastest successful single-stream reasoning candidate: run012**, [`candidate-vllm-draft-fp8-fp8kv-012.json`](ripple-inference/configs/candidate-vllm-draft-fp8-fp8kv-012.json). It uses DFlash with seven draft tokens, online `fp8_per_channel` draft weights, BF16 draft KV, FP8 target KV, max length 131072, max sequences 2, prefill chunk 1024, prefix caching, hybrid KV management and graph capture sizes `[1,2,8,16]`. Target kernels remain the tested CUTLASS paths. Feature and concurrent-capacity probes passed; final sampled whole-run peak was 68,334,387,200 bytes.
 
-- Seamless integration with popular Hugging Face models
-- High-throughput serving with various decoding algorithms, including *parallel sampling*, *beam search*, and more
-- Tensor, pipeline, data, expert, and context parallelism for distributed inference
-- Streaming outputs
-- Generation of structured outputs using xgrammar or guidance
-- Tool calling and reasoning parsers
-- OpenAI-compatible API server, plus Anthropic Messages API and gRPC support
-- Efficient multi-LoRA support for dense and MoE layers
-- Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs. Additionally, diverse hardware plugins such as Google TPUs, Intel Gaudi, IBM Spyre, Huawei Ascend, Rebellions NPU, Apple Silicon, MetaX GPU, Iluvatar CoreX GPU, and more.
+On the independently correct scheduling task, run012 produced the same answer bytes as baseline005 at **97.12 versus 93.24 reasoning tokens/sec (+4.16%)**. This is one trial per configuration, not a proven broad-workload winner. The FP8 draft comparison across the full matrix is still pending; staged run016 has not run.
 
-vLLM seamlessly supports 200+ model architectures on Hugging Face, including:
+**Broader-tested baseline: run015**, [`baseline-vllm-matrix-015.json`](ripple-inference/configs/baseline-vllm-matrix-015.json), retains BF16 draft weights. Latest sampled whole-run peak: **68,724,457,472 bytes**. Two distinct prompts of 128992 and 128991 tokens each generated 2048 tokens with simultaneous decoding and zero measured preemptions. This is a capacity test, not a held-out long-context quality pass.
 
-- Decoder-only LLMs (e.g., Llama, Qwen, Gemma)
-- Mixture-of-Expert LLMs (e.g., Mixtral, DeepSeek-V3, Qwen-MoE, GPT-OSS)
-- Hybrid attention and state-space models (e.g., Mamba, Qwen3.5)
-- Multi-modal models (e.g., LLaVA, Qwen-VL, Pixtral)
-- Embedding and retrieval models (e.g., E5-Mistral, GTE, ColBERT)
-- Reward and classification models (e.g., Qwen-Math)
+| Successful short-context baseline workload | One request, output tokens/sec | Two requests, aggregate tokens/sec |
+|---|---:|---:|
+| General | 162.2 | 287.8 |
+| Code | 109.8 | 219.5 |
+| Reasoning block only | 93.1 | 153.3 |
 
-Find the full list of supported models [here](https://docs.vllm.ai/en/latest/models/supported_models.html).
+These are individual fixed-task measurements, not universal workload averages. At about 114.5K input tokens per request, two reasoning streams measured 76.2 and 55.0 tokens/sec (102.6 aggregate); one request's prefill interferes with the other's decode. Some general agentic tasks still fail, and a harder reasoning case hit its output cap. Failed and capped runs remain in the evidence.
 
-## Getting Started
+The speculation-disabled control measured **29.40 reasoning tokens/sec**, versus **93.24 with DFlash**, or **3.17x** on one correctly completed task. Phase accounting excludes prefill and final answers. Whole-request acceptance statistics are not presented as reasoning-only statistics. See [the control comparison](ripple-inference/research/REASONING-VLLM005-006.md), [FP8 draft comparison](ripple-inference/research/DRAFT-FP8-005-012.md) and [experiment overview](ripple-inference/README.md).
 
-Install vLLM with [`uv`](https://docs.astral.sh/uv/) (recommended) or `pip`:
+## Rebuild and run
 
-```bash
-uv pip install vllm
-vllm download-kernels  # precompiled kernels for faster startup
-```
+Follow [REBUILD-FROM-GIT.md](ripple-inference/reproducibility/materialize-inputs-v001/REBUILD-FROM-GIT.md). It verifies and materializes the historical input TAR and its manifest into a fresh isolated `/workspace/ripple-opt` directory, preserving byte differences that Git newline normalization can otherwise change. Choose the run012 original snapshot for the fastest measured candidate, or run015's complete `matrix003` snapshot for the latest baseline and matrix inputs. Never overwrite an existing deployment to satisfy the fresh-directory requirement.
 
-Or [build from source](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/index.html#build-wheel-from-source) for development.
+Restore the exact package lock and model hashes, supply a newly generated private API key, then use the recorded `serve_guarded.py` configuration. The launcher monitors whole-GPU memory and stops an over-budget run; sampled monitoring is not an allocation-level hard cap. The `.655` memory fraction is specific to the measured GPU: use [the portability guide](ripple-inference/research/PORTABLE-MEMORY-BUDGET.md) to derive a fraction for a different device. Experiment configs have finite runtime limits and private loopback binding; they are not unattended production service definitions.
 
-Visit our [documentation](https://docs.vllm.ai/en/latest/) to learn more.
+A fresh environment restored all 199 hashed wheel dependencies, and cold-cache GPU serving passed features, concurrent capacity and natural reasoning in run014. See [cold rebuild evidence](ripple-inference/research/COLD-REBUILD-014.md). Weights, container images and wheels remain required external artifacts; this Git repository alone cannot reproduce their bytes if every upstream/archive disappears.
 
-- [Installation](https://docs.vllm.ai/en/latest/getting_started/installation.html)
-- [Quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart.html)
-- [List of Supported Models](https://docs.vllm.ai/en/latest/models/supported_models.html)
+## Added files and evidence
 
-## Contributing
+- `configs/`: immutable launch configurations, accepted and rejected candidates.
+- `environment/`: package/model locks, source pins, image and runtime provenance.
+- `scripts/`: guarded launch, restore, verification, owned-process stop and input snapshots.
+- `results/`: raw streams, counters, sampled memory, summaries and exact input archives.
+- `bench*`, `speed-bench/`, `matrix-plan-*`, `cache-control-*`: correctness oracles, real tool loops, phase-aware speed measurement and controlled cache resets.
+- `plugins/`: experimental reasoning/JSON parser; separate from baseline speed tuning.
+- `compatibility/`: SGLang adapter checks and prepared candidates; source support is distinguished from runtime evidence.
+- `research/`: profiler analysis, source index and measured experiment decisions.
+- `reproducibility/`: verified historical input materializer.
 
-We welcome and value any contributions and collaborations.
-Please check out [Contributing to vLLM](https://docs.vllm.ai/en/latest/contributing/index.html) for how to get involved.
+Original experiment commits are preserved in this repository's ancestry and the `experiment-history` branch. Upstream source is pinned at `upstream-tested`; this is a private independent derivative, not a public GitHub fork. Inherited GitHub Actions are disabled.
 
-## Citation
+Large dependency archives and profiler traces are saved on the owner's computer in sibling `outputs/dependency-archives/` and `outputs/profiler-artifacts/` directories and are excluded from Git. Model weights remain on the pod and are restorable from pinned sources; they are not copied into Git. Credentials and private keys are excluded.
 
-If you use vLLM for your research, please cite our [paper](https://arxiv.org/abs/2309.06180):
+## Checkpoint policy
 
-```bibtex
-@inproceedings{kwon2023efficient,
-  title={Efficient Memory Management for Large Language Model Serving with PagedAttention},
-  author={Woosuk Kwon and Zhuohan Li and Siyuan Zhuang and Ying Sheng and Lianmin Zheng and Cody Hao Yu and Joseph E. Gonzalez and Hao Zhang and Ion Stoica},
-  booktitle={Proceedings of the ACM SIGOPS 29th Symposium on Operating Systems Principles},
-  year={2023}
-}
-```
-
-## Contact Us
-
-<!-- --8<-- [start:contact-us] -->
-- For technical questions and feature requests, please use GitHub [Issues](https://github.com/vllm-project/vllm/issues)
-- For discussing with fellow users, please use the [vLLM Forum](https://discuss.vllm.ai)
-- For coordinating contributions and development, please use [Slack](https://slack.vllm.ai)
-- For security disclosures, please use GitHub's [Security Advisories](https://github.com/vllm-project/vllm/security/advisories) feature
-- For collaborations and partnerships, please contact us at [collaboration@vllm.ai](mailto:collaboration@vllm.ai)
-<!-- --8<-- [end:contact-us] -->
-
-## Media Kit
-
-- If you wish to use vLLM's logo, please refer to [our media kit repo](https://github.com/vllm-project/media-kit)
+During authorized active work, save code/configuration and results after every completed experiment and at least every 30 minutes when new artifacts exist; commit and push after checking for secrets and oversized artifacts. Preserve failures, source commits, exact runtime inputs and raw evidence. Do not commit secrets, wheels, weights or large profiler binaries. No timer resumes optimization while paused. Use `scripts/checkpoint.ps1` to commit and push reviewed changes from this local repository. Keep the goal paused until the owner resumes it.

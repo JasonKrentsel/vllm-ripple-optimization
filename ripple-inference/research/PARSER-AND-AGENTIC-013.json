@@ -1,0 +1,749 @@
+{
+  "run_id": "candidate-vllm-reasoning-json-013",
+  "scope": "Observed parser capability and category-qualified output speed within one configuration; no parser acceleration or engine ranking claim",
+  "configuration": {
+    "vllm_commit": "2deea9af98f5d26334fa98cde44df2db4a09ba72",
+    "plugin_name": "ripple_prefill_experimental",
+    "plugin_sha256": "de648a550ca17f099b2cd23845c5b37a70ddade11b0babfaa9eabbfc8d165ec7",
+    "structured_backend": "xgrammar",
+    "baseline": "baseline-vllm-dflash-fp8kv-005",
+    "changes_from_baseline": [
+      "reasoning-parser name",
+      "plugin path",
+      "explicit XGrammar backend"
+    ],
+    "target": "RedHatAI/Ripple-65B-Preview-NVFP4",
+    "target_kv": "fp8_e4m3",
+    "draft_kv": "bfloat16",
+    "draft_tokens": 7,
+    "max_model_len": 131072,
+    "max_num_seqs": 2,
+    "chunk": 1024,
+    "gpu_memory_utilization": 0.655
+  },
+  "memory": {
+    "sampled_peak_gpu_memory_bytes": 68690903040,
+    "memory_limit_bytes": 70000000000,
+    "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+    "gpu_total_bytes": 102641958912,
+    "exit_code": 0
+  },
+  "parser_gates": {
+    "quick": {
+      "pass": true,
+      "results": [
+        {
+          "id": "arithmetic_317_23_89_7__schema",
+          "status": "pass",
+          "pass": true,
+          "feature_pass": true,
+          "checks": {
+            "normal_finish": true,
+            "strict_correct_final_json": true,
+            "streamed_reasoning": true,
+            "actual_prompt_and_reserved_window": true,
+            "active_verified_speculation": true
+          },
+          "retokenized_reasoning_tokens": 71,
+          "server_reasoning_tokens": 71,
+          "minimum_retokenized_reasoning_tokens": 1,
+          "prompt_tokens": 40,
+          "completion_tokens": 81,
+          "finish_reason": "stop",
+          "oracle": {
+            "pass": true,
+            "expected": {
+              "answer": 6668
+            },
+            "answer": {
+              "answer": 6668
+            }
+          },
+          "max_tokens": 2048,
+          "speculation_whole_request": {
+            "num_spec_steps": 14,
+            "num_draft_tokens": 98,
+            "num_verified_draft_tokens": 98,
+            "num_accepted_draft_tokens": 67,
+            "draft_acceptance_rate": 0.6836734693877551,
+            "mean_acceptance_length": 5.785714285714286
+          }
+        }
+      ],
+      "sampled_peak_gpu_memory_bytes": 67611590656,
+      "maximum_sampled_running_requests": 1.0,
+      "no_observed_preemptions": true,
+      "native_smoke": {
+        "pass": true,
+        "checks": [
+          {
+            "name": "plain_stream",
+            "pass": true
+          },
+          {
+            "name": "nested_json_schema",
+            "pass": true
+          },
+          {
+            "name": "schema_enforced_against_conflicting_prompt",
+            "pass": true
+          },
+          {
+            "name": "actual_tool_execution_and_followup",
+            "pass": true
+          }
+        ],
+        "per_request_speculation": [
+          {
+            "case": "plain",
+            "active_verification": true,
+            "whole_request": {
+              "mean_acceptance_length": 1.0,
+              "draft_acceptance_rate": 0.0,
+              "acceptance_histogram": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "num_spec_steps": 1,
+              "num_accepted_draft_tokens": 0,
+              "num_draft_tokens": 7,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 7
+            }
+          },
+          {
+            "case": "schema",
+            "active_verification": true,
+            "whole_request": {
+              "mean_acceptance_length": 7.25,
+              "draft_acceptance_rate": 0.8928571428571429,
+              "acceptance_histogram": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                3
+              ],
+              "num_spec_steps": 4,
+              "num_accepted_draft_tokens": 25,
+              "num_draft_tokens": 28,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 28
+            }
+          },
+          {
+            "case": "schema_adversarial",
+            "active_verification": true,
+            "whole_request": {
+              "mean_acceptance_length": 2.9,
+              "draft_acceptance_rate": 0.2714285714285714,
+              "acceptance_histogram": [
+                3,
+                4,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "num_spec_steps": 10,
+              "num_accepted_draft_tokens": 19,
+              "num_draft_tokens": 70,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 70
+            }
+          },
+          {
+            "case": "tool_turn_1",
+            "active_verification": true,
+            "whole_request": {
+              "mean_acceptance_length": 5.5,
+              "draft_acceptance_rate": 0.6428571428571429,
+              "acceptance_histogram": [
+                1,
+                2,
+                0,
+                0,
+                2,
+                0,
+                0,
+                5
+              ],
+              "num_spec_steps": 10,
+              "num_accepted_draft_tokens": 45,
+              "num_draft_tokens": 70,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 70
+            }
+          },
+          {
+            "case": "tool_turn_2",
+            "active_verification": true,
+            "whole_request": {
+              "mean_acceptance_length": 1.0,
+              "draft_acceptance_rate": 0.0,
+              "acceptance_histogram": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "num_spec_steps": 1,
+              "num_accepted_draft_tokens": 0,
+              "num_draft_tokens": 7,
+              "num_spec_tokens": 7,
+              "num_verified_draft_tokens": 7
+            }
+          }
+        ]
+      }
+    },
+    "natural": {
+      "pass": true,
+      "results": [
+        {
+          "id": "reasoning_v2_schedule_6jobs__unconstrained",
+          "status": "pass",
+          "pass": true,
+          "feature_pass": true,
+          "checks": {
+            "normal_finish": true,
+            "strict_correct_final_json": true,
+            "streamed_reasoning": true,
+            "actual_prompt_and_reserved_window": true,
+            "active_verified_speculation": true
+          },
+          "retokenized_reasoning_tokens": 4837,
+          "server_reasoning_tokens": 4837,
+          "minimum_retokenized_reasoning_tokens": 512,
+          "prompt_tokens": 261,
+          "completion_tokens": 4874,
+          "finish_reason": "stop",
+          "oracle": {
+            "pass": true,
+            "status": "pass",
+            "reason": "Optimal feasible schedule verified independently",
+            "expected": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "answer": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            }
+          },
+          "max_tokens": 16384,
+          "speculation_whole_request": {
+            "num_spec_steps": 1294,
+            "num_draft_tokens": 9058,
+            "num_verified_draft_tokens": 9058,
+            "num_accepted_draft_tokens": 3579,
+            "draft_acceptance_rate": 0.39512033561492604,
+            "mean_acceptance_length": 3.7658423493044824
+          }
+        },
+        {
+          "id": "reasoning_v2_schedule_6jobs__schema",
+          "status": "pass",
+          "pass": true,
+          "feature_pass": true,
+          "checks": {
+            "normal_finish": true,
+            "strict_correct_final_json": true,
+            "streamed_reasoning": true,
+            "actual_prompt_and_reserved_window": true,
+            "active_verified_speculation": true
+          },
+          "retokenized_reasoning_tokens": 5113,
+          "server_reasoning_tokens": 5113,
+          "minimum_retokenized_reasoning_tokens": 512,
+          "prompt_tokens": 261,
+          "completion_tokens": 5150,
+          "finish_reason": "stop",
+          "oracle": {
+            "pass": true,
+            "status": "pass",
+            "reason": "Optimal feasible schedule verified independently",
+            "expected": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "answer": {
+              "makespan": 12,
+              "start_times": {
+                "A": 2,
+                "B": 1,
+                "C": 0,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            }
+          },
+          "max_tokens": 16384,
+          "speculation_whole_request": {
+            "num_spec_steps": 1311,
+            "num_draft_tokens": 9177,
+            "num_verified_draft_tokens": 9177,
+            "num_accepted_draft_tokens": 3839,
+            "draft_acceptance_rate": 0.4183284297700774,
+            "mean_acceptance_length": 3.9282990083905416
+          }
+        }
+      ],
+      "sampled_peak_gpu_memory_bytes": 67657728000,
+      "maximum_sampled_running_requests": 1.0,
+      "no_observed_preemptions": true
+    },
+    "long": {
+      "pass": true,
+      "results": [
+        {
+          "id": "tuning_checksum__unconstrained",
+          "status": "pass",
+          "pass": true,
+          "feature_pass": true,
+          "checks": {
+            "normal_finish": true,
+            "strict_correct_final_json": true,
+            "streamed_reasoning": true,
+            "actual_prompt_and_reserved_window": true,
+            "active_verified_speculation": true
+          },
+          "retokenized_reasoning_tokens": 92,
+          "server_reasoning_tokens": 92,
+          "minimum_retokenized_reasoning_tokens": 1,
+          "prompt_tokens": 122749,
+          "completion_tokens": 113,
+          "finish_reason": "stop",
+          "oracle": {
+            "pass": true,
+            "expected": {
+              "early": 31,
+              "middle": 90,
+              "late": 20,
+              "checksum": 293
+            },
+            "answer": {
+              "early": 31,
+              "middle": 90,
+              "late": 20,
+              "checksum": 293
+            }
+          },
+          "max_tokens": 8192,
+          "speculation_whole_request": {
+            "num_spec_steps": 19,
+            "num_draft_tokens": 133,
+            "num_verified_draft_tokens": 133,
+            "num_accepted_draft_tokens": 93,
+            "draft_acceptance_rate": 0.6992481203007519,
+            "mean_acceptance_length": 5.894736842105263
+          }
+        },
+        {
+          "id": "tuning_checksum__schema",
+          "status": "pass",
+          "pass": true,
+          "feature_pass": true,
+          "checks": {
+            "normal_finish": true,
+            "strict_correct_final_json": true,
+            "streamed_reasoning": true,
+            "actual_prompt_and_reserved_window": true,
+            "active_verified_speculation": true
+          },
+          "retokenized_reasoning_tokens": 92,
+          "server_reasoning_tokens": 92,
+          "minimum_retokenized_reasoning_tokens": 1,
+          "prompt_tokens": 122749,
+          "completion_tokens": 113,
+          "finish_reason": "stop",
+          "oracle": {
+            "pass": true,
+            "expected": {
+              "early": 31,
+              "middle": 90,
+              "late": 20,
+              "checksum": 293
+            },
+            "answer": {
+              "early": 31,
+              "middle": 90,
+              "late": 20,
+              "checksum": 293
+            }
+          },
+          "max_tokens": 8192,
+          "speculation_whole_request": {
+            "num_spec_steps": 18,
+            "num_draft_tokens": 126,
+            "num_verified_draft_tokens": 126,
+            "num_accepted_draft_tokens": 94,
+            "draft_acceptance_rate": 0.746031746031746,
+            "mean_acceptance_length": 6.222222222222222
+          }
+        }
+      ],
+      "sampled_peak_gpu_memory_bytes": 68098129920,
+      "maximum_sampled_running_requests": 1.0,
+      "no_observed_preemptions": true
+    }
+  },
+  "agentic": {
+    "c1": {
+      "configured_concurrency": 1,
+      "pass": false,
+      "success_count": 10,
+      "task_count": 12,
+      "suite_primary_speed_ranking_eligible": false,
+      "measurement_version": "cumulative-agentic-v3-r2",
+      "categories": {
+        "coding": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "primary_phase": "post_first_burst",
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 116.23661729659179,
+          "memory_gate_pass": true,
+          "tool_execution_count": 12,
+          "phase": {
+            "observed_tokens": 2781,
+            "active_interval_union_s": 23.925334930419922,
+            "total_turns": 16,
+            "measured_turns": 16,
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 2,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 1,
+              "seconds_with_at_least_two_output_spans": 0.0,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "pooled_per_turn_output_tps": 116.23661454956324
+          },
+          "speculation_whole_requests_summed": {
+            "num_spec_steps": 583,
+            "num_draft_tokens": 4081,
+            "num_verified_draft_tokens": 4081,
+            "num_accepted_draft_tokens": 2330,
+            "accepted_over_proposed": 0.5709384954667973,
+            "reported_turns": 16,
+            "total_turns": 16
+          }
+        },
+        "general": {
+          "task_count": 4,
+          "task_pass_count": 2,
+          "primary_phase": "post_first_burst",
+          "primary_speed_ranking_eligible": false,
+          "primary_qualified_output_tps": null,
+          "memory_gate_pass": true,
+          "tool_execution_count": 0,
+          "phase": {
+            "observed_tokens": 63,
+            "active_interval_union_s": 0.6041977405548096,
+            "total_turns": 4,
+            "measured_turns": 4,
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 0,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 1,
+              "seconds_with_at_least_two_output_spans": 0.0,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "pooled_per_turn_output_tps": 104.27049076380251
+          },
+          "speculation_whole_requests_summed": {
+            "num_spec_steps": 15,
+            "num_draft_tokens": 105,
+            "num_verified_draft_tokens": 105,
+            "num_accepted_draft_tokens": 48,
+            "accepted_over_proposed": 0.45714285714285713,
+            "reported_turns": 4,
+            "total_turns": 4
+          }
+        },
+        "reasoning": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "primary_phase": "reasoning_inner",
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 113.71610418879018,
+          "memory_gate_pass": true,
+          "tool_execution_count": 0,
+          "phase": {
+            "observed_tokens": 6214,
+            "active_interval_union_s": 54.64485478401184,
+            "total_turns": 4,
+            "measured_turns": 4,
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 3,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 1,
+              "seconds_with_at_least_two_output_spans": 0.0,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "pooled_per_turn_output_tps": 113.71610448822432
+          },
+          "speculation_whole_requests_summed": {
+            "num_spec_steps": 1433,
+            "num_draft_tokens": 10031,
+            "num_verified_draft_tokens": 10031,
+            "num_accepted_draft_tokens": 5610,
+            "accepted_over_proposed": 0.5592662745488984,
+            "reported_turns": 4,
+            "total_turns": 4
+          }
+        }
+      },
+      "failed_tasks": [
+        {
+          "id": "general_field_projection",
+          "expected": "ash:Bo\niris:Li",
+          "actual": "ash:Bo\nbirch:Ada",
+          "finish_reason": "stop",
+          "completion_tokens": 9,
+          "classification": "Wrong selected record",
+          "request_messages": [
+            {
+              "role": "user",
+              "content": "Records: iris|owner=Li|region=west|enabled=yes; cedar|owner=Noor|region=east|enabled=no; birch|owner=Ada|region=east|enabled=yes; ash|owner=Bo|region=west|enabled=yes. Select enabled west records; sort by record name; output name:owner, one per line, with no other text."
+            }
+          ]
+        },
+        {
+          "id": "general_time_order",
+          "expected": "A,C,B,D",
+          "actual": "A=08:00Z, B=08:30Z, D=08:45Z, C=08:15Z. Earliest to latest: A, C, D, B.",
+          "finish_reason": "stop",
+          "completion_tokens": 42,
+          "classification": "Wrong UTC order and extra prose",
+          "request_messages": [
+            {
+              "role": "user",
+              "content": "These timestamps all refer to the same UTC day: A=10:00+02:00, B=08:30+00:00, C=04:15-04:00, D=09:45+01:00. Sort earliest to latest in UTC. Return only comma-separated IDs without spaces."
+            }
+          ]
+        }
+      ],
+      "sampled_peak_gpu_memory_bytes": 68104421376,
+      "maximum_sampled_running_requests": 1.0,
+      "no_observed_preemptions": true
+    },
+    "c2": {
+      "configured_concurrency": 2,
+      "pass": false,
+      "success_count": 10,
+      "task_count": 12,
+      "suite_primary_speed_ranking_eligible": false,
+      "measurement_version": "cumulative-agentic-v3-r2",
+      "categories": {
+        "coding": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "primary_phase": "post_first_burst",
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 167.46411974957854,
+          "memory_gate_pass": true,
+          "tool_execution_count": 14,
+          "phase": {
+            "observed_tokens": 3216,
+            "active_interval_union_s": 19.204113721847534,
+            "total_turns": 18,
+            "measured_turns": 18,
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 3,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 2,
+              "seconds_with_at_least_two_output_spans": 8.324975967407227,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "pooled_per_turn_output_tps": 116.82188050037142
+          },
+          "speculation_whole_requests_summed": {
+            "num_spec_steps": 651,
+            "num_draft_tokens": 4557,
+            "num_verified_draft_tokens": 4557,
+            "num_accepted_draft_tokens": 2718,
+            "accepted_over_proposed": 0.5964450296247531,
+            "reported_turns": 18,
+            "total_turns": 18
+          }
+        },
+        "general": {
+          "task_count": 4,
+          "task_pass_count": 2,
+          "primary_phase": "post_first_burst",
+          "primary_speed_ranking_eligible": false,
+          "primary_qualified_output_tps": null,
+          "memory_gate_pass": true,
+          "tool_execution_count": 0,
+          "phase": {
+            "observed_tokens": 101,
+            "active_interval_union_s": 0.6432828903198242,
+            "total_turns": 4,
+            "measured_turns": 4,
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 0,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 2,
+              "seconds_with_at_least_two_output_spans": 0.06667971611022949,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "pooled_per_turn_output_tps": 142.26097722062826
+          },
+          "speculation_whole_requests_summed": {
+            "num_spec_steps": 18,
+            "num_draft_tokens": 126,
+            "num_verified_draft_tokens": 126,
+            "num_accepted_draft_tokens": 83,
+            "accepted_over_proposed": 0.6587301587301587,
+            "reported_turns": 4,
+            "total_turns": 4
+          }
+        },
+        "reasoning": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "primary_phase": "reasoning_inner",
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 215.6208135624613,
+          "memory_gate_pass": true,
+          "tool_execution_count": 0,
+          "phase": {
+            "observed_tokens": 6356,
+            "active_interval_union_s": 29.477673768997192,
+            "total_turns": 4,
+            "measured_turns": 4,
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 3,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 2,
+              "seconds_with_at_least_two_output_spans": 22.39917230606079,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "pooled_per_turn_output_tps": 122.5209406379863
+          },
+          "speculation_whole_requests_summed": {
+            "num_spec_steps": 1361,
+            "num_draft_tokens": 9527,
+            "num_verified_draft_tokens": 9527,
+            "num_accepted_draft_tokens": 5824,
+            "accepted_over_proposed": 0.6113152094048494,
+            "reported_turns": 4,
+            "total_turns": 4
+          }
+        }
+      },
+      "failed_tasks": [
+        {
+          "id": "general_field_projection",
+          "expected": "ash:Bo\niris:Li",
+          "actual": "ash:Bo\nbirch:Ada",
+          "finish_reason": "stop",
+          "completion_tokens": 9,
+          "classification": "Wrong selected record",
+          "request_messages": [
+            {
+              "role": "user",
+              "content": "Records: iris|owner=Li|region=west|enabled=yes; cedar|owner=Noor|region=east|enabled=no; birch|owner=Ada|region=east|enabled=yes; ash|owner=Bo|region=west|enabled=yes. Select enabled west records; sort by record name; output name:owner, one per line, with no other text."
+            }
+          ]
+        },
+        {
+          "id": "general_time_order",
+          "expected": "A,C,B,D",
+          "actual": "A=08:00Z, B=08:30Z, D=08:45Z, C=08:15Z? Wait C=04:15-04:00 = 08:15Z. So order: A 08:00, C 08:15, B 08:30, D 08:45. IDs: A,C,B,D.",
+          "finish_reason": "stop",
+          "completion_tokens": 80,
+          "classification": "Correct IDs present but violates exact-output-only instruction",
+          "request_messages": [
+            {
+              "role": "user",
+              "content": "These timestamps all refer to the same UTC day: A=10:00+02:00, B=08:30+00:00, C=04:15-04:00, D=09:45+01:00. Sort earliest to latest in UTC. Return only comma-separated IDs without spaces."
+            }
+          ]
+        }
+      ],
+      "sampled_peak_gpu_memory_bytes": 68690903040,
+      "maximum_sampled_running_requests": 2.0,
+      "no_observed_preemptions": true
+    }
+  },
+  "limitations": [
+    "Plugin explicit-prefill mode does not compose tools; ordinary native tool path passed.",
+    "Explicit-prefill constraints support JSON schema only, not regex/choice/arbitrary grammar/json_object.",
+    "Whole-request acceptance is not reasoning-phase acceptance and does not demonstrate acceleration.",
+    "Feature probes used sequential unconstrained then schema controls; prefix reuse/grammar differences and possible archive transfer preclude speed ranking.",
+    "Long parser test is single-stream with a 122749-token prompt; it does not re-prove simultaneous 2x128K capacity or long reasoning at that context.",
+    "Agentic suite is a small deterministic tuning suite, not broad held-out quality or SWE-bench/TerminalBench.",
+    "One repetition per concurrency; different output trajectories and tool-turn counts mean no controlled parser-overhead inference.",
+    "Client cumulative intervals are delivery timing, not individual GPU token timestamps; sampled memory is not a hardware allocation cap.",
+    "C2 agentic timing overlapped SCP of the C1 result archive (session20893); C1 had no bulk transfer. Category rates remain provisional observations, not ranking evidence."
+  ],
+  "evidence_sha256": {
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/state.json": "9a27c9d12a5581bdb014c2336f84fe4db3c83a4bfa3924914b55f32322a2aa7b",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/config.json": "2ed3652f4c7fa427804b1a97e060d4c409f9e281f99bd63048992e46ea38554b",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/parser-quick/summary.json": "ba71d12ad16a45c917b0d973a385dacc26e1f67771063bca554f4ecfe4bb352b",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/parser-quick/prepared-cases.json": "ea65cefcf5780254469233c4860e2315eaf182b91954b41b2a9e7ffdc6cdca9d",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/parser-natural/summary.json": "c150a2477897fa50b6cd2e4d3b016669bc83e9a3af3e6333dab5a1152fb13c77",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/parser-natural/prepared-cases.json": "6e8379c29d476693cb6c59bf02c114cdef4fd5577c5d4b5b4874fba434a1960f",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/parser-long/summary.json": "b5674cd2af8f57221ab21b4bd937c94455b3e08af0292c8d3a85b4b283cd5233",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/parser-long/prepared-cases.json": "b2cb80cd95f7ed9743da1f3877b312de73fb453dfd6010c6717ae92f67fa795c",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c1/summary.json": "c886a6633b004874fb5071e83c46eb359dad8f4e8dd09af2bbbc1891ee5e2c54",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c1/general_field_projection_r0/request.json": "8fc5327d0f80db96b13c72bf6ffb866fb3ce0f34954537cead87d8008b54b5c6",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c1/general_field_projection_r0/response.json": "22895a5eb3d1d4ab57e59f0c7b9d69e61712a1421bbc978c5965a398a1c65def",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c1/general_time_order_r0/request.json": "8d7805573b64f91281d7dd726c515b4f8bd14c46db5e59e8382e11dbb5035a25",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c1/general_time_order_r0/response.json": "e1361b260016cf2c6602239c2ad7a065c4f0b028f3879309c6ac87612782617f",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c2/summary.json": "b4aadb1605fcb4e10cf50eb7df43200678aefe506aeb92cdb32392fdbf372ef7",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c2/general_field_projection_r0/request.json": "8fc5327d0f80db96b13c72bf6ffb866fb3ce0f34954537cead87d8008b54b5c6",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c2/general_field_projection_r0/response.json": "c9636e640e29525d038d6de2451bc41edf6ee8945c04f4525c1f41f254291883",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c2/general_time_order_r0/request.json": "8d7805573b64f91281d7dd726c515b4f8bd14c46db5e59e8382e11dbb5035a25",
+    "outputs/ripple-inference/results/candidate-vllm-reasoning-json-013/agentic-v3-tuning-c2/general_time_order_r0/response.json": "e8b87b319fd10ad95288d051058aa40b70dc536fa68855adfe4f7bfd11758661",
+    "outputs/ripple-inference/plugins/ripple-prefill-v003/ripple_prefill_reasoning.py": "de648a550ca17f099b2cd23845c5b37a70ddade11b0babfaa9eabbfc8d165ec7",
+    "outputs/ripple-inference/plugins/ripple-prefill-v003/probe_runtime.py": "d17a3d1ed6d3720878112660a2668e7e12008cad4d53a9b58b93185192a6672a",
+    "outputs/ripple-inference/bench-v3-r2/agentic_speed.py": "ae1f26e821b2d9f6dc108e6a01def86817673dbcda8163488931c1e51b907f09",
+    "outputs/ripple-inference/bench-v3-r2/stream_speed.py": "50fa81897710a207ded2828f85530fd631de4abe6cba9d363e8746bc2b63e0dd"
+  },
+  "timing_isolation": {
+    "source": "Primary-agent timing audit reported in task message",
+    "c1": "No bulk transfer during timing",
+    "c2": "Overlapped SCP of the c1 result archive, session20893; small result-data transfer",
+    "interpretation": "Category rates remain harness-qualified but provisional observational measurements; functional gates unchanged. Clean matched015/016 runs are intended as ranking evidence."
+  }
+}
