@@ -1,0 +1,423 @@
+{
+  "measurement_version": "cumulative-agentic-v3-r2",
+  "configured_concurrency": 1,
+  "categories": {
+    "coding": {
+      "task_count": 4,
+      "task_pass_count": 4,
+      "all_tasks_pass": true,
+      "configured_concurrency": 1,
+      "memory_gate_pass": true,
+      "primary_phase": "post_first_burst",
+      "primary_observed_span_output_tps": 158.02637681470324,
+      "primary_speed_ranking_eligible": true,
+      "primary_qualified_output_tps": 158.02637681470324,
+      "primary_overlap_gate_pass": true,
+      "phases": {
+        "post_first_burst": {
+          "phase": "post_first_burst",
+          "available": true,
+          "total_turns": 17,
+          "turns_without_this_phase": 0,
+          "expected_phase_turns": 17,
+          "measured_turns": 17,
+          "unmeasured_turns": [],
+          "complete_expected_turn_interval_coverage": true,
+          "fixed512_window_turns": 2,
+          "observed_tokens": 4338,
+          "active_interval_union_s": 27.45111346244812,
+          "aggregate_active_output_tps": 158.02637681470324,
+          "complete_coverage_aggregate_active_output_tps": 158.02637681470324,
+          "sum_turn_generation_s": 27.45111370505765,
+          "pooled_per_turn_output_tps": 158.0263754180858,
+          "generation_envelope_s": 32.426828145980835,
+          "observed_tokens_per_generation_envelope_second": 133.77811670234777,
+          "actual_all_turn_completion_tokens": 4540,
+          "concurrency": {
+            "maximum_simultaneous_observed_turn_spans": 1,
+            "seconds_with_at_least_two_output_spans": 0.0,
+            "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+          },
+          "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+          "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+          "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+        },
+        "reasoning_inner": {
+          "phase": "reasoning_inner",
+          "available": true,
+          "total_turns": 17,
+          "turns_without_this_phase": 1,
+          "expected_phase_turns": 16,
+          "measured_turns": 8,
+          "unmeasured_turns": [
+            {
+              "task_id": "code_runs",
+              "repetition": 0,
+              "turn": 0,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_runs",
+              "repetition": 0,
+              "turn": 2,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_runs",
+              "repetition": 0,
+              "turn": 3,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_rounding",
+              "repetition": 0,
+              "turn": 0,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_topological",
+              "repetition": 0,
+              "turn": 0,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_topological",
+              "repetition": 0,
+              "turn": 3,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_glob",
+              "repetition": 0,
+              "turn": 0,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            },
+            {
+              "task_id": "code_glob",
+              "repetition": 0,
+              "turn": 2,
+              "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+            }
+          ],
+          "complete_expected_turn_interval_coverage": false,
+          "fixed512_window_turns": 2,
+          "observed_tokens": 2916,
+          "active_interval_union_s": 20.485090494155884,
+          "aggregate_active_output_tps": 142.34743072440392,
+          "complete_coverage_aggregate_active_output_tps": null,
+          "sum_turn_generation_s": 20.48509059275966,
+          "pooled_per_turn_output_tps": 142.34743003922296,
+          "generation_envelope_s": 31.0925714969635,
+          "observed_tokens_per_generation_envelope_second": 93.78445910415536,
+          "actual_all_turn_completion_tokens": 4540,
+          "concurrency": {
+            "maximum_simultaneous_observed_turn_spans": 1,
+            "seconds_with_at_least_two_output_spans": 0.0,
+            "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+          },
+          "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+          "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+          "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+        }
+      },
+      "task_wall_envelope_s": 32.74385857582092,
+      "actual_completion_tokens_per_task_wall_envelope_second": 138.65195482344515,
+      "tool_execution_count": 13,
+      "tools_with_duration": 13,
+      "sum_tool_execution_s": 0.12798428535461426,
+      "tool_execution_union_s": 0.12798428535461426,
+      "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+      "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+      "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+    },
+    "general": {
+      "task_count": 4,
+      "task_pass_count": 2,
+      "all_tasks_pass": false,
+      "configured_concurrency": 1,
+      "memory_gate_pass": true,
+      "primary_phase": "post_first_burst",
+      "primary_observed_span_output_tps": 129.10476612615275,
+      "primary_speed_ranking_eligible": false,
+      "primary_qualified_output_tps": null,
+      "primary_overlap_gate_pass": true,
+      "phases": {
+        "post_first_burst": {
+          "phase": "post_first_burst",
+          "available": true,
+          "total_turns": 4,
+          "turns_without_this_phase": 0,
+          "expected_phase_turns": 4,
+          "measured_turns": 4,
+          "unmeasured_turns": [],
+          "complete_expected_turn_interval_coverage": true,
+          "fixed512_window_turns": 0,
+          "observed_tokens": 55,
+          "active_interval_union_s": 0.4260106086730957,
+          "aggregate_active_output_tps": 129.10476612615275,
+          "complete_coverage_aggregate_active_output_tps": 129.10476612615275,
+          "sum_turn_generation_s": 0.4260105169378221,
+          "pooled_per_turn_output_tps": 129.10479392701816,
+          "generation_envelope_s": 0.800121545791626,
+          "observed_tokens_per_generation_envelope_second": 68.73955624527518,
+          "actual_all_turn_completion_tokens": 59,
+          "concurrency": {
+            "maximum_simultaneous_observed_turn_spans": 1,
+            "seconds_with_at_least_two_output_spans": 0.0,
+            "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+          },
+          "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+          "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+          "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+        },
+        "reasoning_inner": {
+          "phase": "reasoning_inner",
+          "available": false,
+          "total_turns": 4,
+          "turns_without_this_phase": 4,
+          "expected_phase_turns": 0,
+          "measured_turns": 0,
+          "unmeasured_turns": [],
+          "complete_expected_turn_interval_coverage": false,
+          "fixed512_window_turns": 0,
+          "observed_tokens": 0,
+          "active_interval_union_s": 0.0,
+          "aggregate_active_output_tps": null,
+          "complete_coverage_aggregate_active_output_tps": null,
+          "sum_turn_generation_s": 0,
+          "pooled_per_turn_output_tps": null,
+          "generation_envelope_s": null,
+          "observed_tokens_per_generation_envelope_second": null,
+          "actual_all_turn_completion_tokens": 59,
+          "concurrency": {
+            "maximum_simultaneous_observed_turn_spans": 0,
+            "seconds_with_at_least_two_output_spans": 0.0,
+            "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+          },
+          "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+          "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+          "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+        }
+      },
+      "task_wall_envelope_s": 1.0044889450073242,
+      "actual_completion_tokens_per_task_wall_envelope_second": 58.736335818578674,
+      "tool_execution_count": 0,
+      "tools_with_duration": 0,
+      "sum_tool_execution_s": 0,
+      "tool_execution_union_s": 0.0,
+      "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+      "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+      "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+    },
+    "reasoning": {
+      "task_count": 4,
+      "task_pass_count": 4,
+      "all_tasks_pass": true,
+      "configured_concurrency": 1,
+      "memory_gate_pass": true,
+      "primary_phase": "reasoning_inner",
+      "primary_observed_span_output_tps": 136.41433474966365,
+      "primary_speed_ranking_eligible": true,
+      "primary_qualified_output_tps": 136.41433474966365,
+      "primary_overlap_gate_pass": true,
+      "phases": {
+        "post_first_burst": {
+          "phase": "post_first_burst",
+          "available": true,
+          "total_turns": 4,
+          "turns_without_this_phase": 0,
+          "expected_phase_turns": 4,
+          "measured_turns": 4,
+          "unmeasured_turns": [],
+          "complete_expected_turn_interval_coverage": true,
+          "fixed512_window_turns": 4,
+          "observed_tokens": 14344,
+          "active_interval_union_s": 101.79186081886292,
+          "aggregate_active_output_tps": 140.9149993389445,
+          "complete_coverage_aggregate_active_output_tps": 140.9149993389445,
+          "sum_turn_generation_s": 101.79186129092705,
+          "pooled_per_turn_output_tps": 140.91499868544514,
+          "generation_envelope_s": 102.42407631874084,
+          "observed_tokens_per_generation_envelope_second": 140.0451975311144,
+          "actual_all_turn_completion_tokens": 14388,
+          "concurrency": {
+            "maximum_simultaneous_observed_turn_spans": 1,
+            "seconds_with_at_least_two_output_spans": 0.0,
+            "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+          },
+          "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+          "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+          "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+        },
+        "reasoning_inner": {
+          "phase": "reasoning_inner",
+          "available": true,
+          "total_turns": 4,
+          "turns_without_this_phase": 0,
+          "expected_phase_turns": 4,
+          "measured_turns": 4,
+          "unmeasured_turns": [],
+          "complete_expected_turn_interval_coverage": true,
+          "fixed512_window_turns": 3,
+          "observed_tokens": 13250,
+          "active_interval_union_s": 97.13055467605591,
+          "aggregate_active_output_tps": 136.41433474966365,
+          "complete_coverage_aggregate_active_output_tps": 136.41433474966365,
+          "sum_turn_generation_s": 97.13055486185476,
+          "pooled_per_turn_output_tps": 136.41433448871976,
+          "generation_envelope_s": 101.44681406021118,
+          "observed_tokens_per_generation_envelope_second": 130.6103116470055,
+          "actual_all_turn_completion_tokens": 14388,
+          "concurrency": {
+            "maximum_simultaneous_observed_turn_spans": 1,
+            "seconds_with_at_least_two_output_spans": 0.0,
+            "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+          },
+          "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+          "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+          "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+        }
+      },
+      "task_wall_envelope_s": 102.58184146881104,
+      "actual_completion_tokens_per_task_wall_envelope_second": 140.2587416445875,
+      "tool_execution_count": 0,
+      "tools_with_duration": 0,
+      "sum_tool_execution_s": 0,
+      "tool_execution_union_s": 0.0,
+      "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+      "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+      "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+    }
+  },
+  "all_tasks": {
+    "task_count": 12,
+    "task_pass_count": 10,
+    "all_tasks_pass": false,
+    "configured_concurrency": 1,
+    "memory_gate_pass": true,
+    "primary_phase": "post_first_burst",
+    "primary_observed_span_output_tps": 144.49870195172076,
+    "primary_speed_ranking_eligible": false,
+    "primary_qualified_output_tps": null,
+    "primary_overlap_gate_pass": true,
+    "phases": {
+      "post_first_burst": {
+        "phase": "post_first_burst",
+        "available": true,
+        "total_turns": 25,
+        "turns_without_this_phase": 0,
+        "expected_phase_turns": 25,
+        "measured_turns": 25,
+        "unmeasured_turns": [],
+        "complete_expected_turn_interval_coverage": true,
+        "fixed512_window_turns": 6,
+        "observed_tokens": 18737,
+        "active_interval_union_s": 129.66898488998413,
+        "aggregate_active_output_tps": 144.49870195172076,
+        "complete_coverage_aggregate_active_output_tps": 144.49870195172076,
+        "sum_turn_generation_s": 129.66898551292252,
+        "pooled_per_turn_output_tps": 144.49870125753944,
+        "generation_envelope_s": 136.13856101036072,
+        "observed_tokens_per_generation_envelope_second": 137.6318352488979,
+        "actual_all_turn_completion_tokens": 18987,
+        "concurrency": {
+          "maximum_simultaneous_observed_turn_spans": 1,
+          "seconds_with_at_least_two_output_spans": 0.0,
+          "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+        },
+        "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+        "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+        "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+      },
+      "reasoning_inner": {
+        "phase": "reasoning_inner",
+        "available": true,
+        "total_turns": 25,
+        "turns_without_this_phase": 5,
+        "expected_phase_turns": 20,
+        "measured_turns": 12,
+        "unmeasured_turns": [
+          {
+            "task_id": "code_runs",
+            "repetition": 0,
+            "turn": 0,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_runs",
+            "repetition": 0,
+            "turn": 2,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_runs",
+            "repetition": 0,
+            "turn": 3,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_rounding",
+            "repetition": 0,
+            "turn": 0,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_topological",
+            "repetition": 0,
+            "turn": 0,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_topological",
+            "repetition": 0,
+            "turn": 3,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_glob",
+            "repetition": 0,
+            "turn": 0,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          },
+          {
+            "task_id": "code_glob",
+            "repetition": 0,
+            "turn": 2,
+            "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+          }
+        ],
+        "complete_expected_turn_interval_coverage": false,
+        "fixed512_window_turns": 5,
+        "observed_tokens": 16166,
+        "active_interval_union_s": 117.61564517021179,
+        "aggregate_active_output_tps": 137.44770074257366,
+        "complete_coverage_aggregate_active_output_tps": null,
+        "sum_turn_generation_s": 117.61564545461442,
+        "pooled_per_turn_output_tps": 137.4477004102158,
+        "generation_envelope_s": 134.14490604400635,
+        "observed_tokens_per_generation_envelope_second": 120.51147133903639,
+        "actual_all_turn_completion_tokens": 18987,
+        "concurrency": {
+          "maximum_simultaneous_observed_turn_spans": 1,
+          "seconds_with_at_least_two_output_spans": 0.0,
+          "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+        },
+        "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+        "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+        "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+      }
+    },
+    "task_wall_envelope_s": 136.34476923942566,
+    "actual_completion_tokens_per_task_wall_envelope_second": 139.25726748386097,
+    "tool_execution_count": 13,
+    "tools_with_duration": 13,
+    "sum_tool_execution_s": 0.12798428535461426,
+    "tool_execution_union_s": 0.12798428535461426,
+    "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+    "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+    "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+  },
+  "suite_wall_s": 136.9046504239086,
+  "actual_completion_tokens_per_suite_wall_second": 138.6877651066568,
+  "suite_wall_scope": "Includes prefill, output, actual tool calls, final test validation, inter-task idle, executor overhead and the final telemetry settling wait. Not decode-only throughput."
+}

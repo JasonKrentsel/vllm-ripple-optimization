@@ -1,0 +1,163 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "The current implementation is wrong for ties and for odd denominators. We need round-half-to-even using integer arithmetic.\n\nStandard approach: compute quotient q = numerator // denominator, remainder r = numerator % denominator. Compare 2*r with denominator:\n- if 2*r < denominator: return q\n- if 2*r > denominator: return q + 1\n- if equal: tie, return q if q even else q + 1.\n\nLet me write that. Also handle numerator nonnegative, denominator positive. No mutation.\n\nLet me check if there are tests. Run tests first maybe. Let me write the fix and run tests.",
+    "tool_calls": [
+      {
+        "id": "chatcmpl-tool-8a2277706b0e1816",
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "arguments": "{\"path\": \"code_rounding.py\", \"content\": \"def round_ratio(numerator, denominator):\\n    quotient = numerator // denominator\\n    remainder = numerator % denominator\\n    twice = 2 * remainder\\n    if twice < denominator:\\n        return quotient\\n    if twice > denominator:\\n        return quotient + 1\\n    if quotient % 2 == 0:\\n        return quotient\\n    return quotient + 1\\n\"}"
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794902260.2469938,
+    "wall_finished_unix": 1794902262.0058775,
+    "response_s": 1.7588521770667285,
+    "first_output_delta_s": 0.20598912111017853,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 0.20598912111017853,
+    "first_tool_delta_s": 1.4614674160256982,
+    "tool_call_ready_s": 1.7588521770667285,
+    "last_output_delta_s": 1.7185487130191177,
+    "output_chunk_count": 37,
+    "completion_tokens": 246,
+    "completion_tokens_per_response_second": 139.86394263687293,
+    "generation_span_normalized_tps": 161.97708924036215,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.0493316559586674,
+    "usage": {
+      "prompt_tokens": 623,
+      "total_tokens": 869,
+      "completion_tokens": 246,
+      "completion_tokens_details": {
+        "reasoning_tokens": 129
+      }
+    },
+    "usage_raw": {
+      "prompt_tokens": 623,
+      "total_tokens": 869,
+      "completion_tokens": 246,
+      "completion_tokens_details": {
+        "reasoning_tokens": 129
+      }
+    },
+    "finish_reason": "tool_calls",
+    "usage_validation_errors": [],
+    "final_completion_usage_valid": true,
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.447368421052632,
+        "draft_acceptance_rate": 0.3631578947368421,
+        "acceptance_histogram": [
+          8,
+          2,
+          6,
+          1,
+          0,
+          7,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          5
+        ],
+        "num_spec_steps": 38,
+        "num_accepted_draft_tokens": 207,
+        "num_draft_tokens": 570,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 570
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.447368421052632,
+      "draft_acceptance_rate": 0.3631578947368421,
+      "acceptance_histogram": [
+        8,
+        2,
+        6,
+        1,
+        0,
+        7,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        5
+      ],
+      "num_spec_steps": 38,
+      "num_accepted_draft_tokens": 207,
+      "num_draft_tokens": 570,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 570
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 129,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage.",
+    "cumulative_output_speed": {
+      "counter_errors": [],
+      "positive_counter_points": 38,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 239,
+        "duration_s": 1.5523583439644426,
+        "tokens_per_second": 153.95929743234234,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": false,
+        "start_s": 0.20598912111017853,
+        "end_s": 1.7583474650746211,
+        "first_count": 7,
+        "last_count": 246
+      },
+      "reasoning_inner": {
+        "available": true,
+        "observed_tokens": 121,
+        "duration_s": 1.1261234720004722,
+        "tokens_per_second": 107.44825324087486,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": false,
+        "start_s": 0.24834000901319087,
+        "end_s": 1.3744634810136631,
+        "first_count": 10,
+        "last_count": 131
+      },
+      "reasoning_only_counter_points": 30,
+      "reasoning_boundary_points_excluded": 2,
+      "reasoning_observed_duration_s": 1.2115001359488815,
+      "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+      "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase.",
+      "strict_validation": "passed",
+      "final_usage_reconciled": true
+    },
+    "measured_post_first_burst_tps": 153.95929743234234,
+    "measured_reasoning_interior_tps": 107.44825324087486,
+    "primary_speed_note": "Use measured cumulative counters above. generation_span_normalized_tps remains a legacy burst-biased estimate for compatibility, not the primary output-speed metric. Speculative counters cover the whole request, not an individual phase."
+  }
+}
