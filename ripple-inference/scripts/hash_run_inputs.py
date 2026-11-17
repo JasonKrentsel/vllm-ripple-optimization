@@ -23,6 +23,7 @@ def collect_runtime_dependencies(root):
         ('context-sweep-v001/context-matrix-v001/source-lock.json',
          'files', None),
         ('final-validation-v001/source-lock.json', 'files', None),
+        ('final-validation-v002/source-lock.json', 'files', None),
     )
     for name, root_field, package_field in manifests:
         manifest_path = root / name
@@ -84,10 +85,12 @@ for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'la
     selected.update(root.glob(name))
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
                            ('bench-v3-r3-while',['*.py','*.json','README.md','.gitattributes']),
+                           ('bench-v3-r4-isinstance',['*.py','*.json','README.md','.gitattributes']),
                            ('context-sweep-v001',['**/*.py','**/*.json','**/*.md','**/.gitattributes']),
                            ('prepared/context-matrix-v001',['**/*.json']),
                            ('prepared/context-headroom-v001',['**/*.json']),
                            ('final-validation-v001',['*.py','*.json','*.md']),
+                           ('final-validation-v002',['*.py','*.json','*.md']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py','*.json']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),

@@ -1,0 +1,87 @@
+{
+  "model": "ripple",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Find an optimal schedule for six nonpreemptive jobs. There are 2 identical workers and a shared power supply with capacity 3. Every running job occupies exactly 1 worker and continuously consumes the stated amount of power. Start times must be nonnegative integers. Every predecessor must finish before its successor starts. A job starting at s with duration d occupies [s,s+d), so its worker and power become available exactly at time s+d. Jobs cannot be interrupted. All jobs are available at time 0 subject to their predecessors.\n\nJob | Duration | Power | Predecessors\nA | 3 | 2 | none\nB | 4 | 1 | none\nC | 2 | 2 | none\nD | 4 | 2 | A,B\nE | 3 | 1 | A,C\nF | 3 | 2 | D,E\n\nMinimize the time when all six jobs have finished. Give that minimum completion time and any schedule attaining it. Return your final answer as a JSON object with exactly the keys makespan and start_times. makespan must be an integer; start_times must map each of A through F to its integer start time. Any optimal feasible schedule is acceptable."
+    },
+    {
+      "role": "assistant",
+      "content": "<think>\n"
+    }
+  ],
+  "max_tokens": 16384,
+  "temperature": 0,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true,
+    "continuous_usage_stats": true
+  },
+  "continue_final_message": true,
+  "add_generation_prompt": false,
+  "chat_template_kwargs": {
+    "clear_thinking": false,
+    "thinking": true
+  },
+  "seed": 42,
+  "include_reasoning": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ripple_prefill_runtime_gate",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "required": [
+          "makespan",
+          "start_times"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "makespan": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start_times": {
+            "type": "object",
+            "required": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "A": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "B": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "C": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "D": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "E": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "F": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
