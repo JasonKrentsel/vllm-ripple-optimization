@@ -16,7 +16,7 @@ import time
 ROOT = Path('/workspace/ripple-opt')
 PYTHON = ROOT / 'venvs/vllm-offline-check-001/bin/python'
 GPU_UUID = 'GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d'
-ALLOWED = {'pod-b-fp8-width7-control-001', 'pod-b-fp8-width15-candidate-002'}
+ALLOWED = {'pod-b-fp8-width7-control-001', 'pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003'}
 DEADLINE = datetime.datetime(2026, 11, 17, 7, 9, 59, tzinfo=datetime.timezone.utc)
 STAGES = ('general-short-c1', 'general-short-c2', 'reasoning-short-c1')
 
@@ -26,10 +26,15 @@ def main():
     parser.add_argument('run_id', choices=sorted(ALLOWED))
     parser.add_argument('--matrix-only', action='store_true', help='Reuse already passed feature/capacity evidence; do not rerun those requests')
     parser.add_argument('--label', choices=('001', '002'), default='001')
+    parser.add_argument('--stages', nargs='+', choices=STAGES + ('coding-short-c1', 'coding-short-c2'), default=STAGES)
+    parser.add_argument('--server-manifest', type=Path)
     args = parser.parse_args()
     if args.matrix_only and args.label == '001':
         parser.error('Preserve the initial attempt; matrix-only retry requires label002')
     run = ROOT / 'runs' / args.run_id
+    server_manifest = args.server_manifest or run / 'inputs-manifest.json'
+    if server_manifest.resolve().parent != run.resolve() or not server_manifest.is_file():
+        raise RuntimeError('Server manifest must be an existing file in the owned run')
     output = run / ('pod-b-checks-' + args.label)
     if output.exists():
         raise RuntimeError('Preserve the previous checks; output already exists')
@@ -55,6 +60,9 @@ def main():
     report = {'run_id': args.run_id, 'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'gpu_uuid': uuid, 'started_unix': time.time(), 'steps': [], 'pass': False,
               'matrix_only_retry': args.matrix_only,
+              'requested_stages': list(args.stages),
+              'server_manifest': str(server_manifest),
+              'server_manifest_sha256': hashlib.sha256(server_manifest.read_bytes()).hexdigest(),
               'capacity_output_tokens': 2048,
               'scope': 'Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.'}
 
@@ -98,9 +106,9 @@ def main():
                                               for name in ('smoke/summary.json', 'capacity/capacity-evidence.json')}
         report['feature_capacity_pass'] = True
         speed_pass = []
-        for stage in STAGES:
+        for stage in args.stages:
             stage_ok = execute(stage, auth + [ROOT / 'cache-control-v002/run_cold_stage.py', '--engine', 'vllm', '--stage', stage,
-                    '--run-dir', run, '--server-manifest', run / 'inputs-manifest.json', '--python', PYTHON], required=False)
+                    '--run-dir', run, '--server-manifest', server_manifest, '--python', PYTHON], required=False)
             strict_ok = execute(stage + '-strict', [PYTHON, ROOT / 'cache-control-v002/validate_matrix_streams.py',
                     '--stage-dir', run / ('matrix003-' + stage), '--output', run / ('strict-' + stage + '.json')], required=False)
             speed_pass.append(stage_ok and strict_ok)

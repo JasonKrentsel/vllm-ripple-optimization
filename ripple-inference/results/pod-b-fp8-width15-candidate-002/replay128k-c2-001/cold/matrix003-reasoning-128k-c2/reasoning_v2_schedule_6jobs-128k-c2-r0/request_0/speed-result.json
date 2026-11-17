@@ -1,0 +1,190 @@
+{
+  "lane": 0,
+  "task_id": "reasoning_v2_schedule_6jobs",
+  "category": "reasoning",
+  "quality": {
+    "status": "pass",
+    "pass": true,
+    "oracle": {
+      "answer": {
+        "makespan": 12,
+        "start_times": {
+          "A": 0,
+          "B": 0,
+          "C": 3,
+          "D": 5,
+          "E": 6,
+          "F": 9
+        }
+      },
+      "expected": {
+        "makespan": 12,
+        "start_times": {
+          "A": 0,
+          "B": 0,
+          "C": 3,
+          "D": 5,
+          "E": 5,
+          "F": 9
+        }
+      },
+      "pass": true,
+      "reason": "Optimal feasible schedule verified independently",
+      "status": "pass"
+    }
+  },
+  "speed": {
+    "counter_errors": [],
+    "positive_counter_points": 951,
+    "post_first_burst": {
+      "available": true,
+      "observed_tokens": 3834,
+      "duration_s": 52.489284490000045,
+      "tokens_per_second": 73.04347996457128,
+      "fixed_target_tokens": 512,
+      "fixed_window_complete": true,
+      "start_s": 73.37945214599995,
+      "end_s": 125.868736636,
+      "first_count": 7,
+      "last_count": 3841,
+      "fixed_window_actual_tokens": 516,
+      "fixed_window_s": 5.916892565000126,
+      "fixed_window_tps": 87.20793800655886,
+      "fixed_window_start_s": 73.37945214599995,
+      "fixed_window_end_s": 79.29634471100007
+    },
+    "reasoning_inner": {
+      "available": true,
+      "observed_tokens": 3782,
+      "duration_s": 52.20828052399975,
+      "tokens_per_second": 72.44061597204764,
+      "fixed_target_tokens": 512,
+      "fixed_window_complete": true,
+      "start_s": 73.42917527899999,
+      "end_s": 125.63745580299974,
+      "first_count": 14,
+      "last_count": 3796,
+      "fixed_window_actual_tokens": 518,
+      "fixed_window_s": 5.9218182069998875,
+      "fixed_window_tps": 87.47313441464615,
+      "fixed_window_start_s": 73.42917527899999,
+      "fixed_window_end_s": 79.35099348599988
+    },
+    "reasoning_only_counter_points": 948,
+    "reasoning_boundary_points_excluded": 2,
+    "reasoning_observed_duration_s": 52.313129032000234,
+    "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+    "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase."
+  },
+  "primary_speed_phase": "reasoning_inner",
+  "speed_eligible_before_memory_gate": true,
+  "primary_phase_tps": 72.44061597204764,
+  "primary_fixed_window_tps": 87.47313441464615,
+  "actual_token_window_pass": true,
+  "local_prompt_tokens": 114544,
+  "server_prompt_matches_local": true,
+  "server_reasoning_tokens": 3801,
+  "reasoning_character_count": 12386,
+  "truncated": false,
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794890189.5303967,
+    "wall_finished_unix": 1794890315.403616,
+    "response_s": 125.87310233800008,
+    "first_output_delta_s": 73.37945214599995,
+    "first_content_delta_s": 125.74797613700002,
+    "first_reasoning_delta_s": 73.37945214599995,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 125.868736636,
+    "output_chunk_count": 951,
+    "completion_tokens": 3841,
+    "completion_tokens_per_response_second": 30.514859240427516,
+    "generation_span_normalized_tps": 73.15778900989925,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.11045350599988524,
+    "usage": {
+      "prompt_tokens": 114544,
+      "total_tokens": 118385,
+      "completion_tokens": 3841,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3801
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 3.987538940809969,
+        "draft_acceptance_rate": 0.1991692627206646,
+        "acceptance_histogram": [
+          212,
+          192,
+          159,
+          107,
+          80,
+          62,
+          33,
+          27,
+          21,
+          9,
+          15,
+          2,
+          10,
+          10,
+          2,
+          22
+        ],
+        "num_spec_steps": 963,
+        "num_accepted_draft_tokens": 2877,
+        "num_draft_tokens": 14445,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 14445
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 3.987538940809969,
+      "draft_acceptance_rate": 0.1991692627206646,
+      "acceptance_histogram": [
+        212,
+        192,
+        159,
+        107,
+        80,
+        62,
+        33,
+        27,
+        21,
+        9,
+        15,
+        2,
+        10,
+        10,
+        2,
+        22
+      ],
+      "num_spec_steps": 963,
+      "num_accepted_draft_tokens": 2877,
+      "num_draft_tokens": 14445,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 14445
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 34,
+    "retokenized_reasoning_tokens": 3801,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  },
+  "forced_length_completed": null,
+  "response_wall_output_tps": 30.514859240427516,
+  "speculation_note": "Speculative metrics are whole-request; no phase acceptance attribution is made."
+}
