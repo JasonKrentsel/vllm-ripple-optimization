@@ -2,10 +2,12 @@
 
 The sampled guard is a fail-stop safeguard, not a hardware allocation limit.
 All experiments also need conservative engine allocation settings and stress tests.
+Explicit max_runtime_seconds=null disables runtime expiry only; omission keeps10800s.
 """
 import argparse
 import datetime
 import json
+import math
 import os
 from pathlib import Path
 import secrets
@@ -19,6 +21,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument('config')
 args = parser.parse_args()
 cfg = json.loads(Path(args.config).read_text())
+runtime_limit = cfg.get('max_runtime_seconds', 10800)
+if runtime_limit is not None and (
+    type(runtime_limit) not in (int, float) or runtime_limit <= 0
+    or (isinstance(runtime_limit, float) and not math.isfinite(runtime_limit))
+):
+    parser.error('max_runtime_seconds must be null or a positive finite number')
 root = Path('/workspace/ripple-opt')
 run = root / 'runs' / cfg['run_id']
 run.mkdir(parents=True, exist_ok=False)
@@ -37,7 +45,8 @@ env = {**os.environ, 'VLLM_API_KEY':key, 'VLLM_NO_USAGE_STATS':'1',
 # FlashInfer discovers ninja via PATH, even when its Python package imports.
 env['PATH'] = str(Path(cfg['command'][0]).parent) + os.pathsep + env.get('PATH','')
 state={'run_id':cfg['run_id'],'phase':'starting','started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-       'supervisor_pid':os.getpid(),'sampled_peak_gpu_memory_bytes':0,'memory_limit_bytes':cfg['memory_limit_bytes']}
+       'supervisor_pid':os.getpid(),'sampled_peak_gpu_memory_bytes':0,'memory_limit_bytes':cfg['memory_limit_bytes'],
+       'max_runtime_seconds':runtime_limit}
 def save():
     tmp=run/'state.tmp'
     tmp.write_text(json.dumps(state,indent=2))
@@ -100,7 +109,7 @@ try:
                 save()
                 stop()
                 break
-            if now-start > cfg.get('max_runtime_seconds',10800):
+            if runtime_limit is not None and now-start > runtime_limit:
                 state['phase']='runtime_limit_reached'
                 stop()
                 break
