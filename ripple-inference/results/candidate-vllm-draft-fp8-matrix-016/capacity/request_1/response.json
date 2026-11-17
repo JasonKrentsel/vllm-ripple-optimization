@@ -1,0 +1,89 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\nANSWER=djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbzraxujifoxaxy\n\nArchive record format:\n- The archive is a text block containing standalone key marker lines: `EARLY_KEY=...`, `MIDDLE_KEY=...`, and `LATE_KEY=...`.\n- Normal records are numbered entries in the form:\n  `entry <index>: name=<identifier>; count=<integer>; segment=<integer>`\n- `name` is a lowercase alphanumeric identifier, while `count` and `segment` are numeric metadata fields.\n- Entries are sequential from `entry 0` through `entry 4546`.\n- The key markers are not entry records; they are embedded at the start, middle, and end of the archive. In this archive, `MIDDLE_KEY` appears between entries and interrupts the surrounding entry text.\n- The archive begins with `Independent archive 192504.` and ends with `End of archive.`\n\nThe retrieved key values are exactly as embedded in the archive. The middle key is `tgplzkfibacpfzxnko`, and the late key is `kpkrbzraxujifoxaxy`. The early key is `djxhgipkacsvqpqofb`. The archive record format is therefore a sequence of numbered entry records with three standalone key marker lines inserted at the beginning, middle, and end. The entry records contain a name, count, and segment, while the key markers contain only a label and value. The archive is self-contained and uses only the provided text. The values are returned in the requested order: early, middle, late. The answer is `djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbz",
+    "reasoning_content": "We need answer. Need parse archive. User asks: \"Independent archive 192504. Use only this archive.\nEARLY_KEY=djxhgipkacsvqpqofb\nentry 0: ...\n...\nentry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\nMIDDLE_KEY=tgplzkfibacpfzxnko\n584; segment=597054\nentry 2292: ...\n...\nentry 4546: name=gctezvupnukljynkbmhf; count=322424; segment=197872\nentry \nLATE_KEY=kpkrbzraxujifoxaxy\nEnd of archive. Retrieve the values of EARLY_KEY, MIDDLE_KEY, LATE_KEY. Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\"\n\nNeed provide values in order. EARLY_KEY=djxhgipkacsvqpqofb. MIDDLE_KEY=tgplzkfibacpfzxnko. LATE_KEY=kpkrbzraxujifoxaxy. Need maybe note archive record format: entries have index, name, count, segment. Keys appear as standalone lines. Need answer exactly? \"ANSWER=value|value|value. Then explain...\" So final should include ANSWER=djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbzraxujifoxaxy. Then explanation.\n\nNeed ensure no hidden trick? The archive has weird line break: entry 2291 count=563 then MIDDLE_KEY line then \"584; segment=597054\" maybe due formatting? Let's inspect around MIDDLE_KEY. It says:\nentry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\nMIDDLE_KEY=tgplzkfibacpfzxnko\n584; segment=597054\nentry 2292...\nThis seems MIDDLE_KEY inserted in middle of entry 2291? Actually line \"entry 2291: name=...; count=563\" then MIDDLE_KEY=... then \"584; segment=597054\". Maybe the archive text got split: count=563584? Wait entry 2291 count=563? Then MIDDLE_KEY line, then 584; segment=597054. Could be count=563584? Let's parse: \"entry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\nMIDDLE_KEY=tgplzkfibacpfzxnko\n584; segment=597054\"\nMaybe the MIDDLE_KEY line was inserted between digits of count? It might be an artifact: count=563584? But user asks retrieve values of keys. MIDDLE_KEY is clearly tgplzkfibacpfzxnko. Need not fix entry.\n\nNeed maybe mention record format: Each entry line has \"entry N: name=<20-char lowercase alphanumeric>; count=<integer>; segment=<integer>\". Keys are standalone lines \"EARLY_KEY=...\", \"MIDDLE_KEY=...\", \"LATE_KEY=...\" embedded at start/middle/end. The archive is independent and only this archive used. Return values.\n\nNeed final with desired oververbosity 5. Should be concise. Ensure exact format: ANSWER=value|value|value. Then explanation. Maybe no extra before ANSWER? They requested \"Return them in that order as ANSWER=value|value|value. Then explain...\" So final can start with ANSWER=... Then explanation.\n\nNeed be careful: \"Use only this archive.\" We don't need external. Values:\nEARLY_KEY=djxhgipkacsvqpqofb\nMIDDLE_KEY=tgplzkfibacpfzxnko\nLATE_KEY=kpkrbzraxujifoxaxy\n\nCheck spelling:\nEARLY_KEY=djxhgipkacsvqpqofb (from start)\nMIDDLE_KEY=tgplzkfibacpfzxnko (line)\nLATE_KEY=kpkrbzraxujifoxaxy (line)\nYes.\n\nNeed explain archive record format. Could say:\n- Archive consists of key marker lines and numbered entry records.\n- Entry format: `entry <index>: name=<20 lowercase letters>; count=<integer>; segment=<integer>`.\n- `name` is a unique identifier string; `count` and `segment` are numeric metadata fields.\n- Key markers are standalone `LABEL=value` lines, not entry records; EARLY_KEY appears before entries, MIDDLE_KEY between entries, LATE_KEY after entries.\n- The archive is delimited by \"Independent archive 192504\" and \"End of archive.\"\n\nNeed maybe mention the apparent split around MIDDLE_KEY? The archive text has MIDDLE_KEY inserted between count and segment of entry 2291? Actually if explaining format, maybe note that key lines are standalone and may interrupt entry sequence; the entry record format remains as above. But if we mention \"entry 2291 appears split by MIDDLE_KEY line\" maybe not necessary. But maybe user expects explanation of archive record format. We can mention keys are embedded as standalone lines, not part of entry records. The MIDDLE_KEY line interrupts the entry list; surrounding fragments are part of entry 2291? Wait let's analyze: The line before MIDDLE_KEY: \"entry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563\" and after: \"584; segment=597054\". If MIDDLE_KEY is standalone, then entry 2291 is malformed? Actually maybe the archive was generated by inserting MIDDLE_KEY into the middle of the text, splitting a line. The original entry 2291 likely was \"entry 2291: name=lmkkzzvkmfzvgmgxqoyu; count=563584; segment=597054\". The MIDDLE_KEY line was inserted after \"count=563\" and before \"584; segment=597054\". So the archive record format is entry lines, but the middle key insertion split one entry line. Should we mention? The user asks \"Then explain the archive record format.\" We can explain generally and note that key markers are standalone lines inserted into the archive, and in this archive MIDDLE_KEY appears between entries (or splits an entry line). But maybe not overcomplicate.\n\nLet's ensure final answer not too verbose. Desired oververbosity 5. We can include bullet list.\n\nPotential issue: They might expect only ANSWER line? They said \"Return them in that order as ANSWER=value|value|value. Then explain...\" So final should include both. Good.\n\nLet's craft final:\n\nANSWER=djxhgipkacsvqpqofb|tgplzkfibacpfzxnko|kpkrbzraxujifoxaxy\n\nArchive record format:\n- The archive is a text block with three key marker lines: `EARLY_KEY=...`, `MIDDLE_KEY=...`, `LATE_KEY=...`.\n- Normal records are numbered entries in the form:\n  `entry <n>: name=<20-char lowercase alphanumeric>; count=<integer>; segment=<integer>`\n- `name` is an identifier, `count` and `segment` are numeric metadata.\n- Entries are sequential from 0 to 4546; key markers are standalone and can appear before, between, or after entries. In this archive, MIDDLE_KEY appears in the middle of the entry list (interrupting/splitting the text around entry 2291), while EARLY_KEY is at the start and LATE_KEY at the end.\n- The archive begins with `Independent archive 192504.` and ends with `End of archive.`\n\nNeed maybe mention \"The values are exactly as embedded; no transformation.\" Good.\n\nDouble-check if there is any trick: \"Independent archive 192504. Use only this archive.\" Maybe \"192504\" is date? Not relevant. \"EARLY_KEY=...\" etc. They ask retrieve values. We have them.\n\nLet's final."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794886293.022248,
+    "wall_finished_unix": 1794886402.016181,
+    "response_s": 108.99386642500758,
+    "first_output_delta_s": 86.66399555606768,
+    "first_content_delta_s": 105.45209225895815,
+    "first_reasoning_delta_s": 86.66399555606768,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 108.98148933099583,
+    "output_chunk_count": 457,
+    "completion_tokens": 2048,
+    "completion_tokens_per_response_second": 18.79004816669304,
+    "generation_span_normalized_tps": 91.72176861093759,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.07658531807828695,
+    "usage": {
+      "prompt_tokens": 128991,
+      "total_tokens": 131039,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1671
+      }
+    },
+    "finish_reason": "length",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 4.4792122538293215,
+        "draft_acceptance_rate": 0.49703032197561736,
+        "acceptance_histogram": [
+          80,
+          70,
+          63,
+          33,
+          36,
+          27,
+          20,
+          128
+        ],
+        "num_spec_steps": 457,
+        "num_accepted_draft_tokens": 1590,
+        "num_draft_tokens": 3199,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 3199
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 4.4792122538293215,
+      "draft_acceptance_rate": 0.49703032197561736,
+      "acceptance_histogram": [
+        80,
+        70,
+        63,
+        33,
+        36,
+        27,
+        20,
+        128
+      ],
+      "num_spec_steps": 457,
+      "num_accepted_draft_tokens": 1590,
+      "num_draft_tokens": 3199,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 3199
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 372,
+    "retokenized_reasoning_tokens": 1671,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
