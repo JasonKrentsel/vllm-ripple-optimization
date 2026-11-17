@@ -56,9 +56,17 @@ signal.signal(signal.SIGTERM,stop)
 signal.signal(signal.SIGINT,stop)
 pynvml.nvmlInit()
 handle=pynvml.nvmlDeviceGetHandleByIndex(0)
-initial=pynvml.nvmlDeviceGetMemoryInfo(handle).used
+initial_memory=pynvml.nvmlDeviceGetMemoryInfo(handle)
+initial=max(initial_memory.used,initial_memory.total-initial_memory.free)
 if initial > 1024**3:
     raise RuntimeError(f'GPU is not idle: {initial} bytes already allocated; inspect before starting')
+state['memory_accounting']='max(nvml_used, nvml_total_minus_free)'
+state['gpu_total_bytes']=initial_memory.total
+def optional_nvml(name,*arguments):
+    try:
+        return getattr(pynvml,name)(handle,*arguments)
+    except (pynvml.NVMLError,AttributeError):
+        return None
 try:
     with (run/'server.log').open('w') as log, (run/'gpu-telemetry.jsonl').open('w') as telemetry:
         proc=subprocess.Popen(cfg['command'],stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,env=env,start_new_session=True)
@@ -67,15 +75,27 @@ try:
         start=time.monotonic()
         next_health=start
         next_save=start+5
+        next_operating_sample=start
         ready=False
         while proc.poll() is None:
             now=time.monotonic()
             memory=pynvml.nvmlDeviceGetMemoryInfo(handle)
             util=pynvml.nvmlDeviceGetUtilizationRates(handle)
-            sample={'t_monotonic':now,'unix_time':time.time(),'used_bytes':memory.used,'gpu_util_pct':util.gpu}
+            whole_device=max(memory.used,memory.total-memory.free)
+            sample={'t_monotonic':now,'unix_time':time.time(),'used_bytes':whole_device,
+                    'nvml_used_bytes':memory.used,'nvml_total_minus_free_bytes':memory.total-memory.free,
+                    'gpu_util_pct':util.gpu}
+            if now>=next_operating_sample:
+                sample['operating_state']={
+                    'power_mw':optional_nvml('nvmlDeviceGetPowerUsage'),
+                    'power_limit_mw':optional_nvml('nvmlDeviceGetPowerManagementLimit'),
+                    'temperature_c':optional_nvml('nvmlDeviceGetTemperature',pynvml.NVML_TEMPERATURE_GPU),
+                    'sm_clock_mhz':optional_nvml('nvmlDeviceGetClockInfo',pynvml.NVML_CLOCK_SM),
+                    'memory_clock_mhz':optional_nvml('nvmlDeviceGetClockInfo',pynvml.NVML_CLOCK_MEM)}
+                next_operating_sample=now+1
             telemetry.write(json.dumps(sample)+'\n')
-            state['sampled_peak_gpu_memory_bytes']=max(state['sampled_peak_gpu_memory_bytes'],memory.used)
-            if memory.used > cfg['memory_limit_bytes']:
+            state['sampled_peak_gpu_memory_bytes']=max(state['sampled_peak_gpu_memory_bytes'],whole_device)
+            if whole_device > cfg['memory_limit_bytes']:
                 state.update(phase='memory_limit_exceeded',violation=sample)
                 save()
                 stop()
