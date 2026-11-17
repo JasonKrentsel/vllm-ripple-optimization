@@ -1,0 +1,159 @@
+{
+  "id": "tuning_checksum__schema",
+  "status": "pass",
+  "pass": true,
+  "feature_pass": true,
+  "checks": {
+    "normal_finish": true,
+    "strict_correct_final_json": true,
+    "streamed_reasoning": true,
+    "actual_prompt_and_reserved_window": true,
+    "active_verified_speculation": true
+  },
+  "oracle": {
+    "pass": true,
+    "expected": {
+      "early": 31,
+      "middle": 90,
+      "late": 20,
+      "checksum": 293
+    },
+    "answer": {
+      "early": 31,
+      "middle": 90,
+      "late": 20,
+      "checksum": 293
+    }
+  },
+  "minimum_retokenized_reasoning_tokens": 1,
+  "retokenized_reasoning_tokens": 92,
+  "long_reasoning_observed": true,
+  "positive_accepted_drafts": true,
+  "server_reasoning_tokens": 92,
+  "speculation_whole_request": {
+    "mean_acceptance_length": 8.071428571428571,
+    "draft_acceptance_rate": 0.4714285714285714,
+    "acceptance_histogram": [
+      1,
+      1,
+      0,
+      0,
+      2,
+      1,
+      3,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      2
+    ],
+    "num_spec_steps": 14,
+    "num_accepted_draft_tokens": 99,
+    "num_draft_tokens": 210,
+    "num_spec_tokens": 15,
+    "num_verified_draft_tokens": 210
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794893144.6850138,
+    "wall_finished_unix": 1794893145.720843,
+    "response_s": 1.035776844015345,
+    "first_output_delta_s": 0.39915109099820256,
+    "first_content_delta_s": 0.9852516090031713,
+    "first_reasoning_delta_s": 0.39915109099820256,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 1.0334759240504354,
+    "output_chunk_count": 15,
+    "completion_tokens": 113,
+    "completion_tokens_per_response_second": 109.09685870359726,
+    "generation_span_normalized_tps": 176.5656871118862,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.05004774301778525,
+    "usage": {
+      "prompt_tokens": 122749,
+      "total_tokens": 122862,
+      "completion_tokens": 113,
+      "completion_tokens_details": {
+        "reasoning_tokens": 92
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 8.071428571428571,
+        "draft_acceptance_rate": 0.4714285714285714,
+        "acceptance_histogram": [
+          1,
+          1,
+          0,
+          0,
+          2,
+          1,
+          3,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "num_spec_steps": 14,
+        "num_accepted_draft_tokens": 99,
+        "num_draft_tokens": 210,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 210
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 8.071428571428571,
+      "draft_acceptance_rate": 0.4714285714285714,
+      "acceptance_histogram": [
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "num_spec_steps": 14,
+      "num_accepted_draft_tokens": 99,
+      "num_draft_tokens": 210,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 210
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 18,
+    "retokenized_reasoning_tokens": 92,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  },
+  "scope": "Feature gate. Whole-request speculative counts cannot locate acceptance in reasoning/final phases or prove acceleration. Retokenized reasoning length is not additive to server usage."
+}
