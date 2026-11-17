@@ -2,7 +2,7 @@
 
 Private working derivative of vLLM at **`2deea9af98f5d26334fa98cde44df2db4a09ba72`**, the source revision of the deployed `0.34.0rc1.dev643+g2deea9af9` wheel. The original upstream README is preserved as `README.upstream.md`. No vLLM core or custom GPU kernel patches have been deployed so far; added deployment, benchmark, research and experimental plugin files live in [`ripple-inference/`](ripple-inference/).
 
-**Status: optimization paused by the owner.** This repository preserves progress, including failures and unfinished experiments. It does not claim the optimization goal is complete.
+**Status: optimization resumed by the owner at 2026-11-17 03:04 UTC.** This repository preserves progress, including failures and unfinished experiments. It does not claim the optimization goal is complete.
 
 ## Goal and hardware
 
@@ -67,3 +67,4 @@ Large dependency archives and profiler traces are saved on the owner's computer 
 ## Checkpoint policy
 
 During authorized active work, save code/configuration and results after every completed experiment and at least every 30 minutes when new artifacts exist; commit and push after checking for secrets and oversized artifacts. Preserve failures, source commits, exact runtime inputs and raw evidence. Do not commit secrets, wheels, weights or large profiler binaries. No timer resumes optimization while paused. Use `scripts/checkpoint.ps1` to commit and push reviewed changes from this local repository. Keep the goal paused until the owner resumes it.
+
