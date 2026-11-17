@@ -1,0 +1,11 @@
+# FlashInfer draft backend: retain the native reference
+
+025 changes only the draft attention backend from the automatically selected FlashAttention path to `FLASHINFER`, keeping BF16 draft KV. Target FP8 KV, target NVFP4/FP8 weights, FP8 draft weights, speculative width15 and graph coverage match023. Startup selected SM120 XQA for both target FP8 and draft BF16 attention, and reported eager draft-metadata rebuilding because FlashInfer lacks the in-place update capability. This warning is an implementation observation, not a measured attribution of the slowdown.
+
+The ordinary feature probes and all attempted natural speed/long-replay cases passed. General C1 fell from **268.246 to258.127 output TPS** (−3.77%); short reasoning fell from **99.223 to93.902 reasoning TPS** (−5.36%). The complete generated messages, including reasoning and final content, are identical between023 and025 for both short cases. Whole-request draft counters remain preserved and are not assigned to the reasoning phase.
+
+Cold long aggregate reasoning TPS changed **91.665→92.847** (+1.29%); exact-prompt warm aggregate changed **151.417→152.224** (+0.53%). Long trajectories differ and the two lane rates move in different directions, so these small finite-pair differences do not establish a robust long-context benefit. The profile's draft-attention time share was only5.735% of long cycles. There is no qualifying general improvement to justify promoting this backend or continuing to its FP8 draft-KV follow-up within this experiment budget. FP8 draft KV remains untested, not declared unsupported.
+
+Final sampled whole-device peak was **67,856,236,544 bytes**, with clean owned shutdown. The lower footprint earns no performance preference. No separate near-full capacity, coding or real-agentic suite was run because the short comparison regressed. Keep023/native FlashAttention as the control and archive025 as a completed negative backend trial.
+
+Downloaded archive `025-final.tar.gz`: SHA256 `54bb16b5d260e900c679c069f20c2e5272c0061e4311f0ff335dcbf1d6da2e78`. Its original responses, counters, immutable190-file runtime snapshot, dispatch logs and whole-device telemetry are preserved. Actual private API credential scanning found no matches in all172 archived files (the scan report itself was added after checking171 files).
