@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n{\"makespan\":12,\"start_times\":{\"A\":2,\"B\":0,\"C\":0,\"D\":5,\"E\":5,\"F\":9}}",
+    "reasoning_content": "We need answer task. Need solve scheduling. Need provide JSON only likely. Need find optimal makespan and start times for 6 jobs, 2 identical workers, shared power capacity 3. Nonpreemptive, integer start times. Jobs:\nA dur3 power2 no pred\nB dur4 power1 no pred\nC dur2 power2 no pred\nD dur4 power2 pred A,B\nE dur3 power1 pred A,C\nF dur3 power2 pred D,E\n\nNeed minimize makespan. Need schedule with 2 workers and power cap 3 at all times. Each running job uses 1 worker and power. Need assign start times integer, no overlap per worker, power sum <=3.\n\nNeed find optimal. Let's solve carefully. We can reason.\n\nJobs total durations = 3+4+2+4+3+3 =19. Two workers lower bound ceil(19/2)=10 (since integer). Power capacity lower bound total energy? Power-time integral: A 6, B4, C4, D8, E3, F6 total31. Capacity 3 over makespan T => T >= ceil(31/3)=11. Also precedence chain? A->D->F length 3+4+3=10, A->E->F length 3+3+3=9, B->D->F length 4+4+3=11. So lower bound 11 due B-D-F. Also C->E->F length 2+3+3=8. Need at least 11. Is 11 feasible? Need schedule all by 11 with 2 workers and power cap 3. Total work 19 over 11 with 2 workers capacity 22, idle 3. Power total 31 over 11 capacity 33, slack 2. Need tight.\n\nLet's see if makespan 11 possible. Need schedule B,D,F chain length 11 exactly: B start 0, D start 4, F start 8, finish 11. Since B duration4, D duration4, F duration3. B no pred, D pred A,B, F pred D,E. For F start 8, E must finish <=8. D start 4 requires A and B finish <=4. B start 0 finish4. A duration3 must finish <=4, so A start <=1. E pred A,C, duration3, must finish <=8. C duration2. Need schedule A,C,E before 8. Also D occupies worker from 4 to8, F from8 to11. Need two workers.\n\nLet's attempt T=11. B 0-4 on worker1. D 4-8 worker1. F 8-11 worker1. Worker2 must process A,C,E and maybe? A 3, C2, E3 total8. Need fit in [0,8] on worker2? But E pred A,C, so E after both. A and C can be parallel? Only one worker2 if worker1 busy B 0-4 then D 4-8. Worker2 can do A and C sequentially before E. Need A finish <=4? D start at4 requires A finish <=4. A duration3, start <=1. C duration2. E duration3 must finish <=8. If worker2: A 0-3, C 3-5, E 5-8. Then E finishes 8, F starts 8. Check power:\n0-3: B power1 + A power2 =3 OK.\n3-4: B1 + C2 =3 OK.\n4-5: D2 + C2 =4 >3. Not OK. Need adjust.\n\nCould put C before A? C 0-2, A 2-5 but A must finish <=4 for D start4, no. A 1-4, C? Need C before E. Worker2 maybe A 1-4, C 4-6, E 6-9 too late for F at8. Need E finish <=8, so E start <=5. C must finish <=5. A finish <=4. With one worker2, A 1-4, C 4-6 impossible E start6 finish9. Could C before A: C 0-2, A 2-5 not finish <=4. C 1-3, A? A 0-3? Need A finish <=4. Let's list worker2 schedule for A,C,E with E after A,C, E finish <=8, A finish <=4. Total A+C+E=8. Worker2 available 0-8 length8, so must be continuously busy 0-8. E must occupy last 3: 5-8. Then A+C occupy 0-5 total5. A duration3, C2. Need A finish <=4. Possibilities:\nA 0-3, C 3-5. Then E 5-8. Power with worker1 B 0-4, D 4-8:\n0-3: B1+A2=3 OK.\n3-4: B1+C2=3 OK.\n4-5: D2+C2=4 >3. Not OK.\nA 2-5? A finish5 >4 no.\nC 0-2, A 2-5 no.\nC 0-2, A? A 2-5 no.\nA 1-4, C 4-6, E 6-9 no.\nA 0-3, C? C 3-5 as above. Only feasible worker2 schedule for T=11? Maybe A 0-3, C 3-5, E 5-8. Power conflict 4-5 D+C=4. Could swap worker assignments? Worker1 B 0-4, D 4-8, F 8-11 fixed if T=11? B-D-F chain length 11, yes B start0, D start4, F start8. Worker1 occupied 0-11 continuously. Worker2 must do A,C,E 0-8 continuously as above. Conflict at 4-5 unavoidable? Let's check if A 0-3, C 3-5, E 5-8. At 4-5 D (2) + C (2) =4. If C 0-2, A 2-5 impossible A finish <=4. If A 1-4, C 4-6, E 6-9 impossible. If C 1-3, A 3-6 no. If A 0-3, C 3-5 only. So T=11 infeasible due power at 4-5. But maybe B-D-F chain not necessarily B start0? For makespan 11, B-D-F length 11, so B must start0, D start4, F start8 exactly. Yes.\n\nThus T>=12. Need find schedule with makespan 12. Need construct feasible. Need minimize maybe 12. Need verify feasible. Let's find schedule.\n\nWe need schedule all by 12. Lower bound 11 infeasible, so if feasible 12 optimal. Need produce start times.\n\nLet's search manually. Jobs:\nA 3 p2\nB 4 p1\nC 2 p2\nD 4 p2 pred A,B\nE 3 p1 pred A,C\nF 3 p2 pred D,E\n\nNeed 2 workers, power cap3. Total work 19, makespan 12 => total idle worker time = 24-19=5. Power total31, capacity 36 slack5. Need schedule.\n\nWe can try construct. Since B-D-F chain length 11, can start B at 0 or 1? For T=12, B-D-F can start B at 0 finish4, D 4-8, F 8-11 (finish 11) leaving 1 slack. Or B 1-5, D5-9, F9-12. Need fit A,C,E around.\n\nLet's attempt schedule with B 0-4, D 4-8, F 8-11 on worker1. Worker2 needs A,C,E total8, can fit in 0-12 with idle. Need E after A,C and before F start8 (E finish <=8). Need A finish <=4 for D start4. Need power constraints.\n\nWorker2 schedule A,C,E with E finish <=8, A finish <=4. Total 8. We can have idle. Need avoid power conflicts with worker1:\nWorker1: B 0-4 p1, D 4-8 p2, F 8-11 p2.\nPower capacity 3. During B (0-4), worker2 can run at most p2 (since B p1). During D (4-8), worker2 can run at most p1 (since D p2). During F (8-11), worker2 can run at most p1 (since F p2). After 11 no worker1, worker2 can run p3 but all jobs done maybe.\n\nA p2, C p2, E p1.\nDuring 0-4, worker2 can run A or C (p2) but not both. During 4-8, worker2 can run only E (p1) because D p2, cannot run A/C p2. During 8-11, worker2 can run E p1 maybe.\n\nNeed A finish <=4. So A must be on worker2 during 0-4 (or maybe worker1? Worker1 B 0-4, cannot). A duration3 p2. It can run 0-3 or 1-4. During 0-4, B p1 + A p2 =3 OK. C p2 cannot run during B. C must run either before A? If C 0-2 then A 2-5 not finish <=4. Or after A 3-5, but during 4-5 D p2 + C p2 =4 conflict. Could run C after 8? But E pred C, E must finish <=8 for F start8. If C after 8, E after C >8, F delayed. So C must finish before E start <=5? Actually E duration3, F start8, so E must finish <=8, start <=5. C must finish before E start. C duration2. Need C finish <=5. During 4-5 D p2, C p2 conflict. Could C run 0-2 and A 2-5? A finish5 >4, D start4 impossible. Could A run 1-4, C? C 4-6 conflict. Could C run 0-2, A 2-5 no. Could C run 2-4? A 0-3, C 3-5 conflict at 4-5. Maybe C run 0-2, A 2-5 but D start? D pred A,B, A finish5, D start5, then F start9, finish12. That might work for T=12! Let's explore.\n\nIf B 0-4, D start5 (after A finish5), D 5-9, F 9-12. Worker1: B 0-4, idle 4-5, D 5-9, F 9-12. Worker2: C 0-2, A 2-5, E? E pred A,C, duration3. Need E finish before F start9, so E can start5? But worker2 A ends5, E 5-8. Then F start9. Check power:\n0-2: B p1 + C p2 =3 OK.\n2-4: B p1 + A p2 =3 OK.\n4-5: worker1 idle, A p2 OK.\n5-8: D p2 + E p1 =3 OK.\n8-9: D p2 + idle? E ends8, OK.\n9-12: F p2 alone OK.\nThis is feasible! Makespan 12. Start times: B=0, C=0, A=2, E=5, D=5, F=9. Check D pred A,B: A finishes5, B finishes4, D starts5 OK. E pred A,C: A finishes5, C finishes2, E starts5 OK. F pred D,E: D finishes9, E finishes8, F starts9 OK. Workers: worker1 B 0-4, D 5-9, F 9-12. worker2 C 0-2, A 2-5, E 5-8. Power:\n0-2 B1+C2=3\n2-4 B1+A2=3\n4-5 A2 (worker1 idle) =2\n5-8 D2+E1=3\n8-9 D2 =2\n9-12 F2 =2. Feasible. Makespan 12.\n\nNeed ensure no better than 12. We argued 11 infeasible. Need final answer JSON with makespan 12 and start_times mapping A-F. Need maybe any optimal schedule. Our schedule start_times: A=2, B=0, C=0, D=5, E=5, F=9. Check D start 5, E start 5 both? Wait D and E both start at 5. But there are 2 workers. Worker1 D 5-9, worker2 E 5-8. That's okay. But D pred A,B: A finishes at 5 exactly, B finishes4. E pred A,C: A finishes5, C finishes2. Both start at 5. At time 5, A finishes, worker2 becomes free for E; worker1 was idle 4-5 then D starts. So two jobs start at 5 on different workers. Power D2+E1=3. OK.\n\nNeed final answer exactly JSON object with keys makespan and start_times. Could include only JSON. Need ensure start_times map each A through F to integer start time. Use double quotes. Final.\n\nBut before final, let's double-check if makespan 11 truly infeasible. We need be confident. Let's formalize maybe there is alternative with B-D-F not exactly B start0? For T=11, chain B(4)+D(4)+F(3)=11. Since B no pred, D pred B, F pred D. To finish by 11, B must start at 0, D at 4, F at 8. Yes because B duration4, D duration4, F duration3. If B starts >0, finish >4, D start >4, F start >8, finish >11. So fixed. Worker1 occupied B 0-4, D 4-8, F 8-11. Worker2 must process A,C,E. A must finish by 4 for D start4. C must finish before E. E must finish by 8 for F start8. Total A+C+E=8. Worker2 has 8 time units from 0 to8. It must be continuously busy 0-8 (no idle) because total duration 8 and must all finish by8. Also A must finish by4. Let's enumerate possible orderings on worker2 respecting E after A,C. Since only one worker2, A and C sequential before E. Total before E =5. E must be last 3 units 5-8 (if no idle). So A+C occupy 0-5. A duration3, C duration2. A must finish <=4. Possibilities for A start:\n- A 0-3, C 3-5. Then at 4-5, worker1 D p2 + C p2 =4 >3. Infeasible.\n- C 0-2, A 2-5. A finishes5 >4, D cannot start4. Infeasible.\n- A 1-4, C 4-6, E 6-9 >8. Infeasible.\n- C 1-3, A 3-6 >4. Infeasible.\n- A 0-3, C? C 3-5 only. If C 0-2, A 2-5 no. If A 1-4, C 4-6 no. So only A0-3 C3-5 E5-8, conflict. Thus 11 infeasible. Good.\n\nCould there be schedule with T=11 where worker1 not B-D-F chain? Since B-D-F chain length 11, if T=11, B-D-F must occupy one worker continuously 0-11. Yes.\n\nThus optimal 12.\n\nNeed final JSON. Ensure no extra text. Use start_times order maybe A,B,C,D,E,F. JSON:\n{\"makespan\":12,\"start_times\":{\"A\":2,\"B\":0,\"C\":0,\"D\":5,\"E\":5,\"F\":9}}\nCheck if start_times must map each A through F. Yes.\n\nLet's final."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794893184.6662986,
+    "wall_finished_unix": 1794893228.4757776,
+    "response_s": 43.8094075580002,
+    "first_output_delta_s": 0.5936048819994539,
+    "first_content_delta_s": 43.67883792399971,
+    "first_reasoning_delta_s": 0.5936048819994539,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 43.801404826999715,
+    "output_chunk_count": 782,
+    "completion_tokens": 3672,
+    "completion_tokens_per_response_second": 83.81761372003402,
+    "generation_span_normalized_tps": 84.96151168707642,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.11398489300063375,
+    "usage": {
+      "prompt_tokens": 114543,
+      "total_tokens": 118215,
+      "completion_tokens": 3672,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3632
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 4.618867924528302,
+        "draft_acceptance_rate": 0.24125786163522012,
+        "acceptance_histogram": [
+          157,
+          128,
+          121,
+          85,
+          71,
+          51,
+          35,
+          27,
+          30,
+          22,
+          14,
+          6,
+          8,
+          10,
+          6,
+          24
+        ],
+        "num_spec_steps": 795,
+        "num_accepted_draft_tokens": 2877,
+        "num_draft_tokens": 11925,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 11925
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 4.618867924528302,
+      "draft_acceptance_rate": 0.24125786163522012,
+      "acceptance_histogram": [
+        157,
+        128,
+        121,
+        85,
+        71,
+        51,
+        35,
+        27,
+        30,
+        22,
+        14,
+        6,
+        8,
+        10,
+        6,
+        24
+      ],
+      "num_spec_steps": 795,
+      "num_accepted_draft_tokens": 2877,
+      "num_draft_tokens": 11925,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 11925
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 34,
+    "retokenized_reasoning_tokens": 3632,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
