@@ -1,5 +1,7 @@
 # Independent final evidence review procedure
 
+Latest user steering supersedes the grading portions of this historical plan: answer grades are annotations, not speed/deployment gates, and further agentic measurement/oracle replay was explicitly skipped in favor of the72GB handoff. The completed `028-RUNTIME-REVIEW.json` therefore reviews source, protocol/features, strict dual capacity and memory only. The old heldout answer outcomes remain archived unchanged; no optimization-induced answer degradation is inferred. The optional long schema repetition was skipped.
+
 This is a CPU-only plan for reviewing the selected deployment after its evidence is archived. It makes no runtime pass claim. Do not submit prompts, reset caches, query GPU state, restart a server or inspect unseen heldout answers to tune a configuration. Root owns all live actions. Review the original attempts and any explicitly labeled repetitions; never replace a failure with a later retry.
 
 Completed source checkpoint: `028-INPUTS-REVIEW.json` independently verifies and materializes all319 exact input files, all six runtime source-manifest closures, and equality of028 command/environment to archived026. Runtime evidence remains separate. Temporary materialization roots were discarded; original input archives remain unchanged. The first local audit helper used the wrong base for the nested context source lock; correcting it to that lock's package root made the full audit pass without changing any production bytes.
