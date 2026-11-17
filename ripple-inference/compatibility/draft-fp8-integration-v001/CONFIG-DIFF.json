@@ -1,0 +1,25 @@
+{
+  "baseline_path": "outputs\\vllm-ripple\\ripple-inference\\configs\\candidate-vllm-draft-fp8-matrix-016.json",
+  "baseline_sha256": "49a1f5cb708384b054c6ecd8bb050466b801102966f67e4ed957490617332e6e",
+  "candidate_sha256": "22c42d92ae5b8a52c6f6c8ab37a9c96c9a23fbb07acdf73ffb2b564e8e2709cb",
+  "serving_arguments_identical": true,
+  "command_prefix_changes_only": [
+    "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+    "/workspace/ripple-opt/plugins/draft-fp8-kv-v001/launch.py",
+    "--reports-dir",
+    "/workspace/ripple-opt/runs/candidate-vllm-draft-fp8-projection-001/projection-gate",
+    "--"
+  ],
+  "environment_changes": {
+    "VLLM_CACHE_ROOT": {
+      "before": "/workspace/ripple-opt/cold-serving-check-001/vllm",
+      "after": "/workspace/ripple-opt/candidate-cache/draft-fp8-kv-v001/vllm"
+    },
+    "TORCHINDUCTOR_CACHE_DIR": {
+      "before": "/workspace/ripple-opt/cold-serving-check-001/inductor-initial",
+      "after": "/workspace/ripple-opt/candidate-cache/draft-fp8-kv-v001/inductor"
+    }
+  },
+  "unmodified_memory_ceiling_bytes": 70000000000,
+  "status": "CPU_CONFIG_DIFF_ONLY_NOT_DEPLOYED"
+}
