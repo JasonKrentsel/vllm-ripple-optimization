@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer only Python source defining invoice; no imports, attributes, decorators, top-level executable code. Need implement invoice(lines, region, member) from repository export. Need infer region object? The prompt says \"region\" likely a dict? It says \"region.free\", \"region.base\", \"region.unit\" in description. But also \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" Wait \"no attributes\" maybe means no attribute access? Hmm. They say \"Loops including while, indexing, comprehensions and safe builtins are allowed. Do not mutate inputs.\" They mention region.free etc. But \"no imports, attributes, decorators\" likely means don't use imports, don't define attributes? Actually \"no imports, attributes, decorators, or top-level executable code\" might mean the source should not contain import statements, attribute definitions (like class attributes?), decorators, or top-level executable code. But we need access region fields. Could use indexing if region is dict. The export has shipping/north.json etc. The function signature invoice(lines, region, member). region likely passed as dict with keys base, unit, free? Or maybe region is a string? The description says \"region.free\", \"region.base\", \"region.unit\". But \"no attributes\" might forbid dot access? Let's parse carefully.\n\nThe task: \"Independent repository/export 779771144077. Implement invoice(lines, region, member) from this repository export. Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code. Loops including while, indexing, comprehensions and safe builtins are allowed. Do not mutate inputs. lines is a list of [sku,quantity] with nonnegative integer quantities; duplicates combine naturally. Inputs use only SKU00 through SKU11 and regions north,south,west. Other catalog files belong to the wider repository. Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below. subtotal=sum(price*quantity), weight=sum(weight*quantity). Members receive discount=floor(subtotal*member_percent/100), others0. shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight. Return exactly a dict with subtotal,discount,shipping,total where total=subtotal-discount+shipping, all integers.\nBEGIN EXPORT ...\"\n\nWe need write invoice function. It must use catalog prices/weights for SKU00..SKU11. The export includes many AUX files but only SKU00..SKU11 are relevant. We need extract prices and weights for SKU00 through SKU11 from the export. Let's find them.\n\nFrom export:\nSKU00: {\"sku\":\"SKU00\",\"price\":800,\"weight\":3}\nSKU01: {\"sku\":\"SKU01\",\"price\":779,\"weight\":4}\nSKU02: {\"sku\":\"SKU02\",\"price\":827,\"weight\":7}\nSKU03: {\"sku\":\"SKU03\",\"price\":216,\"weight\":1}\nSKU04: {\"sku\":\"SKU04\",\"price\":431,\"weight\":3}\nSKU05: {\"sku\":\"SKU05\",\"price\":813,\"weight\":7}\nSKU06: {\"sku\":\"SKU06\",\"price\":395,\"weight\":4}\nSKU07: {\"sku\":\"SKU07\",\"price\":256,\"weight\":2}\nSKU08: {\"sku\":\"SKU08\",\"price\":760,\"weight\":4}\nSKU09: {\"sku\":\"SKU09\",\"price\":151,\"weight\":2}\nSKU10: {\"sku\":\"SKU10\",\"price\":395,\"weight\":2}\nSKU11: {\"sku\":\"SKU11\",\"price\":566,\"weight\":7}\n\nCheck SKU10: {\"sku\":\"SKU10\",\"price\":395,\"weight\":2} yes.\nSKU11: {\"sku\":\"SKU11\",\"price\":566,\"weight\":7} yes.\n\nShipping regions:\nnorth: base 26, unit 4, free 3641\nsouth: base 74, unit 2, free 2292\nwest: base 43, unit 5, free 4165\n\nmember_percent: 15\n\nWe need implement invoice(lines, region, member). region likely is a dict with keys \"base\", \"unit\", \"free\"? Or maybe region is a string like \"north\"? The description says \"region.free\", \"region.base\", \"region.unit\". But \"no attributes\" might mean we cannot use dot notation? Actually \"no imports, attributes, decorators\" could mean no import statements, no attribute access (like obj.attr), no decorators. But then how to access region? Maybe region is passed as a dict, and we use indexing region[\"free\"] etc. The prompt says \"region.free\" in description, but that might be conceptual. The instruction \"no imports, attributes, decorators\" likely means the code should not contain import statements, attribute definitions (like class attributes), decorators, or top-level executable code. It doesn't necessarily forbid attribute access? But \"attributes\" might mean attribute access? Let's read: \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" This is typical for these tasks: they want a function definition only, no imports, no class attributes, no decorators, no top-level code. It doesn't forbid using dot notation on objects. However, to be safe, we can use indexing if region is a dict. But what is region? The function signature is invoice(lines, region, member). The description says \"region.free\", \"region.base\", \"region.unit\". That suggests region is an object with attributes. But the export has shipping/north.json etc. The test harness might pass region as a dict? Or as a string? Let's think.\n\nIn similar tasks, they often pass region as a string like \"north\", and the function must look up shipping parameters from a predefined dict. But here the export includes shipping files. The function might be expected to have the shipping data hardcoded? The prompt says \"Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below.\" So we need to incorporate those values into the function. Since we can't import, we must hardcode the data. The function signature includes region, so region is probably a string indicating which region. Or it could be a dict with the parameters. The description says \"region.free\", \"region.base\", \"region.unit\". That implies region is an object with those attributes. But if we hardcode, we could just use region as a string and map to parameters. However, the instruction \"no attributes\" might mean we cannot use dot notation. So we should use indexing if region is a dict, or if region is a string, we can use a dict mapping.\n\nLet's examine the wording: \"Implement invoice(lines, region, member) from this repository export.\" The parameters are lines, region, member. The description: \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" This uses dot notation. But the instruction says \"no imports, attributes, decorators\". That might mean we cannot define attributes (like class attributes) or use attribute access? Actually \"attributes\" in Python usually refers to object attributes. If they say \"no attributes\", they might mean don't use attribute access (dot notation). But then how to access region.free? Maybe region is a dict, and we use region[\"free\"]. The description might be using dot notation conceptually, but the actual implementation should use indexing. The instruction \"Loops including while, indexing, comprehensions and safe builtins are allowed.\" explicitly mentions indexing is allowed. So likely region is a dict, and we should use indexing. Also \"no attributes\" might mean no attribute access (dot). So we should use region[\"free\"], region[\"base\"], region[\"unit\"].\n\nWhat about member? member is probably a boolean indicating if the customer is a member. The description: \"Members receive discount=floor(subtotal*member_percent/100), others0.\" So member is likely a boolean (True/False). We can use if member: discount = ... else 0.\n\nWe need to compute subtotal and weight by iterating over lines. lines is a list of [sku, quantity]. We need to look up price and weight for each sku. We can hardcode a dict mapping SKU to (price, weight). Since only SKU00..SKU11 are used, we can create a dict inside the function or at module level? The instruction says \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" So we can define the function and inside it define the data. Or we can define a global dict? But \"no top-level executable code\" might mean we cannot have top-level statements other than the function definition. So we should put everything inside the function. That's fine.\n\nWe need to handle duplicates: \"duplicates combine naturally.\" That means if the same SKU appears multiple times, we just sum price*quantity for each occurrence. So we can just iterate over lines and accumulate.\n\nWe need to compute discount: floor(subtotal * member_percent / 100). member_percent is 15. So discount = (subtotal * 15) // 100 if member else 0. Note: floor division for positive numbers is same as integer division. Since subtotal is nonnegative, // is fine.\n\nShipping: if weight == 0 or (subtotal - discount) >= region[\"free\"]: shipping = 0 else: shipping = region[\"base\"] + region[\"unit\"] * weight.\n\nTotal = subtotal - discount + shipping.\n\nReturn dict with keys \"subtotal\", \"discount\", \"shipping\", \"total\".\n\nWe need to ensure all integers.\n\nLet's write the function.\n\nWe need to map SKU to price and weight. Let's list them:\n\nSKU00: 800, 3\nSKU01: 779, 4\nSKU02: 827, 7\nSKU03: 216, 1\nSKU04: 431, 3\nSKU05: 813, 7\nSKU06: 395, 4\nSKU07: 256, 2\nSKU08: 760, 4\nSKU09: 151, 2\nSKU10: 395, 2\nSKU11: 566, 7\n\nCheck SKU10: price 395, weight 2. Yes.\nSKU11: price 566, weight 7. Yes.\n\nWe can create a dict inside the function:\n\ncatalog = {\n    \"SKU00\": (800, 3),\n    \"SKU01\": (779, 4),\n    \"SKU02\": (827, 7),\n    \"SKU03\": (216, 1),\n    \"SKU04\": (431, 3),\n    \"SKU05\": (813, 7),\n    \"SKU06\": (395, 4),\n    \"SKU07\": (256, 2),\n    \"SKU08\": (760, 4),\n    \"SKU09\": (151, 2),\n    \"SKU10\": (395, 2),\n    \"SKU11\": (566, 7),\n}\n\nThen iterate over lines:\n\nsubtotal = 0\nweight = 0\nfor sku, qty in lines:\n    price, w = catalog[sku]\n    subtotal += price * qty\n    weight += w * qty\n\nThen discount = (subtotal * 15) // 100 if member else 0\n\nThen shipping:\nif weight == 0 or (subtotal - discount) >= region[\"free\"]:\n    shipping = 0\nelse:\n    shipping = region[\"base\"] + region[\"unit\"] * weight\n\ntotal = subtotal - discount + shipping\n\nreturn {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": shipping, \"total\": total}\n\nWe need to ensure region is a dict. If region is a string, we might need to map it. But the description says \"region.free\", \"region.base\", \"region.unit\". If region is a string, we could have a dict mapping region names to parameters. But the function signature has region as a parameter. The test harness might pass a dict. Let's consider: The export has shipping/north.json etc. The function might be called with region as a string like \"north\", and we need to look up the parameters. But the description says \"region.free\", which implies region is an object. However, in many such tasks, the region is passed as a string, and the function must use a global dict of shipping parameters. But the instruction says \"no top-level executable code\", so we can't define a global dict. We could define it inside the function. But then we need to map region string to parameters. Let's read the prompt carefully: \"Implement invoice(lines, region, member) from this repository export.\" It doesn't specify the type of region. The description: \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" This uses dot notation, suggesting region is an object with attributes. But the instruction \"no attributes\" might mean we cannot use dot notation. So maybe region is a dict, and we use region[\"free\"]. That would be consistent with \"indexing is allowed\". So I'll assume region is a dict with keys \"base\", \"unit\", \"free\". If it's a string, we could handle both: if isinstance(region, str): use a mapping. But we don't know. To be safe, we can write code that works if region is a dict. If region is a string, we can map it. But the instruction says \"no attributes\", so we shouldn't use dot notation. We can use indexing. If region is a string, we can't index it with \"free\". So we need to know.\n\nLet's look at the export: shipping/north.json contains {\"region\":\"north\",\"base\":26,\"unit\":4,\"free\":3641}. So the region data is a dict with keys region, base, unit, free. The function parameter is named region. It might be that the test harness passes the entire dict from the JSON file? Or it passes just the region name? The description says \"region.free\", which suggests the region object has a free attribute. In Python, if you load JSON, you get a dict. So region would be a dict. Then region[\"free\"] is correct. The dot notation in the description is just pseudocode. So I'll use region[\"free\"], region[\"base\"], region[\"unit\"].\n\nWhat about member? It's likely a boolean. We can use if member:.\n\nWe need to ensure no imports, no attributes (dot notation), no decorators, no top-level executable code. So the code should be just the function definition. Inside, we can have local variables, loops, etc.\n\nLet's write the function.\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (800, 3),\n        \"SKU01\": (779, 4),\n        \"SKU02\": (827, 7),\n        \"SKU03\": (216, 1),\n        \"SKU04\": (431, 3),\n        \"SKU05\": (813, 7),\n        \"SKU06\": (395, 4),\n        \"SKU07\": (256, 2),\n        \"SKU08\": (760, 4),\n        \"SKU09\": (151, 2),\n        \"SKU10\": (395, 2),\n        \"SKU11\": (566, 7),\n    }\n    subtotal = 0\n    weight = 0\n    for sku, qty in lines:\n        price, w = catalog[sku]\n        subtotal += price * qty\n        weight += w * qty\n    if member:\n        discount = (subtotal * 15) // 100\n    else:\n        discount = 0\n    if weight == 0 or (subtotal - discount) >= region[\"free\"]:\n        shipping = 0\n    else:\n        shipping = region[\"base\"] + region[\"unit\"] * weight\n    total = subtotal - discount + shipping\n    return {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": shipping, \"total\": total}\n\nCheck if any SKU might not be in catalog? The prompt says \"Inputs use only SKU00 through SKU11\". So it's safe.\n\nWe should ensure no mutation of inputs. We don't mutate lines or region.\n\nWe need to return exactly a dict with those keys. The order doesn't matter.\n\nLet's double-check the prices and weights from the export.\n\nSKU00: price 800, weight 3. (from FILE catalog/SKU00.json)\nSKU01: price 779, weight 4. (SKU01.json)\nSKU02: price 827, weight 7. (SKU02.json)\nSKU03: price 216, weight 1. (SKU03.json)\nSKU04: price 431, weight 3. (SKU04.json)\nSKU05: price 813, weight 7. (SKU05.json)\nSKU06: price 395, weight 4. (SKU06.json)\nSKU07: price 256, weight 2. (SKU07.json)\nSKU08: price 760, weight 4. (SKU08.json)\nSKU09: price 151, weight 2. (SKU09.json)\nSKU10: price 395, weight 2. (SKU10.json)\nSKU11: price 566, weight 7. (SKU11.json)\n\nWait, check SKU10: In export, FILE catalog/SKU10.json {\"sku\":\"SKU10\",\"price\":395,\"weight\":2}. Yes.\nSKU11: FILE catalog/SKU11.json {\"sku\":\"SKU11\",\"price\":566,\"weight\":7}. Yes.\n\nCheck SKU09: {\"sku\":\"SKU09\",\"price\":151,\"weight\":2}. Yes.\n\nCheck SKU08: {\"sku\":\"SKU08\",\"price\":760,\"weight\":4}. Yes.\n\nCheck SKU07: {\"sku\":\"SKU07\",\"price\":256,\"weight\":2}. Yes.\n\nCheck SKU06: {\"sku\":\"SKU06\",\"price\":395,\"weight\":4}. Yes.\n\nCheck SKU05: {\"sku\":\"SKU05\",\"price\":813,\"weight\":7}. Yes.\n\nCheck SKU04: {\"sku\":\"SKU04\",\"price\":431,\"weight\":3}. Yes.\n\nCheck SKU03: {\"sku\":\"SKU03\",\"price\":216,\"weight\":1}. Yes.\n\nCheck SKU02: {\"sku\":\"SKU02\",\"price\":827,\"weight\":7}. Yes.\n\nCheck SKU01: {\"sku\":\"SKU01\",\"price\":779,\"weight\":4}. Yes.\n\nCheck SKU00: {\"sku\":\"SKU00\",\"price\":800,\"weight\":3}. Yes.\n\nShipping regions:\nnorth: base 26, unit 4, free 3641\nsouth: base 74, unit 2, free 2292\nwest: base 43, unit 5, free 4165\n\nmember_percent: 15\n\nAll good.\n\nNow, the instruction: \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" So we should output just the function definition. No extra text. The final answer should be the Python code.\n\nWe need to ensure we don't use any dot notation. We use region[\"free\"], etc. That's indexing, allowed.\n\nWe use // for floor division. That's fine.\n\nWe use a dict literal inside the function. That's fine.\n\nWe don't use any imports.\n\nWe don't define any attributes (like class attributes). We just define a function.\n\nWe don't use decorators.\n\nNo top-level executable code (just the function definition).\n\nSo the final answer is the code block.\n\nLet's write it cleanly.\n\ndef invoice"
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794900225.1504142,
+    "wall_finished_unix": 1794900285.3211088,
+    "response_s": 60.17056522797793,
+    "first_output_delta_s": 30.18634223297704,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 30.18634223297704,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 60.16769265802577,
+    "output_chunk_count": 611,
+    "completion_tokens": 4096,
+    "completion_tokens_per_response_second": 68.07315145671016,
+    "generation_span_normalized_tps": 136.58490834951587,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.05979670910164714,
+    "usage": {
+      "prompt_tokens": 65516,
+      "total_tokens": 69612,
+      "completion_tokens": 4096,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4093
+      }
+    },
+    "finish_reason": "length",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.726677577741407,
+        "draft_acceptance_rate": 0.3817785051827605,
+        "acceptance_histogram": [
+          62,
+          77,
+          80,
+          58,
+          57,
+          32,
+          44,
+          30,
+          15,
+          14,
+          13,
+          8,
+          10,
+          9,
+          5,
+          97
+        ],
+        "num_spec_steps": 611,
+        "num_accepted_draft_tokens": 3499,
+        "num_draft_tokens": 9165,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 9165
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.726677577741407,
+      "draft_acceptance_rate": 0.3817785051827605,
+      "acceptance_histogram": [
+        62,
+        77,
+        80,
+        58,
+        57,
+        32,
+        44,
+        30,
+        15,
+        14,
+        13,
+        8,
+        10,
+        9,
+        5,
+        97
+      ],
+      "num_spec_steps": 611,
+      "num_accepted_draft_tokens": 3499,
+      "num_draft_tokens": 9165,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 9165
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 4093,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
