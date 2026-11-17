@@ -1,0 +1,2306 @@
+{
+  "runs": [
+    {
+      "root": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015",
+      "stage": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1",
+      "concurrency": 1,
+      "status": "archived",
+      "issues": [],
+      "categories": {
+        "coding": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "all_tasks_pass": true,
+          "configured_concurrency": 1,
+          "memory_gate_pass": true,
+          "primary_phase": "post_first_burst",
+          "primary_observed_span_output_tps": 116.21562902396296,
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 116.21562902396296,
+          "primary_overlap_gate_pass": true,
+          "phases": {
+            "post_first_burst": {
+              "phase": "post_first_burst",
+              "available": true,
+              "total_turns": 16,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 16,
+              "measured_turns": 16,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 2,
+              "observed_tokens": 2781,
+              "active_interval_union_s": 23.92965579032898,
+              "aggregate_active_output_tps": 116.21562902396296,
+              "complete_coverage_aggregate_active_output_tps": 116.21562902396296,
+              "sum_turn_generation_s": 23.929655968328007,
+              "pooled_per_turn_output_tps": 116.21562815950136,
+              "generation_envelope_s": 28.077478408813477,
+              "observed_tokens_per_generation_envelope_second": 99.04735601638103,
+              "actual_all_turn_completion_tokens": 2921,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 1,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            },
+            "reasoning_inner": {
+              "phase": "reasoning_inner",
+              "available": true,
+              "total_turns": 16,
+              "turns_without_this_phase": 2,
+              "expected_phase_turns": 14,
+              "measured_turns": 5,
+              "unmeasured_turns": [
+                {
+                  "task_id": "code_window_sums",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_window_sums",
+                  "repetition": 0,
+                  "turn": 3,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_ledger",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_ledger",
+                  "repetition": 0,
+                  "turn": 2,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_lru",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_lru",
+                  "repetition": 0,
+                  "turn": 3,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_event_reconcile",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_event_reconcile",
+                  "repetition": 0,
+                  "turn": 2,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_event_reconcile",
+                  "repetition": 0,
+                  "turn": 3,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                }
+              ],
+              "complete_expected_turn_interval_coverage": false,
+              "fixed512_window_turns": 1,
+              "observed_tokens": 1682,
+              "active_interval_union_s": 15.313640356063843,
+              "aggregate_active_output_tps": 109.83671817354437,
+              "complete_coverage_aggregate_active_output_tps": null,
+              "sum_turn_generation_s": 15.313640302047133,
+              "pooled_per_turn_output_tps": 109.83671856097793,
+              "generation_envelope_s": 24.874040842056274,
+              "observed_tokens_per_generation_envelope_second": 67.62069784641204,
+              "actual_all_turn_completion_tokens": 2921,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 1,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            }
+          },
+          "task_wall_envelope_s": 28.363707304000854,
+          "actual_completion_tokens_per_task_wall_envelope_second": 102.98371678613314,
+          "tool_execution_count": 12,
+          "tools_with_duration": 12,
+          "sum_tool_execution_s": 0.12674355506896973,
+          "tool_execution_union_s": 0.12674355506896973,
+          "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+          "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+          "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible.",
+          "offline_verified_category_qualified": true
+        },
+        "general": {
+          "task_count": 4,
+          "task_pass_count": 2,
+          "all_tasks_pass": false,
+          "configured_concurrency": 1,
+          "memory_gate_pass": true,
+          "primary_phase": "post_first_burst",
+          "primary_observed_span_output_tps": 104.14339123518789,
+          "primary_speed_ranking_eligible": false,
+          "primary_qualified_output_tps": null,
+          "primary_overlap_gate_pass": true,
+          "phases": {
+            "post_first_burst": {
+              "phase": "post_first_burst",
+              "available": true,
+              "total_turns": 4,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 4,
+              "measured_turns": 4,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 0,
+              "observed_tokens": 63,
+              "active_interval_union_s": 0.6049351692199707,
+              "aggregate_active_output_tps": 104.14339123518789,
+              "complete_coverage_aggregate_active_output_tps": 104.14339123518789,
+              "sum_turn_generation_s": 0.6049352751579136,
+              "pooled_per_turn_output_tps": 104.14337299730843,
+              "generation_envelope_s": 1.0354812145233154,
+              "observed_tokens_per_generation_envelope_second": 60.8412775783693,
+              "actual_all_turn_completion_tokens": 67,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 1,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            },
+            "reasoning_inner": {
+              "phase": "reasoning_inner",
+              "available": false,
+              "total_turns": 4,
+              "turns_without_this_phase": 4,
+              "expected_phase_turns": 0,
+              "measured_turns": 0,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": false,
+              "fixed512_window_turns": 0,
+              "observed_tokens": 0,
+              "active_interval_union_s": 0.0,
+              "aggregate_active_output_tps": null,
+              "complete_coverage_aggregate_active_output_tps": null,
+              "sum_turn_generation_s": 0,
+              "pooled_per_turn_output_tps": null,
+              "generation_envelope_s": null,
+              "observed_tokens_per_generation_envelope_second": null,
+              "actual_all_turn_completion_tokens": 67,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 0,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            }
+          },
+          "task_wall_envelope_s": 1.212183952331543,
+          "actual_completion_tokens_per_task_wall_envelope_second": 55.27213907685433,
+          "tool_execution_count": 0,
+          "tools_with_duration": 0,
+          "sum_tool_execution_s": 0,
+          "tool_execution_union_s": 0.0,
+          "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+          "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+          "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible.",
+          "offline_verified_category_qualified": false
+        },
+        "reasoning": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "all_tasks_pass": true,
+          "configured_concurrency": 1,
+          "memory_gate_pass": true,
+          "primary_phase": "reasoning_inner",
+          "primary_observed_span_output_tps": 113.72305219847551,
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 113.72305219847551,
+          "primary_overlap_gate_pass": true,
+          "phases": {
+            "post_first_burst": {
+              "phase": "post_first_burst",
+              "available": true,
+              "total_turns": 4,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 4,
+              "measured_turns": 4,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 4,
+              "observed_tokens": 7015,
+              "active_interval_union_s": 60.34937024116516,
+              "aggregate_active_output_tps": 116.23982109452021,
+              "complete_coverage_aggregate_active_output_tps": 116.23982109452021,
+              "sum_turn_generation_s": 60.3493700211402,
+              "pooled_per_turn_output_tps": 116.23982151831356,
+              "generation_envelope_s": 60.91812515258789,
+              "observed_tokens_per_generation_envelope_second": 115.15456167485142,
+              "actual_all_turn_completion_tokens": 7047,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 1,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            },
+            "reasoning_inner": {
+              "phase": "reasoning_inner",
+              "available": true,
+              "total_turns": 4,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 4,
+              "measured_turns": 4,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 3,
+              "observed_tokens": 6214,
+              "active_interval_union_s": 54.64151620864868,
+              "aggregate_active_output_tps": 113.72305219847551,
+              "complete_coverage_aggregate_active_output_tps": 113.72305219847551,
+              "sum_turn_generation_s": 54.64151627593674,
+              "pooled_per_turn_output_tps": 113.72305205843176,
+              "generation_envelope_s": 60.244590044021606,
+              "observed_tokens_per_generation_envelope_second": 103.14619114279537,
+              "actual_all_turn_completion_tokens": 7047,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 1,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            }
+          },
+          "task_wall_envelope_s": 61.07447957992554,
+          "actual_completion_tokens_per_task_wall_envelope_second": 115.3837093409514,
+          "tool_execution_count": 0,
+          "tools_with_duration": 0,
+          "sum_tool_execution_s": 0,
+          "tool_execution_union_s": 0.0,
+          "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+          "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+          "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible.",
+          "offline_verified_category_qualified": true
+        }
+      },
+      "tasks": [
+        {
+          "id": "general_latest_status",
+          "category": "general",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "0ac91e4d1e9d44172a0a9dead470b142e1b70b4b2f5087d62d79456ca1c7bdea",
+              "completion_tokens": 10,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "dacb60dbf5ed9a4a05134e56dbc35d67bb60f3465c659e395f43790f0bd252d7",
+          "final_tests_pass": null,
+          "task_result_sha256": "c8c4fa14c671d6cac378c3ff8e4da0a47ee87eb7422e6c0c8a250128cbbe63f6"
+        },
+        {
+          "id": "general_field_projection",
+          "category": "general",
+          "pass": false,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "d5076b6a2f7db0a1fbba0f4c3381ed26b985db86f0962a5d19172268d8945efb",
+              "completion_tokens": 9,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "dbf40ef2b7ef4fc0f4106ac5bc918208b4ae59a34ec3455259b45d437c9bf6bb",
+          "final_tests_pass": null,
+          "task_result_sha256": "8c005237a864cb2b0a9a799956775522b223927a120c33720107ca09c86f2d97"
+        },
+        {
+          "id": "general_time_order",
+          "category": "general",
+          "pass": false,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "c6c95d4dd2fdf565458814157087f238b9f79bbf871c9388d6a819a606093a9a",
+              "completion_tokens": 42,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "f4139ebd8be8b7e0c1f46f7c5bcce987ebfae63003793c06b83d5fb9e4082248",
+          "final_tests_pass": null,
+          "task_result_sha256": "0ffccc7e8f901e4e77b9e290cd86575dc52a84e432d9d2adac70608e83fa1182"
+        },
+        {
+          "id": "general_instruction_precision",
+          "category": "general",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "1353f140156e03e7d9c9be59dcc212ac3c665c076a8d300f1f238c3cbb44bd06",
+              "completion_tokens": 6,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "1d6b25d6542c5c00cd22bd2684ce3915f325fab411c1ad813ae832889eabadb7",
+          "final_tests_pass": null,
+          "task_result_sha256": "4a2001e57d770bd5fd4f0a8c5f124eab146b8c0c1312463ad5b9d631989fb4b3"
+        },
+        {
+          "id": "reasoning_assignment",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "f6a486f22e04cf63fb568d568e5a01a9f2e3e4daf6ba012e685fd853f87a57a0",
+              "completion_tokens": 2826,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "001b66efc7eb3e9bee34c1c833184ac6bf24c2e243820ed024a619fc43af7827",
+          "final_tests_pass": null,
+          "task_result_sha256": "3952f4d78e30ae3704a33465aef68a820160f3c00c6bd98a60dfd523b36cbd0c"
+        },
+        {
+          "id": "reasoning_grid",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "4b910fb0cb8becb2dcb258ac44f5d168a9f6f46cfa761a6a043b6a461112217c",
+              "completion_tokens": 2182,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "b0c78de8d42c9a6577619f36030e24640d6bc3232b4e83656f9f978515055fcb",
+          "final_tests_pass": null,
+          "task_result_sha256": "8e381c96674241ff29cfb249394bdf355934324f4fccce3f681baed0f5874f41"
+        },
+        {
+          "id": "reasoning_intervals",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "fd60612edfe8a469f73f671b7f05a9d6eba812d9e02c1b0fc5f8ae30b8d500cf",
+              "completion_tokens": 1470,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "a8a3dc8c99a924121addc090e1b7767b91d9b050ba4d64c095c2c7143a4a7f1f",
+          "final_tests_pass": null,
+          "task_result_sha256": "e6ae363b7d96687e8c22826f51506b3cbbc3c9b39d03d2d7b7e71c5d6d53a143"
+        },
+        {
+          "id": "reasoning_subset",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "ba684c3d56c5e7a12b7ba3568946dbf9fc20afad6eaca5359df2546f3e8befdd",
+              "completion_tokens": 569,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "081ce94d15ef18c7db7d876f395c47ab1b9cf0e8d9d51c158f2949554bdee249",
+          "final_tests_pass": null,
+          "task_result_sha256": "3df5da1a40ce2553a8d1d867218b0d26ba57b4df0a7d834d85dad96426c33605"
+        },
+        {
+          "id": "code_window_sums",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "aa16a97bc762eb9aaf82483430c23e4296013cb0ee10ceac25be98a1dbb15947",
+              "completion_tokens": 43,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "d9ea7fcce056b89c2a53965c80c0c9efc3582efcb200d629db71e9a470a7f9f7",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "7f67d4e65d26460ec2288205159505b5a73b64c6615be223f67118c0adec34c9",
+              "completion_tokens": 220,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "e8c5b8ebd6d870f55f00e127d5b8e5af1bc6f5d87b5829aeda0cb37ea5125ce5",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "af1b02aca90019b94738550e4ad86e79807ebb99420b5a510c179d66d99ab318",
+              "completion_tokens": 21,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "b042463d9b8c545a0e715cfd3729bbc83bb99387dba97fa11786d298aeec644e",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "982f194da524b43a281c41063f3fd51c8eef5964f80827ee70f378934a6a18bd",
+              "completion_tokens": 87,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "5e9522ec4679b45737ccaff612e1b879577948bf8a4f7d86b2ad5f22e8cd1528",
+          "final_tests_pass": true,
+          "task_result_sha256": "17448f64f06b84d5b419a49876076d73131e7bf6fe7cf2de2bd32ba831d9251f"
+        },
+        {
+          "id": "code_ledger",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "b47d04c00e09e3a3430f057f5c273046a67bbebf6a2557577d61c2dabd4dfc52",
+              "completion_tokens": 42,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "410a4dca27794be5f009c25c881bbbb602d2cc9bfc58d9512377ff05e2c78117",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "56918dc4731130b1ebab0b898d175d5fe634e88d1735cb0f12dca24fb482459c",
+              "completion_tokens": 569,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "9846a381d669c40d0154c7773f9e42c6f97ec496088ce1e0c4e5a199d99714b0",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "b0bf1b18e6f13abffb7c13064c6dd0bd7381c97682b87e00ed4018df2dbafd2b",
+              "completion_tokens": 31,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "f3b65ae2bb5617855ed9f01406f467a5397131295060533c70dcfe7ea8a949f8",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "810c8e750912dd489160a49bdd34d1394085e4a7ec7cef0d73629101b09e8841",
+              "completion_tokens": 120,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "773d0c0a6f55d33f402a9e8f0d3654cd118587f68ae2dace21f686e6d0f24e41",
+          "final_tests_pass": true,
+          "task_result_sha256": "3e3e33a6aa2f484bffde0c50bd048e95a80ebeab75153fba1b8d0cb4a1bcde69"
+        },
+        {
+          "id": "code_lru",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "a2cb71507a1fa5a1a0fb6a78c29a0bf683a4df3af659673c515839d57853edf4",
+              "completion_tokens": 42,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "909711b132c38d238f548baa175141b446cd7f0359c2a6799b4b789af7b5f1c0",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "4b9bfc5ae672e5ebde24e3267002b5f2921562a01b2b05cca7ef3b06bed64223",
+              "completion_tokens": 513,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "edfaee481cf1a3b69df1ab7ee6c6601b97f4232f299500d0cd9194b867035d70",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "a86c9726c8904f3455f90f9e75781bb8b4df28215dd0d89a4060588e6adb3296",
+              "completion_tokens": 21,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "1e3f5edbc7cb3879a20ab468fe7aaedac3abd826d5356e3083160d0db2d20c5c",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "58ec131fb9f3cf843307e652062227ad15702ae47330022c4959cc0bd1ebebba",
+              "completion_tokens": 79,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "f058c940f08bf824c88b4498f830598c6e9a20f006dd36efd000cc9fd46b0e13",
+          "final_tests_pass": true,
+          "task_result_sha256": "6996e69ef2fb359c11fb8856e4b5f1aee63d4ab9598d7c8443bc0ff64b4f18c2"
+        },
+        {
+          "id": "code_event_reconcile",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "2f62fe1d3da7216e931a41e25fe76c0e613c56a3969136b66c41604dbd186f1f",
+              "completion_tokens": 44,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "57d584714544f2772e55253efdc7c5795e769ef5c6323c373a310df8843ee643",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "649706704fcd08677ab6a8143a1d8f91380cd6b811f5b0d46d3acf91b8372069",
+              "completion_tokens": 953,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "40e67cabd657b5cc583618f84e719af7c2ccf087f02f5cc68f67846646a999c1",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "34760d0e32d134e500c068effca5a39661764ffeafa0fd4514c2b64b1aa4c9f8",
+              "completion_tokens": 31,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "96d92e3d76877949f77d3a418532d7ff2dd18b450f7acbcd27879c2cf479fd4c",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "aa074203ee4763d7da3e1cc562b88ef95c36224e25e94795d54cea42f75664df",
+              "completion_tokens": 105,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "915b90af3b7d032f186c77bd43e03b6d3bf68fd951935283eac35a79c7146b2f",
+          "final_tests_pass": true,
+          "task_result_sha256": "fdc335afa6b69e756a3af69452c637774eccd4d8ab6cb92ed77ec6a933d6a6dd"
+        }
+      ],
+      "input_identity": {
+        "hashes": {
+          "measurement/agentic_speed.py": "ae1f26e821b2d9f6dc108e6a01def86817673dbcda8163488931c1e51b907f09",
+          "measurement/capacity_evidence.py": "f021bf2f86065029369f521d57d1ec4fa16efeebc205ca46a8e79b19fb20a87f",
+          "measurement/compare_runs.py": "0ece5e77fc5a7b3c23c4ce2ed7159a17c9d41109db4826beb3e2d0d64a9b41c5",
+          "measurement/engine_metrics.py": "dcfa19ab2014f21159f86c31b46087b339310e4a657565bd52321e37fa7e21d2",
+          "measurement/fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041",
+          "measurement/long_context.py": "11cf86bbf9aea29bba309e0d7c1f186877a3daa86c5e65fbe88eb9968726eb7b",
+          "measurement/ripple_bench.py": "b4a7fc885fdc6910f591219d0c473ab00b5841f46634b9d6b4874177ea9fe775",
+          "measurement/stream_speed.py": "50fa81897710a207ded2828f85530fd631de4abe6cba9d363e8746bc2b63e0dd",
+          "measurement/stream_speed_v1.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+          "measurement/telemetry.py": "03c55be5208ca70f1b1429ad1a03166a921a420ad4bd45e66b8ff8c636f8cce3",
+          "measurement/test_agentic_speed.py": "815bd1d4bce26cf750e12c2d940a1c2d1b8e576d3730e89c31e8e415a53f3f66",
+          "measurement/test_engine_metrics.py": "79a6b8217d078b17ca533d6ba125ea720b96971cd6281d983d56b81cace0300a",
+          "measurement/test_harness.py": "c8e240653f061ec1769d91e2ee08f30cb2b8bf66b758cc19adea27a431526051",
+          "measurement/test_long_context_shapes.py": "3bab140f51396cbf7f1932dc0e0c6588208c62c92e0d301dbe34eafa3fd9db3d",
+          "measurement/test_strict_validation.py": "72ca0de674ace48290b3ce642212e8778e00db28278099cf97ad1d0e16fc33fa",
+          "measurement/tool_worker.py": "926c0005ddb10a973a47c73623e9eb67b925aaa1d107dfc35322d18918012959",
+          "provenance/origin-manifest.json": "9809e03a7d52dde16516461141f605efe69e17d110c3dbb3c3ee49a9cbe0bc97",
+          "workload/tasks_file": "c3c3dcb2a8d266a63af2a97c2deb4242844fc5aff1f1b9073905d7b27d0769c6",
+          "tokenizer/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+          "tokenizer/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+          "tokenizer/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+        },
+        "initial_payload_hashes": {
+          "[\"general_latest_status\",0,\"general\"]": "087a02b30e7b273cddacf8a8b9c713c9d76aaed115757ac30083253a385707e9",
+          "[\"general_field_projection\",0,\"general\"]": "74cc007f57e81d419c9b4a6b846133725875819947c13c3c6fe74d12cd55e54c",
+          "[\"general_time_order\",0,\"general\"]": "0c244ba52c70a952f410057845d754d6a984fd9435c8201a7ec6bb9771fde945",
+          "[\"general_instruction_precision\",0,\"general\"]": "3ae26282d23c907c237b322522c1e1c0f05444a288917f2c0af4ee501f2a8e60",
+          "[\"reasoning_assignment\",0,\"reasoning\"]": "db376c42bf4fe78a0fa8d18a0dff988a6253dc4cd35ca1609e769fa79fd620e9",
+          "[\"reasoning_grid\",0,\"reasoning\"]": "635c2833f2a351ccdb9d65ad9ac9e9042b4f1e18e5b29f53cf7cc9a9042a89cc",
+          "[\"reasoning_intervals\",0,\"reasoning\"]": "1e20c052b6535acf31e1c4fd14e453a577c112008b367f6ce2cb76693137d285",
+          "[\"reasoning_subset\",0,\"reasoning\"]": "7500bcf850d121a31f0ca8031b029fbea4e8a25aac5d00b2b5ef49f7ada629df",
+          "[\"code_window_sums\",0,\"coding\"]": "e4471b65c28d1d3856bea90d821d5b904ab2447af295949411a4d6c7c5f536b7",
+          "[\"code_ledger\",0,\"coding\"]": "188a0e6cbaaa1faedde858f61bff4da10a743bc850bee477f2ed3e52e3219907",
+          "[\"code_lru\",0,\"coding\"]": "9eb979c3d78740499ce8973d8e93f91e04d4cf2799b8cca14d4fa64e86401b43",
+          "[\"code_event_reconcile\",0,\"coding\"]": "7d9af55c2ad3611c34eb3c33753d04cbfa2042532b41251d33f200abe233efad"
+        },
+        "initial_served_model_names": {
+          "[\"general_latest_status\",0,\"general\"]": "ripple",
+          "[\"general_field_projection\",0,\"general\"]": "ripple",
+          "[\"general_time_order\",0,\"general\"]": "ripple",
+          "[\"general_instruction_precision\",0,\"general\"]": "ripple",
+          "[\"reasoning_assignment\",0,\"reasoning\"]": "ripple",
+          "[\"reasoning_grid\",0,\"reasoning\"]": "ripple",
+          "[\"reasoning_intervals\",0,\"reasoning\"]": "ripple",
+          "[\"reasoning_subset\",0,\"reasoning\"]": "ripple",
+          "[\"code_window_sums\",0,\"coding\"]": "ripple",
+          "[\"code_ledger\",0,\"coding\"]": "ripple",
+          "[\"code_lru\",0,\"coding\"]": "ripple",
+          "[\"code_event_reconcile\",0,\"coding\"]": "ripple"
+        },
+        "errors": [],
+        "excluded_explicit_server_hashes": {},
+        "definition": "Path-independent measurement/workload/tokenizer content and actual initial messages/tools/sampling. Later generated tool trajectories may differ. Served model aliases and engine stats-request flags are excluded and separately reported; server model/template/default equivalence remains external evidence."
+      },
+      "success_count": 10,
+      "task_count": 12,
+      "suite_qualified": false,
+      "telemetry": {
+        "engine": "vllm",
+        "sample_count": 345,
+        "sampled_peak_gpu_memory_bytes": 68144267264,
+        "primary_memory_source": "nvml_total_minus_free",
+        "primary_memory_samples": 345,
+        "primary_memory_evidence_complete": true,
+        "fallback_memory_samples": 0,
+        "sampled_peak_fallback_gpu_memory_bytes": null,
+        "maximum_sampled_running_requests": 1.0,
+        "counter_deltas": {
+          "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"ripple\"}": 2031.0,
+          "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"ripple\"}": 14217.0,
+          "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"ripple\"}": 7988.0,
+          "vllm:spec_decode_num_verified_tokens_total{engine=\"0\",model_name=\"ripple\"}": 14217.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 1717.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 1432.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 1243.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 1084.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 938.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 830.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 744.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 2031.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 2031.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 2031.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 2031.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 2031.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 2031.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 2031.0,
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "maximum_sampled_waiting_requests": 1.0,
+        "interruption_kind": "preemption",
+        "interruption_counter_deltas": {
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "no_observed_preemptions_or_retractions": true,
+        "memory_note": "Primary is NVML whole-device total minus free; NVML reported used is retained separately. nvidia-smi fallback cannot certify the same ceiling. Samples are not an allocation hard cap; keep the supervisor guard active.",
+        "counter_note": "Raw engine metric names are retained. Preemption and retraction are related capacity-disruption signals, not identical scheduler events. Server-wide deltas require an otherwise idle endpoint. Missing counters are not zero.",
+        "server_samples": 345,
+        "gpu_samples": 345
+      },
+      "label": "matrix003-agentic-tuning-c1-matrix002-local-cache-reset-per-group",
+      "configuration": {
+        "mode": "bench",
+        "split": "tuning",
+        "categories": null,
+        "repeats": 1,
+        "concurrency": 1,
+        "max_tokens": 8192,
+        "max_turns": 8,
+        "temperature": 0.0,
+        "task_source": "external_hashed_file",
+        "harness_version": "3-r2",
+        "harness_sha256": "b4a7fc885fdc6910f591219d0c473ab00b5841f46634b9d6b4874177ea9fe775"
+      },
+      "cache": {
+        "pass": true,
+        "helper_sha256": "dae4399cd1d9197a21e050e4b4977fb19c0d14b788abf760767fd48330125579",
+        "driver_sha256": "1b09084d0449281ab32a5d4bbf1064166f37673c7c108480ff24ed3064957ad8",
+        "suite_counter_deltas": [
+          {
+            "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "coverage": "both"
+          },
+          {
+            "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "coverage": "both"
+          },
+          {
+            "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 128.0,
+            "after": 10112.0,
+            "delta": 9984.0,
+            "coverage": "both"
+          },
+          {
+            "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 558421.0,
+            "after": 578347.0,
+            "delta": 19926.0,
+            "coverage": "both"
+          }
+        ],
+        "process_identity_continuous": true,
+        "scope": "One reset before the entire suite; later tool turns may reuse prefixes. Not a fresh cache for every turn.",
+        "source_sha256": {
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c1\\before-idle.prom": "0bec72c8c2ef5a4cb217e3359fae6d9f83d5a144f946a1e815096de7ceaa98ea",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c1\\before-reset.prom": "c3e8e990f2079bdf306131c406ce0d1705088afcd39e4abab5a97e48bdeda35f",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c1\\after-reset.prom": "7b4f41c27225032809f48d1ef1a8a9a6ca624f530843cb90221249dbe6d05652",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\evidence-after-agentic-tuning-c1\\metrics.txt": "f8615730158f0b02fa4ae354625a4e0e2b40ddb327482f355e679d6381cee718",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c1\\summary.json": "03e932c8695e0c359399f9a0f7cebe91670a013dc1f38dcb84e7f07bf1f007d1",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c1\\reset-response.json": "ebd88d3484aa9cc274c74815a04e4319847fc374f337b049e92b1661bb5f1f6c"
+        }
+      },
+      "all_tasks": {
+        "task_count": 12,
+        "task_pass_count": 10,
+        "all_tasks_pass": false,
+        "configured_concurrency": 1,
+        "memory_gate_pass": true,
+        "primary_phase": "post_first_burst",
+        "primary_observed_span_output_tps": 116.14679452444142,
+        "primary_speed_ranking_eligible": false,
+        "primary_qualified_output_tps": null,
+        "primary_overlap_gate_pass": true,
+        "phases": {
+          "post_first_burst": {
+            "phase": "post_first_burst",
+            "available": true,
+            "total_turns": 24,
+            "turns_without_this_phase": 0,
+            "expected_phase_turns": 24,
+            "measured_turns": 24,
+            "unmeasured_turns": [],
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 6,
+            "observed_tokens": 9859,
+            "active_interval_union_s": 84.88396120071411,
+            "aggregate_active_output_tps": 116.14679452444142,
+            "complete_coverage_aggregate_active_output_tps": 116.14679452444142,
+            "sum_turn_generation_s": 84.88396126462612,
+            "pooled_per_turn_output_tps": 116.14679443699056,
+            "generation_envelope_s": 90.48778080940247,
+            "observed_tokens_per_generation_envelope_second": 108.95393733620622,
+            "actual_all_turn_completion_tokens": 10035,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 1,
+              "seconds_with_at_least_two_output_spans": 0.0,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+            "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+            "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+          },
+          "reasoning_inner": {
+            "phase": "reasoning_inner",
+            "available": true,
+            "total_turns": 24,
+            "turns_without_this_phase": 6,
+            "expected_phase_turns": 18,
+            "measured_turns": 9,
+            "unmeasured_turns": [
+              {
+                "task_id": "code_window_sums",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_window_sums",
+                "repetition": 0,
+                "turn": 3,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_ledger",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_ledger",
+                "repetition": 0,
+                "turn": 2,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_lru",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_lru",
+                "repetition": 0,
+                "turn": 3,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_event_reconcile",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_event_reconcile",
+                "repetition": 0,
+                "turn": 2,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_event_reconcile",
+                "repetition": 0,
+                "turn": 3,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              }
+            ],
+            "complete_expected_turn_interval_coverage": false,
+            "fixed512_window_turns": 4,
+            "observed_tokens": 7896,
+            "active_interval_union_s": 69.95515656471252,
+            "aggregate_active_output_tps": 112.87230831505249,
+            "complete_coverage_aggregate_active_output_tps": null,
+            "sum_turn_generation_s": 69.95515657798387,
+            "pooled_per_turn_output_tps": 112.87230829363924,
+            "generation_envelope_s": 86.53017568588257,
+            "observed_tokens_per_generation_envelope_second": 91.25140377229391,
+            "actual_all_turn_completion_tokens": 10035,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 1,
+              "seconds_with_at_least_two_output_spans": 0.0,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+            "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+            "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+          }
+        },
+        "task_wall_envelope_s": 90.66717481613159,
+        "actual_completion_tokens_per_task_wall_envelope_second": 110.67952674548941,
+        "tool_execution_count": 12,
+        "tools_with_duration": 12,
+        "sum_tool_execution_s": 0.12674355506896973,
+        "tool_execution_union_s": 0.12674355506896973,
+        "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+        "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+        "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+      },
+      "source_sha256": {
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\summary.json": "992b3ae40169ea8771ec13048ec8cc703bd42a9046600625f45ea70acc0aca3a",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\manifest.json": "c03f786709f4ac4ba27ef51101bef9f9a0557eb54dd27e194b013bed1dcb608e",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\output-speed.json": "0f9a75134f1ca87298ebc81a4d4ebc22ff9169baadc34fd8520bfb1580acb5c9",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_latest_status_r0\\request.json": "4a0b687087ec6f03e6db4b33b611970a2076ab7977175ceb2d3fa2607fd3a42b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_latest_status_r0\\response.json": "2a425176b67c6a32d0b02ad1a56c5434c2eebc585ed069d80c91830789338f34",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_latest_status_r0\\stream.jsonl": "e79e751568d0cf3a727e7ef4ddd274e82de5ea5d885bf29e58ef71211b090906",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_field_projection_r0\\request.json": "e17b740035600bb857080c5162aca592f2e63152ada1bb2dd62cdfccf04c1040",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_field_projection_r0\\response.json": "80d50421a5b8bb843a1a61da6b24219bcb857491ffb9397eaf5cf0e4b42f0dd9",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_field_projection_r0\\stream.jsonl": "7e32ee21fc8e9a4e9f8e9074bfbe4e53d2ef551e638633f49f98e5a2e696769d",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_time_order_r0\\request.json": "53f4220259b35f53d40f53ca677b8bb8e84cd5e441766d4cb609ab74363d4ad1",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_time_order_r0\\response.json": "78be33d610954482be86987ab52d98e764fddc2df280c2b05037f9f6c9fc50f3",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_time_order_r0\\stream.jsonl": "ae167a83145ffa2209aa48c8bd8a659316dbba791ecc4d05a1327128b9dc5add",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_instruction_precision_r0\\request.json": "f56b62ef8df04e31a0b924533446e880eec1e8b064760f21491004e7af90fb32",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_instruction_precision_r0\\response.json": "796df9e8525b19aebfa47c456a61ff693866f1b57e0c52a3f4380b860c8c6dec",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\general_instruction_precision_r0\\stream.jsonl": "5668f53b177f5d879d9f7196515f81f94dacff9760bfa93634e0d35d46e0b2f9",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_assignment_r0\\request.json": "c3ec61f9823fa752cf4ef6528937cd7389860ac45f5d588f3336bb4ccdeff64e",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_assignment_r0\\response.json": "c5d50eb4886b1fde00e5db1ae64c066b44c51c7e8bd0bee24455d5531c1d1e15",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_assignment_r0\\stream.jsonl": "f8a558dfe9cc0d3d8c5c5d54484363f61029e767f7795f82e2b9dae3512770df",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_grid_r0\\request.json": "b380d544b0903a4661eb33a0ed18614dfd0ee1b82c88f82ccfcdf0056c1ba6db",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_grid_r0\\response.json": "b569ae14cc5f5e2db453eee06308a2eeba072a9078e83449ebb02c3dc0aca45d",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_grid_r0\\stream.jsonl": "2ad4f14505e5c103dc600d2db2dade4af70b4b97c49d6cf14be988c9b71053c1",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_intervals_r0\\request.json": "c2b593c5a57c373a0c945d2aac6c1a7eb1604762049077379e2062bcdaff6ea2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_intervals_r0\\response.json": "5d1131165dddfd4fdf4f156cc44f737c25abd375eef699b9d9ec484746421773",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_intervals_r0\\stream.jsonl": "2f2255890d46b2a8460e05f4c45b27e933668c9a738bc9f63ea608be510ecce6",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_subset_r0\\request.json": "89a9d7fa69e07c36066c26e6c5b3f30a175575d0a32d741ec43e102572f2d9c2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_subset_r0\\response.json": "6e72d9427369ce289bf0079a381f63384bdea8efa357c05fee1dc80d1c13f47f",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\reasoning_subset_r0\\stream.jsonl": "22aa9c30bd80364373a4588712e32bef72f9ef3e49e695e4ace15eec0f2d6077",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\test-spec.json": "fa5ccfd9017b73a7151d5e70f9d09df5e96b0cc27c5a501e5a8afbccadb868c3",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\repository\\code_window_sums.py": "a2ad78e0070c8e2ed674b491fd75797ec619ffdd6e23a2332cb7d4f2d10e0eaa",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_00\\request.json": "b960e518d8258a433cfc67a92ae48db87deb55d56b28af4906f98d5760151455",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_00\\response.json": "3483e518109f659cf39412fe9f752dcd63be5e54c6f206f0d65d54545992e745",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_00\\stream.jsonl": "3e2648014cb599ee0360ae257b274f768840a7a74a1ff6fbce062ddbf2026d00",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_01\\request.json": "1d4182103c02a987e305d96562a06bf3455b43ab2ac117e0d7be848a4d8db069",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_01\\response.json": "457ec7f003fe9541cfdd136f712bad6244a4542b56ec8cf58753fb43d7798ada",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_01\\stream.jsonl": "0d2394d22875a3aa0b0493bdfeb32f6112995b9bd00e4d1d0a273489ee8e2112",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_02\\request.json": "87b409ab46d4310f705ea68a80de8efdb5a33a2865f6cfe60c34fb5f3fa561d5",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_02\\response.json": "5660e72fdee7c8c5498098560345971c64892d8e7c6df4dbdb0a74f7889d8e19",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_02\\stream.jsonl": "1327b6302f267fc5e186008adb40ef707a960e26eee651484f39009d900b7355",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_03\\request.json": "e5fd94e5167f44424a159251aa76475243734ecbc4746357cf34c92322af6fd4",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_03\\response.json": "9cf7ac5f1795002326ad5d8ca5590ada76409fea5955d9e1717d05e163a19673",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_window_sums_r0\\turn_03\\stream.jsonl": "ce6b48293f5f883a9e79a6add2e5d582e361a21edaf8d9fdeb127814d8a62205",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\test-spec.json": "20bfc2d0dab3c67e5ed456f0f746c9c109766df652c3fe4e247ad6bd1d081ecc",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\repository\\code_ledger.py": "6dd8f588e428c2015be28ea0a5ff9faa24f033182d773f611ba02e557ef3554b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_00\\request.json": "8c55a8c49da980371f63678ee99c294ec2f86593d43610abc2da153cea8c44b8",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_00\\response.json": "54909c9a4d312b798af4661759866eddab848dc2454a35631b7374dbedd95195",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_00\\stream.jsonl": "b52e793ce18c8e68f7ed7542c69e81144f39fde3eaa9c9c54e0e48742f8df0c5",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_01\\request.json": "68b9dccc3276e752ca82d19bdbb794a6ecd14e53bf1ab4fc43143b96907dd076",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_01\\response.json": "e1cd740eeca963fdca2756afae29edcf26896976db442de133237b4999e4bd8c",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_01\\stream.jsonl": "11790dc8aac64d8f47832212339ca6c4ced475a6f542efa503c0a7fd3380cb0a",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_02\\request.json": "29f279bd5c7d707ab7df4f3728525a30c1df9c44a46a76a3a818a6f3033e5916",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_02\\response.json": "aba309e0de51bbd506e6ac06e09cbb114638f28db2b70cd115535d04541a1477",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_02\\stream.jsonl": "6367dd27ba5d673f75237d62d873d0e2fefbac408382a5a5d74aa5e694e4e409",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_03\\request.json": "1f0f0813c91f7e04408df5075289d9f17e4011818c82618cd053e75b616ba24c",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_03\\response.json": "2399fb94e7d01414d4b5995b1e1d6204cd73e235a49cb61935128df0d45afd24",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_ledger_r0\\turn_03\\stream.jsonl": "7b2ff6f1e9f0d58d93539e88cac1c20bb99f457f0e5c99b01cf7fcb61a695f17",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\test-spec.json": "591eae36e2de56a90705382ff2b04cbd9dc40e5d432cf903b36bc085699c0de3",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\repository\\code_lru.py": "542cae746c74543cfe81aca80021e2ce889c5f05bc51d1856c46def60521cd23",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_00\\request.json": "987c5c34c1608d297851fa2eb51020a972edd9cce037b74d46bdf482615772f2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_00\\response.json": "0687aacdc92816251c5a5032b634ba100122576c1959e2a617046b6bb9250927",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_00\\stream.jsonl": "deb415b4d9498d3b597fa3a18413a8603f56846a57af7d3f795177d3951172ed",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_01\\request.json": "56565583fef31ffd9d3a6c2234b1abee6fcdcb4d5a90cf695c3b1f4215e3e09c",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_01\\response.json": "fd01fb62022b1043b8a176af46b9c05bfea3a6c3af8fbd07ea4149b054ff0ab4",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_01\\stream.jsonl": "aaf9042dd797ca1ac7e95c6464c25a1c5eb5b98a5853b995ef66f97378fdae93",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_02\\request.json": "375af63cddd5996a932113fa579f78f295d332434a967a4bd0e270f9168a2aaf",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_02\\response.json": "37f2df74a74e25f52fb0333395dc14e57982d35c05e3ebd8c56391a3fa08bcc5",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_02\\stream.jsonl": "a2c80a8db338b29363fcc5c65c18ef206e0bb5caddd6a40e10173d63e5c5f339",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_03\\request.json": "eb5e46138d6f99e356a007f1fe3899dd04aa24c733980ee8d76d9ebb2ea247b9",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_03\\response.json": "a7c4a452e50dc2e32a2d3bb0a769167e26eb8f99f5494887b457c83f3690e88f",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_lru_r0\\turn_03\\stream.jsonl": "6888359e9134ee4e843b6a567dbb828f1dbe181838b769c02a2cfa85ab1adb55",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\test-spec.json": "97e83bb225e46a2571c7bc0bfbdf6225391ec842d605683418490ca4da2bffca",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\repository\\code_event_reconcile.py": "f68faccadd881b54e999f6e4ae1cbe4b754fdb1bd8152b7a4e60d8e63f105da4",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_00\\request.json": "011fd10ab3d184ad8986cf46a9f9ff483a79f4ff8b26638ae2fddedf2970ecca",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_00\\response.json": "7a47fad274cca565f36df2305920e32ae7b3a3add340e98901aa0a0e26b70e43",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_00\\stream.jsonl": "b16e4ddd7998fee846c871964c1129003aaaa1b34c24d9fa6b96e13b2f8c5c85",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_01\\request.json": "7bcba294831c9b8371c6410efd69b93c6bd4845c4879d11b6aa958acdd3c0a3e",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_01\\response.json": "34a58ba9cf05194c8e6b0a0e776b24b21339225f3121bbff33efe41d715625db",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_01\\stream.jsonl": "641323aa622fc221edcdf5ba0d0a4d8ca3c3b4a3a692ed73891f2534a57bd1dc",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_02\\request.json": "ee1e4ffae99d1293a7224139ab63fbb0c23eec0b3965c734c811573d5b06b700",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_02\\response.json": "46c9a30b16c96d2574dc2ce14c5f035c14fa7cf5b6743a01a5d94777c32932a6",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_02\\stream.jsonl": "f06db2a39ce21b613cec301cd6845edd987060c2471e9a5c2a9e1b82815bfa66",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_03\\request.json": "b2df7aab7b66d5a24b58bf9c9370369547f69b9eeb5d75f33467aecfe5e51793",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_03\\response.json": "4f65a6c951b488ebb5fdb12e43c53d80975f0652d6c400cd19b0d953a2572b85",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c1\\code_event_reconcile_r0\\turn_03\\stream.jsonl": "c24810240ce059f4598b374ab09700ce1dc805aeae6b8ef1349bdc303e52dc4e"
+      },
+      "memory_pass": true,
+      "controls_pass": true,
+      "whole_request_speculation": {
+        "coding": {
+          "num_spec_steps": 583,
+          "num_draft_tokens": 4081,
+          "num_verified_draft_tokens": 4081,
+          "num_accepted_draft_tokens": 2330,
+          "turns": 16,
+          "turns_with_counters": 16,
+          "scope": "Whole request, never a phase"
+        },
+        "general": {
+          "num_spec_steps": 15,
+          "num_draft_tokens": 105,
+          "num_verified_draft_tokens": 105,
+          "num_accepted_draft_tokens": 48,
+          "turns": 4,
+          "turns_with_counters": 4,
+          "scope": "Whole request, never a phase"
+        },
+        "reasoning": {
+          "num_spec_steps": 1433,
+          "num_draft_tokens": 10031,
+          "num_verified_draft_tokens": 10031,
+          "num_accepted_draft_tokens": 5610,
+          "turns": 4,
+          "turns_with_counters": 4,
+          "scope": "Whole request, never a phase"
+        }
+      }
+    },
+    {
+      "root": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015",
+      "stage": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2",
+      "concurrency": 2,
+      "status": "archived",
+      "issues": [],
+      "categories": {
+        "coding": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "all_tasks_pass": true,
+          "configured_concurrency": 2,
+          "memory_gate_pass": true,
+          "primary_phase": "post_first_burst",
+          "primary_observed_span_output_tps": 149.23384686636362,
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 149.23384686636362,
+          "primary_overlap_gate_pass": true,
+          "phases": {
+            "post_first_burst": {
+              "phase": "post_first_burst",
+              "available": true,
+              "total_turns": 16,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 16,
+              "measured_turns": 16,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 2,
+              "observed_tokens": 3350,
+              "active_interval_union_s": 22.447990655899048,
+              "aggregate_active_output_tps": 149.23384686636362,
+              "complete_coverage_aggregate_active_output_tps": 149.23384686636362,
+              "sum_turn_generation_s": 30.55694779800251,
+              "pooled_per_turn_output_tps": 109.63136835999659,
+              "generation_envelope_s": 24.331166982650757,
+              "observed_tokens_per_generation_envelope_second": 137.6834905776901,
+              "actual_all_turn_completion_tokens": 3492,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 2,
+                "seconds_with_at_least_two_output_spans": 8.108957052230835,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            },
+            "reasoning_inner": {
+              "phase": "reasoning_inner",
+              "available": true,
+              "total_turns": 16,
+              "turns_without_this_phase": 2,
+              "expected_phase_turns": 14,
+              "measured_turns": 6,
+              "unmeasured_turns": [
+                {
+                  "task_id": "code_window_sums",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_window_sums",
+                  "repetition": 0,
+                  "turn": 3,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_ledger",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_ledger",
+                  "repetition": 0,
+                  "turn": 3,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_lru",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_lru",
+                  "repetition": 0,
+                  "turn": 2,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_event_reconcile",
+                  "repetition": 0,
+                  "turn": 0,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                },
+                {
+                  "task_id": "code_event_reconcile",
+                  "repetition": 0,
+                  "turn": 2,
+                  "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+                }
+              ],
+              "complete_expected_turn_interval_coverage": false,
+              "fixed512_window_turns": 2,
+              "observed_tokens": 2262,
+              "active_interval_union_s": 18.494495391845703,
+              "aggregate_active_output_tps": 122.30666217567227,
+              "complete_coverage_aggregate_active_output_tps": null,
+              "sum_turn_generation_s": 22.063784530153498,
+              "pooled_per_turn_output_tps": 102.52094317312766,
+              "generation_envelope_s": 22.920533418655396,
+              "observed_tokens_per_generation_envelope_second": 98.68880268549603,
+              "actual_all_turn_completion_tokens": 3492,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 2,
+                "seconds_with_at_least_two_output_spans": 3.569288492202759,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            }
+          },
+          "task_wall_envelope_s": 24.684366464614868,
+          "actual_completion_tokens_per_task_wall_envelope_second": 141.46605727174708,
+          "tool_execution_count": 12,
+          "tools_with_duration": 12,
+          "sum_tool_execution_s": 0.12756872177124023,
+          "tool_execution_union_s": 0.12756872177124023,
+          "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+          "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+          "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible.",
+          "offline_verified_category_qualified": true
+        },
+        "general": {
+          "task_count": 4,
+          "task_pass_count": 2,
+          "all_tasks_pass": false,
+          "configured_concurrency": 2,
+          "memory_gate_pass": true,
+          "primary_phase": "post_first_burst",
+          "primary_observed_span_output_tps": 156.49012093661042,
+          "primary_speed_ranking_eligible": false,
+          "primary_qualified_output_tps": null,
+          "primary_overlap_gate_pass": true,
+          "phases": {
+            "post_first_burst": {
+              "phase": "post_first_burst",
+              "available": true,
+              "total_turns": 4,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 4,
+              "measured_turns": 4,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 0,
+              "observed_tokens": 101,
+              "active_interval_union_s": 0.6454081535339355,
+              "aggregate_active_output_tps": 156.49012093661042,
+              "complete_coverage_aggregate_active_output_tps": 156.49012093661042,
+              "sum_turn_generation_s": 0.7144521579612046,
+              "pooled_per_turn_output_tps": 141.36705848606925,
+              "generation_envelope_s": 0.846627950668335,
+              "observed_tokens_per_generation_envelope_second": 119.29679373362264,
+              "actual_all_turn_completion_tokens": 105,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 2,
+                "seconds_with_at_least_two_output_spans": 0.06904387474060059,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            },
+            "reasoning_inner": {
+              "phase": "reasoning_inner",
+              "available": false,
+              "total_turns": 4,
+              "turns_without_this_phase": 4,
+              "expected_phase_turns": 0,
+              "measured_turns": 0,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": false,
+              "fixed512_window_turns": 0,
+              "observed_tokens": 0,
+              "active_interval_union_s": 0.0,
+              "aggregate_active_output_tps": null,
+              "complete_coverage_aggregate_active_output_tps": null,
+              "sum_turn_generation_s": 0,
+              "pooled_per_turn_output_tps": null,
+              "generation_envelope_s": null,
+              "observed_tokens_per_generation_envelope_second": null,
+              "actual_all_turn_completion_tokens": 105,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 0,
+                "seconds_with_at_least_two_output_spans": 0.0,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            }
+          },
+          "task_wall_envelope_s": 1.1080243587493896,
+          "actual_completion_tokens_per_task_wall_envelope_second": 94.76325964395937,
+          "tool_execution_count": 0,
+          "tools_with_duration": 0,
+          "sum_tool_execution_s": 0,
+          "tool_execution_union_s": 0.0,
+          "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+          "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+          "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible.",
+          "offline_verified_category_qualified": false
+        },
+        "reasoning": {
+          "task_count": 4,
+          "task_pass_count": 4,
+          "all_tasks_pass": true,
+          "configured_concurrency": 2,
+          "memory_gate_pass": true,
+          "primary_phase": "reasoning_inner",
+          "primary_observed_span_output_tps": 216.524453901294,
+          "primary_speed_ranking_eligible": true,
+          "primary_qualified_output_tps": 216.524453901294,
+          "primary_overlap_gate_pass": true,
+          "phases": {
+            "post_first_burst": {
+              "phase": "post_first_burst",
+              "available": true,
+              "total_turns": 4,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 4,
+              "measured_turns": 4,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 3,
+              "observed_tokens": 7062,
+              "active_interval_union_s": 30.987854719161987,
+              "aggregate_active_output_tps": 227.8957373461889,
+              "complete_coverage_aggregate_active_output_tps": 227.8957373461889,
+              "sum_turn_generation_s": 57.55966065404937,
+              "pooled_per_turn_output_tps": 122.69009093790032,
+              "generation_envelope_s": 30.987854719161987,
+              "observed_tokens_per_generation_envelope_second": 227.8957373461889,
+              "actual_all_turn_completion_tokens": 7094,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 2,
+                "seconds_with_at_least_two_output_spans": 26.57180619239807,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            },
+            "reasoning_inner": {
+              "phase": "reasoning_inner",
+              "available": true,
+              "total_turns": 4,
+              "turns_without_this_phase": 0,
+              "expected_phase_turns": 4,
+              "measured_turns": 4,
+              "unmeasured_turns": [],
+              "complete_expected_turn_interval_coverage": true,
+              "fixed512_window_turns": 3,
+              "observed_tokens": 6321,
+              "active_interval_union_s": 29.193007469177246,
+              "aggregate_active_output_tps": 216.524453901294,
+              "complete_coverage_aggregate_active_output_tps": 216.524453901294,
+              "sum_turn_generation_s": 51.79059161001351,
+              "pooled_per_turn_output_tps": 122.0491947185608,
+              "generation_envelope_s": 29.193007469177246,
+              "observed_tokens_per_generation_envelope_second": 216.524453901294,
+              "actual_all_turn_completion_tokens": 7094,
+              "concurrency": {
+                "maximum_simultaneous_observed_turn_spans": 2,
+                "seconds_with_at_least_two_output_spans": 22.59758424758911,
+                "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+              },
+              "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+              "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+              "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+            }
+          },
+          "task_wall_envelope_s": 31.19971752166748,
+          "actual_completion_tokens_per_task_wall_envelope_second": 227.3738534675316,
+          "tool_execution_count": 0,
+          "tools_with_duration": 0,
+          "sum_tool_execution_s": 0,
+          "tool_execution_union_s": 0.0,
+          "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+          "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+          "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible.",
+          "offline_verified_category_qualified": true
+        }
+      },
+      "tasks": [
+        {
+          "id": "general_latest_status",
+          "category": "general",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "0ac91e4d1e9d44172a0a9dead470b142e1b70b4b2f5087d62d79456ca1c7bdea",
+              "completion_tokens": 10,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "dacb60dbf5ed9a4a05134e56dbc35d67bb60f3465c659e395f43790f0bd252d7",
+          "final_tests_pass": null,
+          "task_result_sha256": "dee7a614f3b7a98c87dffe6ffbff51a6829a9cd51b8c4539be4e9031036da016"
+        },
+        {
+          "id": "general_field_projection",
+          "category": "general",
+          "pass": false,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "d5076b6a2f7db0a1fbba0f4c3381ed26b985db86f0962a5d19172268d8945efb",
+              "completion_tokens": 9,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "dbf40ef2b7ef4fc0f4106ac5bc918208b4ae59a34ec3455259b45d437c9bf6bb",
+          "final_tests_pass": null,
+          "task_result_sha256": "040a529e9d096aa4b48ec44f751f0e08832b247956168bbacb9d8d25d7e37e13"
+        },
+        {
+          "id": "general_time_order",
+          "category": "general",
+          "pass": false,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "c6c95d4dd2fdf565458814157087f238b9f79bbf871c9388d6a819a606093a9a",
+              "completion_tokens": 80,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "f4139ebd8be8b7e0c1f46f7c5bcce987ebfae63003793c06b83d5fb9e4082248",
+          "final_tests_pass": null,
+          "task_result_sha256": "07ce7ab0bd17fcb0558044dce1a5fe52c19f7347868d95e622f73cc110672a7e"
+        },
+        {
+          "id": "general_instruction_precision",
+          "category": "general",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "1353f140156e03e7d9c9be59dcc212ac3c665c076a8d300f1f238c3cbb44bd06",
+              "completion_tokens": 6,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "1d6b25d6542c5c00cd22bd2684ce3915f325fab411c1ad813ae832889eabadb7",
+          "final_tests_pass": null,
+          "task_result_sha256": "6c14d63a4fdae7598a4df739b4fb267283c10c3c6a7429c86ebc600920fb05dc"
+        },
+        {
+          "id": "reasoning_assignment",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "f6a486f22e04cf63fb568d568e5a01a9f2e3e4daf6ba012e685fd853f87a57a0",
+              "completion_tokens": 2904,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "001b66efc7eb3e9bee34c1c833184ac6bf24c2e243820ed024a619fc43af7827",
+          "final_tests_pass": null,
+          "task_result_sha256": "9dc4cf1e80ef8096272034f2bfbc31b9840ae1d42bee28a2451b9d405785abf1"
+        },
+        {
+          "id": "reasoning_grid",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "4b910fb0cb8becb2dcb258ac44f5d168a9f6f46cfa761a6a043b6a461112217c",
+              "completion_tokens": 2487,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "b0c78de8d42c9a6577619f36030e24640d6bc3232b4e83656f9f978515055fcb",
+          "final_tests_pass": null,
+          "task_result_sha256": "f33391473a6cda26d042634b60281190a6b854e1d905566d0afe682dd937b1ac"
+        },
+        {
+          "id": "reasoning_intervals",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "fd60612edfe8a469f73f671b7f05a9d6eba812d9e02c1b0fc5f8ae30b8d500cf",
+              "completion_tokens": 1259,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "a8a3dc8c99a924121addc090e1b7767b91d9b050ba4d64c095c2c7143a4a7f1f",
+          "final_tests_pass": null,
+          "task_result_sha256": "05412687c5dbb49677270d205a481b4dbe95a650f7fa2b499807c26921c0184f"
+        },
+        {
+          "id": "reasoning_subset",
+          "category": "reasoning",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "ba684c3d56c5e7a12b7ba3568946dbf9fc20afad6eaca5359df2546f3e8befdd",
+              "completion_tokens": 444,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "081ce94d15ef18c7db7d876f395c47ab1b9cf0e8d9d51c158f2949554bdee249",
+          "final_tests_pass": null,
+          "task_result_sha256": "5f1812408c71ccaa9ac09de4554f3d50dc3520c091dd1f9961767bd71e5b372b"
+        },
+        {
+          "id": "code_window_sums",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "aa16a97bc762eb9aaf82483430c23e4296013cb0ee10ceac25be98a1dbb15947",
+              "completion_tokens": 43,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "d9ea7fcce056b89c2a53965c80c0c9efc3582efcb200d629db71e9a470a7f9f7",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "05b3ffe68d4afd703be03c0943a0a91f087d80473d863b8c78f1549689b2a092",
+              "completion_tokens": 188,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "e8c5b8ebd6d870f55f00e127d5b8e5af1bc6f5d87b5829aeda0cb37ea5125ce5",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "3fe11abb054604737a711d669d4a6392e060e56dba527b6255407a57914ec3e9",
+              "completion_tokens": 21,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "b042463d9b8c545a0e715cfd3729bbc83bb99387dba97fa11786d298aeec644e",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "2818dcf52d0bd8c1ee27d3f4cb83c0465bc3bfb147908866589492e5731632ee",
+              "completion_tokens": 88,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "5e9522ec4679b45737ccaff612e1b879577948bf8a4f7d86b2ad5f22e8cd1528",
+          "final_tests_pass": true,
+          "task_result_sha256": "f880914ac4b1718795a571f65ed21aa0f7e340a79cca658650be17f6896f0639"
+        },
+        {
+          "id": "code_ledger",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "b47d04c00e09e3a3430f057f5c273046a67bbebf6a2557577d61c2dabd4dfc52",
+              "completion_tokens": 42,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "410a4dca27794be5f009c25c881bbbb602d2cc9bfc58d9512377ff05e2c78117",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "f5f897ebb335775a2ac23435efb6e616c35487a8f7b47db0ac13e0bc5253fbaf",
+              "completion_tokens": 429,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "70e44bbdf923041355945fb9388fbcd26046074b2f59f1d07ac8f60ffb9579f8",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "4b759d2e671fc029ad7d7c6f8a755e2135198b3ccce2d2e9a6857a98c203202e",
+              "completion_tokens": 21,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "f3b65ae2bb5617855ed9f01406f467a5397131295060533c70dcfe7ea8a949f8",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "657b2dc9fe421dcf4348358813c09b3a3652c32bdf4229e5777e9ff79e5d49da",
+              "completion_tokens": 79,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "773d0c0a6f55d33f402a9e8f0d3654cd118587f68ae2dace21f686e6d0f24e41",
+          "final_tests_pass": true,
+          "task_result_sha256": "46147bc4349e3f6e5eddb6f481395db86de2ef3b6e53eee4a02b3afdd46b1526"
+        },
+        {
+          "id": "code_lru",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "a2cb71507a1fa5a1a0fb6a78c29a0bf683a4df3af659673c515839d57853edf4",
+              "completion_tokens": 42,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "909711b132c38d238f548baa175141b446cd7f0359c2a6799b4b789af7b5f1c0",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "9df72927a0ca83bd8aff39dd1278d3c5d8f136e78acc9df18dc825a304b9ec08",
+              "completion_tokens": 871,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "099482a7572dbcd586cb9fa01fde701564306609bd2c98fbe5ca90b2e49e25aa",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "547d4e39e5a5681458ac9070d1939e6139021edba48ed27f7b5bcfaa840f6e67",
+              "completion_tokens": 31,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "1e3f5edbc7cb3879a20ab468fe7aaedac3abd826d5356e3083160d0db2d20c5c",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "0012d0f85eae26a829f6a48b23524df45a51b0f27c078abf6cce8328b9fa335c",
+              "completion_tokens": 86,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "f058c940f08bf824c88b4498f830598c6e9a20f006dd36efd000cc9fd46b0e13",
+          "final_tests_pass": true,
+          "task_result_sha256": "803304b436bae017af709121e2a5027e5bcc0c08e6196e5219a6e12ac30c31e3"
+        },
+        {
+          "id": "code_event_reconcile",
+          "category": "coding",
+          "pass": true,
+          "issues": [],
+          "turns": [
+            {
+              "turn": 0,
+              "payload_sha256": "2f62fe1d3da7216e931a41e25fe76c0e613c56a3969136b66c41604dbd186f1f",
+              "completion_tokens": 44,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "57d584714544f2772e55253efdc7c5795e769ef5c6323c373a310df8843ee643",
+              "tool_names": [
+                "read_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 1,
+              "payload_sha256": "34a88c927ee85443a13797eed0677c72a4725f014928d3134f6af7ea151864db",
+              "completion_tokens": 1359,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "a45963aa61e217936669be3a172af9f5f66057b6650aac05924951a13d3e0d13",
+              "tool_names": [
+                "write_file"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 2,
+              "payload_sha256": "232b5ebd97c24fec9e542235ed23d7858d2b1bb5fe338b9c5ed80674dcedbf4a",
+              "completion_tokens": 31,
+              "finish_reason": "tool_calls",
+              "tool_inputs_sha256": "96d92e3d76877949f77d3a418532d7ff2dd18b450f7acbcd27879c2cf479fd4c",
+              "tool_names": [
+                "run_tests"
+              ],
+              "tool_count": 1,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            },
+            {
+              "turn": 3,
+              "payload_sha256": "20b620d0445a10b49f39d82c0ff000dfea3aebe1478a17ba66c182dc007e4adc",
+              "completion_tokens": 117,
+              "finish_reason": "stop",
+              "tool_inputs_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "tool_names": [],
+              "tool_count": 0,
+              "final_usage_reconciled": true,
+              "counter_errors": []
+            }
+          ],
+          "fixture_sha256": "915b90af3b7d032f186c77bd43e03b6d3bf68fd951935283eac35a79c7146b2f",
+          "final_tests_pass": true,
+          "task_result_sha256": "6652eeec4b542733edbca1ebf144627adf08cf04ba906096f3bf3b206715a66a"
+        }
+      ],
+      "input_identity": {
+        "hashes": {
+          "measurement/agentic_speed.py": "ae1f26e821b2d9f6dc108e6a01def86817673dbcda8163488931c1e51b907f09",
+          "measurement/capacity_evidence.py": "f021bf2f86065029369f521d57d1ec4fa16efeebc205ca46a8e79b19fb20a87f",
+          "measurement/compare_runs.py": "0ece5e77fc5a7b3c23c4ce2ed7159a17c9d41109db4826beb3e2d0d64a9b41c5",
+          "measurement/engine_metrics.py": "dcfa19ab2014f21159f86c31b46087b339310e4a657565bd52321e37fa7e21d2",
+          "measurement/fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041",
+          "measurement/long_context.py": "11cf86bbf9aea29bba309e0d7c1f186877a3daa86c5e65fbe88eb9968726eb7b",
+          "measurement/ripple_bench.py": "b4a7fc885fdc6910f591219d0c473ab00b5841f46634b9d6b4874177ea9fe775",
+          "measurement/stream_speed.py": "50fa81897710a207ded2828f85530fd631de4abe6cba9d363e8746bc2b63e0dd",
+          "measurement/stream_speed_v1.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+          "measurement/telemetry.py": "03c55be5208ca70f1b1429ad1a03166a921a420ad4bd45e66b8ff8c636f8cce3",
+          "measurement/test_agentic_speed.py": "815bd1d4bce26cf750e12c2d940a1c2d1b8e576d3730e89c31e8e415a53f3f66",
+          "measurement/test_engine_metrics.py": "79a6b8217d078b17ca533d6ba125ea720b96971cd6281d983d56b81cace0300a",
+          "measurement/test_harness.py": "c8e240653f061ec1769d91e2ee08f30cb2b8bf66b758cc19adea27a431526051",
+          "measurement/test_long_context_shapes.py": "3bab140f51396cbf7f1932dc0e0c6588208c62c92e0d301dbe34eafa3fd9db3d",
+          "measurement/test_strict_validation.py": "72ca0de674ace48290b3ce642212e8778e00db28278099cf97ad1d0e16fc33fa",
+          "measurement/tool_worker.py": "926c0005ddb10a973a47c73623e9eb67b925aaa1d107dfc35322d18918012959",
+          "provenance/origin-manifest.json": "9809e03a7d52dde16516461141f605efe69e17d110c3dbb3c3ee49a9cbe0bc97",
+          "workload/tasks_file": "c3c3dcb2a8d266a63af2a97c2deb4242844fc5aff1f1b9073905d7b27d0769c6",
+          "tokenizer/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+          "tokenizer/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+          "tokenizer/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+        },
+        "initial_payload_hashes": {
+          "[\"general_latest_status\",0,\"general\"]": "087a02b30e7b273cddacf8a8b9c713c9d76aaed115757ac30083253a385707e9",
+          "[\"general_field_projection\",0,\"general\"]": "74cc007f57e81d419c9b4a6b846133725875819947c13c3c6fe74d12cd55e54c",
+          "[\"general_time_order\",0,\"general\"]": "0c244ba52c70a952f410057845d754d6a984fd9435c8201a7ec6bb9771fde945",
+          "[\"general_instruction_precision\",0,\"general\"]": "3ae26282d23c907c237b322522c1e1c0f05444a288917f2c0af4ee501f2a8e60",
+          "[\"reasoning_assignment\",0,\"reasoning\"]": "db376c42bf4fe78a0fa8d18a0dff988a6253dc4cd35ca1609e769fa79fd620e9",
+          "[\"reasoning_grid\",0,\"reasoning\"]": "635c2833f2a351ccdb9d65ad9ac9e9042b4f1e18e5b29f53cf7cc9a9042a89cc",
+          "[\"reasoning_intervals\",0,\"reasoning\"]": "1e20c052b6535acf31e1c4fd14e453a577c112008b367f6ce2cb76693137d285",
+          "[\"reasoning_subset\",0,\"reasoning\"]": "7500bcf850d121a31f0ca8031b029fbea4e8a25aac5d00b2b5ef49f7ada629df",
+          "[\"code_window_sums\",0,\"coding\"]": "e4471b65c28d1d3856bea90d821d5b904ab2447af295949411a4d6c7c5f536b7",
+          "[\"code_ledger\",0,\"coding\"]": "188a0e6cbaaa1faedde858f61bff4da10a743bc850bee477f2ed3e52e3219907",
+          "[\"code_lru\",0,\"coding\"]": "9eb979c3d78740499ce8973d8e93f91e04d4cf2799b8cca14d4fa64e86401b43",
+          "[\"code_event_reconcile\",0,\"coding\"]": "7d9af55c2ad3611c34eb3c33753d04cbfa2042532b41251d33f200abe233efad"
+        },
+        "initial_served_model_names": {
+          "[\"general_latest_status\",0,\"general\"]": "ripple",
+          "[\"general_field_projection\",0,\"general\"]": "ripple",
+          "[\"general_time_order\",0,\"general\"]": "ripple",
+          "[\"general_instruction_precision\",0,\"general\"]": "ripple",
+          "[\"reasoning_assignment\",0,\"reasoning\"]": "ripple",
+          "[\"reasoning_grid\",0,\"reasoning\"]": "ripple",
+          "[\"reasoning_intervals\",0,\"reasoning\"]": "ripple",
+          "[\"reasoning_subset\",0,\"reasoning\"]": "ripple",
+          "[\"code_window_sums\",0,\"coding\"]": "ripple",
+          "[\"code_ledger\",0,\"coding\"]": "ripple",
+          "[\"code_lru\",0,\"coding\"]": "ripple",
+          "[\"code_event_reconcile\",0,\"coding\"]": "ripple"
+        },
+        "errors": [],
+        "excluded_explicit_server_hashes": {},
+        "definition": "Path-independent measurement/workload/tokenizer content and actual initial messages/tools/sampling. Later generated tool trajectories may differ. Served model aliases and engine stats-request flags are excluded and separately reported; server model/template/default equivalence remains external evidence."
+      },
+      "success_count": 10,
+      "task_count": 12,
+      "suite_qualified": false,
+      "telemetry": {
+        "engine": "vllm",
+        "sample_count": 203,
+        "sampled_peak_gpu_memory_bytes": 68144267264,
+        "primary_memory_source": "nvml_total_minus_free",
+        "primary_memory_samples": 203,
+        "primary_memory_evidence_complete": true,
+        "fallback_memory_samples": 0,
+        "sampled_peak_fallback_gpu_memory_bytes": null,
+        "maximum_sampled_running_requests": 2.0,
+        "counter_deltas": {
+          "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"ripple\"}": 2072.0,
+          "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"ripple\"}": 14504.0,
+          "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"ripple\"}": 8604.0,
+          "vllm:spec_decode_num_verified_tokens_total{engine=\"0\",model_name=\"ripple\"}": 14504.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 1821.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 1537.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 1340.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 1160.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 1020.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 909.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 817.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"0\"}": 2072.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"1\"}": 2072.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"2\"}": 2072.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"3\"}": 2072.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"4\"}": 2072.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"5\"}": 2072.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total{engine=\"0\",model_name=\"ripple\",position=\"6\"}": 2072.0,
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "maximum_sampled_waiting_requests": 0.0,
+        "interruption_kind": "preemption",
+        "interruption_counter_deltas": {
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "no_observed_preemptions_or_retractions": true,
+        "memory_note": "Primary is NVML whole-device total minus free; NVML reported used is retained separately. nvidia-smi fallback cannot certify the same ceiling. Samples are not an allocation hard cap; keep the supervisor guard active.",
+        "counter_note": "Raw engine metric names are retained. Preemption and retraction are related capacity-disruption signals, not identical scheduler events. Server-wide deltas require an otherwise idle endpoint. Missing counters are not zero.",
+        "server_samples": 203,
+        "gpu_samples": 203
+      },
+      "label": "matrix003-agentic-tuning-c2-matrix002-local-cache-reset-per-group",
+      "configuration": {
+        "mode": "bench",
+        "split": "tuning",
+        "categories": null,
+        "repeats": 1,
+        "concurrency": 2,
+        "max_tokens": 8192,
+        "max_turns": 8,
+        "temperature": 0.0,
+        "task_source": "external_hashed_file",
+        "harness_version": "3-r2",
+        "harness_sha256": "b4a7fc885fdc6910f591219d0c473ab00b5841f46634b9d6b4874177ea9fe775"
+      },
+      "cache": {
+        "pass": true,
+        "helper_sha256": "dae4399cd1d9197a21e050e4b4977fb19c0d14b788abf760767fd48330125579",
+        "driver_sha256": "1b09084d0449281ab32a5d4bbf1064166f37673c7c108480ff24ed3064957ad8",
+        "suite_counter_deltas": [
+          {
+            "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "coverage": "both"
+          },
+          {
+            "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "coverage": "both"
+          },
+          {
+            "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 10112.0,
+            "after": 20736.0,
+            "delta": 10624.0,
+            "coverage": "both"
+          },
+          {
+            "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+            "before": 578347.0,
+            "after": 599457.0,
+            "delta": 21110.0,
+            "coverage": "both"
+          }
+        ],
+        "process_identity_continuous": true,
+        "scope": "One reset before the entire suite; later tool turns may reuse prefixes. Not a fresh cache for every turn.",
+        "source_sha256": {
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c2\\before-idle.prom": "f7149083599cc84da2ab10727ebedb7f9e13b2d8803a37afff6d6885b7f7715a",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c2\\before-reset.prom": "88f8beb6597c615bbdc9a5acaab26bc855cad015867796c013cbf110048b5f96",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c2\\after-reset.prom": "5ef2d9a89da00682346efb3db6c955cd172ecd78b09e6ce2c9dab3b19682700b",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\evidence-after-agentic-tuning-c2\\metrics.txt": "1031b2f5538ca3c84fcf8efbb432253624f38bc58ba951b4c8b2ccea5aa86d3b",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c2\\summary.json": "677367b78c0a60d9dcb494172dc86806382e39a7f9fc10ed129dc48d1d6ca585",
+          "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\prefix-reset-agentic-tuning-c2\\reset-response.json": "a82b19c230832c1a81de036de1d75b16f661350ed1af03430c0d6eb426457cf4"
+        }
+      },
+      "all_tasks": {
+        "task_count": 12,
+        "task_pass_count": 10,
+        "all_tasks_pass": false,
+        "configured_concurrency": 2,
+        "memory_gate_pass": true,
+        "primary_phase": "post_first_burst",
+        "primary_observed_span_output_tps": 203.08066029937905,
+        "primary_speed_ranking_eligible": false,
+        "primary_qualified_output_tps": null,
+        "primary_overlap_gate_pass": true,
+        "phases": {
+          "post_first_burst": {
+            "phase": "post_first_burst",
+            "available": true,
+            "total_turns": 24,
+            "turns_without_this_phase": 0,
+            "expected_phase_turns": 24,
+            "measured_turns": 24,
+            "unmeasured_turns": [],
+            "complete_expected_turn_interval_coverage": true,
+            "fixed512_window_turns": 5,
+            "observed_tokens": 10513,
+            "active_interval_union_s": 51.76760792732239,
+            "aggregate_active_output_tps": 203.08066029937905,
+            "complete_coverage_aggregate_active_output_tps": 203.08066029937905,
+            "sum_turn_generation_s": 88.83106061001308,
+            "pooled_per_turn_output_tps": 118.34824359639549,
+            "generation_envelope_s": 52.785643339157104,
+            "observed_tokens_per_generation_envelope_second": 199.16400246279304,
+            "actual_all_turn_completion_tokens": 10691,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 2,
+              "seconds_with_at_least_two_output_spans": 37.06345272064209,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+            "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+            "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+          },
+          "reasoning_inner": {
+            "phase": "reasoning_inner",
+            "available": true,
+            "total_turns": 24,
+            "turns_without_this_phase": 6,
+            "expected_phase_turns": 18,
+            "measured_turns": 10,
+            "unmeasured_turns": [
+              {
+                "task_id": "code_window_sums",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_window_sums",
+                "repetition": 0,
+                "turn": 3,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_ledger",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_ledger",
+                "repetition": 0,
+                "turn": 3,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_lru",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_lru",
+                "repetition": 0,
+                "turn": 2,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_event_reconcile",
+                "repetition": 0,
+                "turn": 0,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              },
+              {
+                "task_id": "code_event_reconcile",
+                "repetition": 0,
+                "turn": 2,
+                "reason": "No measurable interval: missing counters, boundary-only reasoning, or one output burst"
+              }
+            ],
+            "complete_expected_turn_interval_coverage": false,
+            "fixed512_window_turns": 5,
+            "observed_tokens": 8583,
+            "active_interval_union_s": 46.877328395843506,
+            "aggregate_active_output_tps": 183.09490522845223,
+            "complete_coverage_aggregate_active_output_tps": null,
+            "sum_turn_generation_s": 73.854376140167,
+            "pooled_per_turn_output_tps": 116.21518518700186,
+            "generation_envelope_s": 51.26191997528076,
+            "observed_tokens_per_generation_envelope_second": 167.43422806127523,
+            "actual_all_turn_completion_tokens": 10691,
+            "concurrency": {
+              "maximum_simultaneous_observed_turn_spans": 2,
+              "seconds_with_at_least_two_output_spans": 26.977047204971313,
+              "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+            },
+            "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+            "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+            "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+          }
+        },
+        "task_wall_envelope_s": 53.04978966712952,
+        "actual_completion_tokens_per_task_wall_envelope_second": 201.52766046920468,
+        "tool_execution_count": 12,
+        "tools_with_duration": 12,
+        "sum_tool_execution_s": 0.12756872177124023,
+        "tool_execution_union_s": 0.12756872177124023,
+        "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+        "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+        "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+      },
+      "source_sha256": {
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\summary.json": "b47b87d987f4ac3bbe63f8ed96abc33cd93182a00346728f74a6fbfbe1cdd6b4",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\manifest.json": "e754c84c2c3dcc5cb64750f2e868ec61eacaefe7cc7b22de065dc7ea7ce8cc5a",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\output-speed.json": "e442c846c0584a1f963c6291204bd06efef559ab6c6d4e308d3aa5548805998c",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_latest_status_r0\\request.json": "4a0b687087ec6f03e6db4b33b611970a2076ab7977175ceb2d3fa2607fd3a42b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_latest_status_r0\\response.json": "b7a4a0c9c82f403770879d8610881eb9148a39771703850efb811604ab524954",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_latest_status_r0\\stream.jsonl": "58d8b1dc49cdae0f07e871040e3decdd5f7a1ffde12e88f04efd5e72ac7ee646",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_field_projection_r0\\request.json": "e17b740035600bb857080c5162aca592f2e63152ada1bb2dd62cdfccf04c1040",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_field_projection_r0\\response.json": "1bcb18998d8fb7b194074f121aff78c75ffb6bc20cb6367dba8309ba4c910b5b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_field_projection_r0\\stream.jsonl": "45538b86a060ff2617077ea59eab48748d21293dec6d439bec5a5692dbcbf515",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_time_order_r0\\request.json": "53f4220259b35f53d40f53ca677b8bb8e84cd5e441766d4cb609ab74363d4ad1",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_time_order_r0\\response.json": "c2612fb9d94350d97af0102de7440efb01c33d508ef5ebf876dad86585c966d9",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_time_order_r0\\stream.jsonl": "87c82c513c1afb91076d352aa88ab33fca474cc50e475909cf056b772b40c891",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_instruction_precision_r0\\request.json": "f56b62ef8df04e31a0b924533446e880eec1e8b064760f21491004e7af90fb32",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_instruction_precision_r0\\response.json": "e999ac5ed843986a97afc787df5642509036982bec0a65c0d34652fdeaa04a03",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\general_instruction_precision_r0\\stream.jsonl": "f821555ac3c7f09f4ad2f6b93cc17d4c4cec7c81aa842fa65b3e0f26e165b6b0",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_assignment_r0\\request.json": "c3ec61f9823fa752cf4ef6528937cd7389860ac45f5d588f3336bb4ccdeff64e",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_assignment_r0\\response.json": "c461c59d40d5e9c6e314fe34f7a1753f9c96ff9d4f681d36ea6fb0bc9268ef2e",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_assignment_r0\\stream.jsonl": "773e54874f018bffa723f64a660ac70d8d9bcb23547aa0dc63471a3e08d4b8b2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_grid_r0\\request.json": "b380d544b0903a4661eb33a0ed18614dfd0ee1b82c88f82ccfcdf0056c1ba6db",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_grid_r0\\response.json": "c25697f41dd0ffb1f0a94d7a36fd0354f76a18ff547d14ed72f3c4b3b007f173",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_grid_r0\\stream.jsonl": "ecde6887285b247b1421507e9f54267b68a3dd25f80e91a85adcc224f523631c",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_intervals_r0\\request.json": "c2b593c5a57c373a0c945d2aac6c1a7eb1604762049077379e2062bcdaff6ea2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_intervals_r0\\response.json": "f99ed2b8d793fbb70b557f87d51575f9d8a2dff644cff72f01c9637ec5d2601d",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_intervals_r0\\stream.jsonl": "850dbca254c69472748efbc6f77bc62edfc513aa14a9cdff8c7ade1427018099",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_subset_r0\\request.json": "89a9d7fa69e07c36066c26e6c5b3f30a175575d0a32d741ec43e102572f2d9c2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_subset_r0\\response.json": "53e67d6e67a574b7b99ac5df5cb38441059bbb0be7040379f49dd2853ce92e2d",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\reasoning_subset_r0\\stream.jsonl": "6738eaeb0364622302c5f4a875b4825fd2a5373cc080be5be06f4d0cc1c97635",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\test-spec.json": "fa5ccfd9017b73a7151d5e70f9d09df5e96b0cc27c5a501e5a8afbccadb868c3",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\repository\\code_window_sums.py": "a2ad78e0070c8e2ed674b491fd75797ec619ffdd6e23a2332cb7d4f2d10e0eaa",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_00\\request.json": "b960e518d8258a433cfc67a92ae48db87deb55d56b28af4906f98d5760151455",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_00\\response.json": "d1095f81ec5f7da3593d55eaa6b2dea3616b4d4eacb5c1b23f8ba46ba0816a5b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_00\\stream.jsonl": "00aed0b82bb43b77187da37e943fec5119e41e1bfa4329aba45e87b5e91ea126",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_01\\request.json": "269573beb52dc0c00d516db917c6568cdc7e5022e4ea814e15c4f97a4e20e3eb",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_01\\response.json": "0d1db0553fb55c74f217926693913471b4b63ea678055f3ff93821c9e537d1cd",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_01\\stream.jsonl": "c1f9930b8009e8ce0c834e4a13221a092bb1742b664452bb04f5ca39d5b0370b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_02\\request.json": "acfe4799795db99f7838b1f5af6741321d5ce803f5cb0461a6fca86beb9dfcc1",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_02\\response.json": "9dc9564bcb11cac3dd7a6fa05f458901a2435682ae840725d0be3d02f0fde331",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_02\\stream.jsonl": "c2f3c97eb265df938b4e210c38442519caa82df9313c2801b5ba66f16f2d7ab8",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_03\\request.json": "a024eb1461b78106242176339811d9478257ba66e406181513c6906d2ef6095f",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_03\\response.json": "4cdd03f357935e311fcb87fbf852833488b8284509301de7bc2c53dfba86ec90",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_window_sums_r0\\turn_03\\stream.jsonl": "343367f4c4443737ba5f9cf8c808f48a3ff3615745967a0cd10e4177862fc865",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\test-spec.json": "20bfc2d0dab3c67e5ed456f0f746c9c109766df652c3fe4e247ad6bd1d081ecc",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\repository\\code_ledger.py": "cf3da3443cfe598d95621f482354179face99577709dd90989a9988f9ba8745b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_00\\request.json": "8c55a8c49da980371f63678ee99c294ec2f86593d43610abc2da153cea8c44b8",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_00\\response.json": "2376f32daedfa73cb0129eac0a87faeca13685bb7f0601c644bf1e4051036b26",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_00\\stream.jsonl": "2b90fa32799995c8c0a5d8f88d97ae5e0523c6fb0bcd726e68170680868523a4",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_01\\request.json": "0533c929c50ba1cdd46ab111d605a1ba46cc6a2597c79bf350f65e8d9982f0d1",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_01\\response.json": "c0eba9ec7880d9cb5e961770af03ad3f53dee1a9ce5392016f9438377c47a2a6",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_01\\stream.jsonl": "f585849a8d634c6793a81f003016edd956e5bf9e8593e4eeaca9f1ee61ae8a90",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_02\\request.json": "c53a36eae3c457c9eecec4bbf7475f505618cd01429f869af7f5e4be20fddc8b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_02\\response.json": "10dcbf9bc86887e2e49e0ffe788243f7c77e09131795dae06a78ad0952bc8ff8",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_02\\stream.jsonl": "1171869589246e47f759937fd200b397a97db7a1187d20a0f7c7d377445ee74d",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_03\\request.json": "03cfef9c306c60aaac5aa5ceb6bc0cb5de036c6f86ab7f6e51919cb9271f30e9",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_03\\response.json": "b894b9c3a9fd7ff04ace7bb69d1e94fa0f9b8a58066c403733150f5577aebfc8",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_ledger_r0\\turn_03\\stream.jsonl": "b2784590a519cd36895dd127fa219d0694631a5a35a468b16dea73c011ef3d97",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\test-spec.json": "591eae36e2de56a90705382ff2b04cbd9dc40e5d432cf903b36bc085699c0de3",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\repository\\code_lru.py": "fa28433c3c4992ec24028dff50ec00eaeed1114349364ee797e7293a5ab68023",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_00\\request.json": "987c5c34c1608d297851fa2eb51020a972edd9cce037b74d46bdf482615772f2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_00\\response.json": "815403a8e544481efbcf85db90fc8484e25520931cd7afd1efc3c9ec551dd015",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_00\\stream.jsonl": "e66544e539fe37a91e2e145ade2e025aa5acbba310d8b88bdbb0e2e935ac3237",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_01\\request.json": "910d0f6f9cf1420700f153f05c55a0a758179aba904f5992f825895a051b66a2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_01\\response.json": "6d50d9b56d034da5ac92565eb0ee4986c217c72fad0a745d251446998ec839a0",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_01\\stream.jsonl": "21b3eb8b53650301201b3cd15bace829b6447dd1c02bfa8e83c158dca02904ca",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_02\\request.json": "65ea091e28ef31dfd808278a87d9da5b13bb7b72edeb3afde86e022647f0fc4a",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_02\\response.json": "ba0d00ff4e63c4cbf8025ce0bfe5d646c97a4fc5498c62ee72cf8553383fcfc7",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_02\\stream.jsonl": "c3cf6669b6a7785f2b32a3ef914611928519e3149e2f678986c078d376c3c5bd",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_03\\request.json": "a6a22e53043b4f6687bda050863c992de5881c3dc35accde5555c6927740788a",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_03\\response.json": "29022b0e2f0b3afe3b788a559084372ec0c7790741c67c615a89fd1d7deaf244",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_lru_r0\\turn_03\\stream.jsonl": "5564f19251bee626b56d078517798f34b6a016e3ef0de14bdcb4f027e70af9f2",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\test-spec.json": "97e83bb225e46a2571c7bc0bfbdf6225391ec842d605683418490ca4da2bffca",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\repository\\code_event_reconcile.py": "d5dd30d334e820364681100e9127fef07d0b6dd9003460dc5886cd49e29cee45",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_00\\request.json": "011fd10ab3d184ad8986cf46a9f9ff483a79f4ff8b26638ae2fddedf2970ecca",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_00\\response.json": "1c397200d4a363c9e465245359cf132796fb1d6f05837f65104138fb0d4a884e",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_00\\stream.jsonl": "171e2f7f3ad40a36d189087687183b44e5368f0c2404f89f0e63d7923ef156ca",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_01\\request.json": "9867b21e9a270faf8ebfcfa31ff11badddf9ec4ee223fd9b48db3cb0d49007b1",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_01\\response.json": "c0cc2cad3b0ca2bd030efdeff0e7308cef15672892faa6d01c0e36f49cd56d85",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_01\\stream.jsonl": "ebe1b4251871d3422d1fc5b204e10eae0d9d4d5330baaa8f6cb9da1561e3ca5d",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_02\\request.json": "8255890b351afa7e0628b2df0c02849c5417d1020dad04cd53e33dd13594969f",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_02\\response.json": "bfe2003d4faf05ffdf8a892a84d632e6cb540089dc0636e3b6d181cf59543ed5",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_02\\stream.jsonl": "2dd851c03ada1c988483e6d9675c48fcd26158a02c05c0de5453bc363f357a01",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_03\\request.json": "865e99fc004b5ad333f12b49bdac4af8074963a5ffc20e84d7d5e547950ab51b",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_03\\response.json": "88315bc2e4dd561365f5677e62ad9c2f09700c12397adc38efab8f258014ad6f",
+        "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\baseline-vllm-matrix-015\\matrix003-agentic-tuning-c2\\code_event_reconcile_r0\\turn_03\\stream.jsonl": "09834e3755556004886a7d7a2584a3ca2d043e1bedf5ae0ed6b96276bc88691e"
+      },
+      "memory_pass": true,
+      "controls_pass": true,
+      "whole_request_speculation": {
+        "coding": {
+          "num_spec_steps": 714,
+          "num_draft_tokens": 4998,
+          "num_verified_draft_tokens": 4998,
+          "num_accepted_draft_tokens": 2771,
+          "turns": 16,
+          "turns_with_counters": 16,
+          "scope": "Whole request, never a phase"
+        },
+        "general": {
+          "num_spec_steps": 18,
+          "num_draft_tokens": 126,
+          "num_verified_draft_tokens": 126,
+          "num_accepted_draft_tokens": 83,
+          "turns": 4,
+          "turns_with_counters": 4,
+          "scope": "Whole request, never a phase"
+        },
+        "reasoning": {
+          "num_spec_steps": 1340,
+          "num_draft_tokens": 9380,
+          "num_verified_draft_tokens": 9380,
+          "num_accepted_draft_tokens": 5750,
+          "turns": 4,
+          "turns_with_counters": 4,
+          "scope": "Whole request, never a phase"
+        }
+      }
+    },
+    {
+      "root": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\candidate-vllm-draft-fp8-matrix-016",
+      "stage": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\candidate-vllm-draft-fp8-matrix-016\\matrix003-agentic-tuning-c1",
+      "concurrency": 1,
+      "status": "not_yet_archived",
+      "issues": [],
+      "categories": {},
+      "tasks": []
+    },
+    {
+      "root": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\candidate-vllm-draft-fp8-matrix-016",
+      "stage": "C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\vllm-ripple\\ripple-inference\\results\\candidate-vllm-draft-fp8-matrix-016\\matrix003-agentic-tuning-c2",
+      "concurrency": 2,
+      "status": "not_yet_archived",
+      "issues": [],
+      "categories": {},
+      "tasks": []
+    }
+  ],
+  "comparisons": [
+    {
+      "concurrency": 1,
+      "status": "not_yet_archived",
+      "category_ratios_016_over_015": {},
+      "issues": []
+    },
+    {
+      "concurrency": 2,
+      "status": "not_yet_archived",
+      "category_ratios_016_over_015": {},
+      "issues": []
+    }
+  ],
+  "reader_sha256": "9b08b5490c319cde4a1ec7ba027c81eaeb29bde3388875df2d6795ae1c9c005e",
+  "frozen_analysis_hashes": {
+    "compare_runs.py": "0ece5e77fc5a7b3c23c4ce2ed7159a17c9d41109db4826beb3e2d0d64a9b41c5",
+    "agentic_speed.py": "ae1f26e821b2d9f6dc108e6a01def86817673dbcda8163488931c1e51b907f09",
+    "stream_speed.py": "50fa81897710a207ded2828f85530fd631de4abe6cba9d363e8746bc2b63e0dd",
+    "stream_speed_v1.py": "be671e9d2c2104ef93bfea5153e767887414ccde40f2dc2451920f2c14de3ce4",
+    "fixtures.py": "133c5d0e06718580f7a8b295a800665ca9990cc7b08f81982dd4c12afb86f041"
+  },
+  "tasks_file_sha256": "c3c3dcb2a8d266a63af2a97c2deb4242844fc5aff1f1b9073905d7b27d0769c6",
+  "scope": "Offline saved-artifact reader only; no tool/model execution, endpoint calls, benchmark or source mutation."
+}
