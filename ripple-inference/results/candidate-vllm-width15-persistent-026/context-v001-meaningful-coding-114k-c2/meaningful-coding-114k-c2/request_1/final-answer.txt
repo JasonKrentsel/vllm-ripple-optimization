@@ -1,0 +1,48 @@
+
+def invoice(lines, region, member):
+    catalog = {
+        "SKU00": (841, 1),
+        "SKU01": (547, 5),
+        "SKU02": (717, 3),
+        "SKU03": (273, 3),
+        "SKU04": (177, 1),
+        "SKU05": (733, 2),
+        "SKU06": (521, 5),
+        "SKU07": (392, 7),
+        "SKU08": (360, 7),
+        "SKU09": (592, 6),
+        "SKU10": (519, 5),
+        "SKU11": (539, 5),
+    }
+    shipping = {
+        "north": (11, 6, 3637),
+        "south": (26, 4, 4797),
+        "west": (52, 4, 2112),
+    }
+    member_percent = 12
+
+    subtotal = 0
+    weight = 0
+    for sku, qty in lines:
+        price, item_weight = catalog[sku]
+        subtotal += price * qty
+        weight += item_weight * qty
+
+    if member:
+        discount = subtotal * member_percent // 100
+    else:
+        discount = 0
+
+    base, unit, free = shipping[region]
+    if weight == 0 or subtotal - discount >= free:
+        ship = 0
+    else:
+        ship = base + unit * weight
+
+    total = subtotal - discount + ship
+    return {
+        "subtotal": subtotal,
+        "discount": discount,
+        "shipping": ship,
+        "total": total,
+    }

@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer only Python source defining invoice; no imports, attributes, decorators, top-level executable code. Need implement invoice(lines, region, member) from repository export. Need infer region object? The prompt: \"Implement invoice(lines, region, member) from this repository export. Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code. Loops including while, indexing, comprehensions and safe builtins are allowed. Do not mutate inputs. lines is a list of [sku,quantity] with nonnegative integer quantities; duplicates combine naturally. Inputs use only SKU00 through SKU11 and regions north,south,west. Other catalog files belong to the wider repository. Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below. subtotal=sum(price*quantity), weight=sum(weight*quantity). Members receive discount=floor(subtotal*member_percent/100), others0. shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight. Return exactly a dict with subtotal,discount,shipping,total where total=subtotal-discount+shipping, all integers.\"\n\nNeed produce Python source defining invoice. Need know how region and member passed? Likely region is object/dict? The export includes shipping/north.json etc with region, base, unit, free. policy/member.json member_percent. But function signature invoice(lines, region, member). Need determine expected types. \"region\" maybe string? \"member\" maybe bool? The prompt says \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" \"member_percent are defined in their files below.\" It says \"Members receive discount=floor(subtotal*member_percent/100), others0.\" So member likely boolean? Or member object? Need infer from typical benchmark? This looks like a code generation task from repository export. They provide catalog files and shipping files and policy/member.json. Need implement invoice(lines, region, member). The function likely receives region as string? member as bool? Let's parse wording: \"Implement invoice(lines, region, member) from this repository export.\" \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" \"Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below.\" \"Members receive discount=floor(subtotal*member_percent/100), others0.\" So member is likely boolean indicating membership. region is likely string \"north\"/\"south\"/\"west\". But the export has shipping files with region field. Could region be a dict? The function signature invoice(lines, region, member) maybe region is a string, member is bool. Need decide.\n\nWe need return only Python source defining invoice. No imports, attributes, decorators, top-level executable code. Loops allowed. We can define helper data inside function? \"no imports, attributes, decorators, or top-level executable code.\" We can define nested functions? Probably okay. But \"Return only Python source defining invoice\" means just def invoice(...): ... No top-level code. We can include dictionaries inside function. Need not mutate inputs.\n\nNeed map SKU00..SKU11 to price/weight from catalog files. The export includes many AUX files but only SKU00 through SKU11 are relevant. We need extract prices/weights for SKU00..SKU11 from the export. Let's find them:\n\nSKU00: {\"sku\":\"SKU00\",\"price\":800,\"weight\":3}\nSKU01: {\"sku\":\"SKU01\",\"price\":779,\"weight\":4}\nSKU02: {\"sku\":\"SKU02\",\"price\":827,\"weight\":7}\nSKU03: {\"sku\":\"SKU03\",\"price\":216,\"weight\":1}\nSKU04: {\"sku\":\"SKU04\",\"price\":431,\"weight\":3}\nSKU05: {\"sku\":\"SKU05\",\"price\":813,\"weight\":7}\nSKU06: {\"sku\":\"SKU06\",\"price\":395,\"weight\":4}\nSKU07: {\"sku\":\"SKU07\",\"price\":256,\"weight\":2}\nSKU08: {\"sku\":\"SKU08\",\"price\":760,\"weight\":4}\nSKU09: {\"sku\":\"SKU09\",\"price\":151,\"weight\":2}\nSKU10: {\"sku\":\"SKU10\",\"price\":395,\"weight\":2}\nSKU11: {\"sku\":\"SKU11\",\"price\":566,\"weight\":7}\n\nCheck SKU10: {\"sku\":\"SKU10\",\"price\":395,\"weight\":2} yes.\nSKU11: {\"sku\":\"SKU11\",\"price\":566,\"weight\":7} yes.\n\nShipping:\nnorth: base 26, unit 4, free 3641\nsouth: base 74, unit 2, free 2292\nwest: base 43, unit 5, free 4165\n\nmember_percent: 15\n\nNeed implement invoice(lines, region, member). region likely string. member likely bool. But what if region is dict? The prompt says \"region.free\", \"region.base\", \"region.unit\" in description: \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" That suggests region is an object with attributes base, unit, free. But the export has shipping files as JSON with keys. In Python, if region is passed as a dict, we'd use region[\"free\"], etc. The description uses dot notation \"region.free\", which might imply an object. However, the function signature invoice(lines, region, member) and the export files are JSON. In many such tasks, the function receives region as a string and member as bool, and we need to look up shipping config from a global? But no imports, no top-level code. We can embed the shipping data in the function. The description says \"region.free\" etc. Could be that region is a dict with keys \"base\", \"unit\", \"free\". Or region is a string and we map to dict. The phrase \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" suggests region is a string like \"north\". \"member\" likely boolean. The description \"Members receive discount=floor(subtotal*member_percent/100), others0.\" suggests member is boolean. So we can implement with region as string and member as bool. But to be safe, we can handle both: if region is string, map to dict; if region is dict, use directly. But the prompt says \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" We can write code that checks type? That might be okay. But we need to be precise.\n\nLet's examine typical benchmark format. This looks like a task from \"RepoBench\" or similar? The prompt: \"Independent repository/export 779771144077. Implement invoice(lines, region, member) from this repository export. Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code. Loops including while, indexing, comprehensions and safe builtins are allowed. Do not mutate inputs. lines is a list of [sku,quantity] with nonnegative integer quantities; duplicates combine naturally. Inputs use only SKU00 through SKU11 and regions north,south,west. Other catalog files belong to the wider repository. Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below. subtotal=sum(price*quantity), weight=sum(weight*quantity). Members receive discount=floor(subtotal*member_percent/100), others0. shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight. Return exactly a dict with subtotal,discount,shipping,total where total=subtotal-discount+shipping, all integers.\"\n\nThis is likely from a dataset where the function signature is given, and the repository export contains files. The function is expected to use the data from the files. The region and member are probably passed as strings/booleans. The description uses \"region.free\" which might be a typo for region[\"free\"] or region.free if region is an object. But since we are writing Python source, we can define a dict for shipping and use region as key. The member is likely a boolean. The member_percent is 15.\n\nWe need to write invoice function. It should compute subtotal and weight by iterating over lines. For each line, sku and quantity. Look up price and weight from a dict. Sum price*quantity and weight*quantity. Then discount = floor(subtotal * member_percent / 100) if member else 0. Note: floor for positive numbers is integer division //. Since all integers, subtotal * 15 // 100. Then shipping: if weight == 0 or subtotal - discount >= free: 0 else base + unit * weight. Then total = subtotal - discount + shipping. Return dict.\n\nWe need to embed the SKU data. We can define a dict inside the function. Since no top-level code, we can define it inside invoice. That's fine.\n\nWe need to handle region. If region is a string, we map to shipping dict. If region is a dict, we use it directly. But the prompt says \"region.free\" etc. Maybe region is an object with attributes. But in Python, we can't easily create an object without class definition. The function signature invoice(lines, region, member) suggests region is passed in. The test harness might pass a dict or an object. To be robust, we can write code that works for both string and dict. For example:\n\ndef invoice(lines, region, member):\n    catalog = {...}\n    shipping = {\n        \"north\": {\"base\": 26, \"unit\": 4, \"free\": 3641},\n        \"south\": {\"base\": 74, \"unit\": 2, \"free\": 2292},\n        \"west\": {\"base\": 43, \"unit\": 5, \"free\": 4165},\n    }\n    if isinstance(region, str):\n        ship = shipping[region]\n    else:\n        ship = region\n    base = ship[\"base\"] if isinstance(ship, dict) else ship.base\n    unit = ship[\"unit\"] if isinstance(ship, dict) else ship.unit\n    free = ship[\"free\"] if isinstance(ship, dict) else ship.free\n    ...\n\nBut the prompt says \"no imports, attributes, decorators\". Using isinstance is a builtin, allowed? \"safe builtins are allowed\". isinstance is safe. But maybe they want simple code. The description uses \"region.free\", which implies attribute access. If region is an object, we can use region.free. But if it's a dict, we need region[\"free\"]. Which one is expected? The export files are JSON, so if they load them, they might be dicts. But the function signature invoice(lines, region, member) might be called with region as a string, and the function is supposed to look up the shipping config from a global? But no top-level code allowed, so we must embed the data. The description says \"shipping base/unit/free threshold and member_percent are defined in their files below.\" So we need to use those values. The function receives region, so it probably receives the region name (string) and member (bool). The shipping data is in the files, so we embed it.\n\nLet's check the wording: \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" This suggests region is one of those strings. \"member_percent are defined in their files below.\" So member is likely a boolean indicating if the customer is a member. The function signature invoice(lines, region, member) - region is string, member is bool.\n\nThus, we can write:\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (800, 3),\n        \"SKU01\": (779, 4),\n        \"SKU02\": (827, 7),\n        \"SKU03\": (216, 1),\n        \"SKU04\": (431, 3),\n        \"SKU05\": (813, 7),\n        \"SKU06\": (395, 4),\n        \"SKU07\": (256, 2),\n        \"SKU08\": (760, 4),\n        \"SKU09\": (151, 2),\n        \"SKU10\": (395, 2),\n        \"SKU11\": (566, 7),\n    }\n    shipping = {\n        \"north\": (26, 4, 3641),\n        \"south\": (74, 2, 2292),\n        \"west\": (43, 5, 4165),\n    }\n    member_percent = 15\n    subtotal = 0\n    weight = 0\n    for sku, qty in lines:\n        price, w = catalog[sku]\n        subtotal += price * qty\n        weight += w * qty\n    discount = subtotal * member_percent // 100 if member else 0\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        shipping_cost = 0\n    else:\n        shipping_cost = base + unit * weight\n    total = subtotal - discount + shipping_cost\n    return {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": shipping_cost, \"total\": total}\n\nThis is simple and meets requirements. But wait: \"duplicates combine naturally\" - our loop handles duplicates by summing. \"Do not mutate inputs\" - we don't. \"Return exactly a dict with subtotal,discount,shipping,total\" - we do.\n\nCheck if member could be something else? The prompt says \"Members receive discount=floor(subtotal*member_percent/100), others0.\" So member is boolean. If member is True, apply discount. If False, 0.\n\nWhat if region is passed as a dict? The description uses \"region.free\", which might imply an object. But if the test harness passes a dict, our code would fail because shipping[region] expects string. To be safe, we can handle both. But the prompt says \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" That strongly suggests region is a string. Also, the function signature invoice(lines, region, member) - region is likely a string. The shipping files have \"region\":\"north\", etc. So region is the string.\n\nLet's double-check the SKU data. I extracted from the export. Let's verify each SKU:\n\nSKU00: price 800, weight 3. (from FILE catalog/SKU00.json)\nSKU01: price 779, weight 4. (SKU01.json)\nSKU02: price 827, weight 7. (SKU02.json)\nSKU03: price 216, weight 1. (SKU03.json)\nSKU04: price 431, weight 3. (SKU04.json)\nSKU05: price 813, weight 7. (SKU05.json)\nSKU06: price 395, weight 4. (SKU06.json)\nSKU07: price 256, weight 2. (SKU07.json)\nSKU08: price 760, weight 4. (SKU08.json)\nSKU09: price 151, weight 2. (SKU09.json)\nSKU10: price 395, weight 2. (SKU10.json)\nSKU11: price 566, weight 7. (SKU11.json)\n\nCheck SKU10: In export, FILE catalog/SKU10.json {\"sku\":\"SKU10\",\"price\":395,\"weight\":2}. Yes.\nSKU11: {\"sku\":\"SKU11\",\"price\":566,\"weight\":7}. Yes.\n\nShipping:\nnorth: base 26, unit 4, free 3641.\nsouth: base 74, unit 2, free 2292.\nwest: base 43, unit 5, free 4165.\n\nmember_percent: 15.\n\nNow, the prompt says \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" So we should output just the function definition. No extra text. We can include the dictionaries inside the function. That's fine.\n\nWe need to ensure no top-level executable code. So just def invoice(...): ...\n\nWe should not use any imports. We don't need any.\n\nWe should not use attributes? \"no imports, attributes, decorators\" - attributes might mean we shouldn't use attribute access like region.free? But we are using dict keys. That's fine. The restriction \"no attributes\" might mean we cannot define classes or use self? Actually \"no imports, attributes, decorators\" likely means the code should not contain import statements, attribute definitions (like class attributes), or decorators. Using dict keys is fine.\n\nWe can write the function as above.\n\nBut wait: The prompt says \"Loops including while, indexing, comprehensions and safe builtins are allowed.\" So we can use for loops, indexing, etc.\n\nLet's consider if member is not boolean but an object? The prompt says \"member\" in signature. It might be a boolean. The description: \"Members receive discount=floor(subtotal*member_percent/100), others0.\" So member is likely a boolean indicating if the customer is a member. So `if member:` is correct.\n\nWhat if region is passed as a dict? The description uses \"region.free\", which is attribute access. If region is an object, we would use region.free. But we don't have the class definition. The export files are JSON, so if they are loaded, they become dicts. The function signature invoice(lines, region, member) might be called with region as a string, and the function is supposed to look up the shipping config from a global? But no top-level code allowed, so we must embed the data. The description says \"shipping base/unit/free threshold and member_percent are defined in their files below.\" So we need to use those values. The function receives region, so it probably receives the region name (string) and member (bool). The shipping data is in the files, so we embed it.\n\nI think the simple string-based implementation is correct.\n\nLet's write the final code.\n\nWe need to output only Python source. So:\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (800, 3),\n        \"SKU01\": (779, 4),\n        \"SKU02\": (827, 7),\n        \"SKU03\": (216, 1),\n        \"SKU04\": (431, 3),\n        \"SKU05\": (813, 7),\n        \"SKU06\": (395, 4),\n        \"SKU07\": (256, 2),\n        \"SKU08\": (760, 4),\n        \"SKU09\": (151, 2),\n        \"SKU10\": (395, 2),\n        \"SKU11\": (566, 7),\n    }\n    shipping = {\n        \"north\": (26, 4, 3641),\n        \"south\": (74, 2, 2292),\n        \"west\": (43, 5, 4165),\n    }\n    member_percent = 15\n    subtotal = 0\n    weight = 0\n    for sku, qty in lines:\n        price, w = catalog[sku]\n        subtotal += price * qty\n        weight += w * qty\n    discount = subtotal * member_percent // 100 if member else 0\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        shipping_cost = 0\n    else:\n        shipping_cost = base + unit * weight\n    total = subtotal - discount + shipping_cost\n    return {\"subtotal\": subtotal, \"discount\": discount, \"shipping\": shipping_cost, \"total\": total}\n"
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794896593.2962286,
+    "wall_finished_unix": 1794896638.531406,
+    "response_s": 45.23497257300187,
+    "first_output_delta_s": 16.578818752081133,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 16.578818752081133,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 45.231747099081986,
+    "output_chunk_count": 632,
+    "completion_tokens": 4096,
+    "completion_tokens_per_response_second": 90.54940827895328,
+    "generation_span_normalized_tps": 142.91732944038267,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.05724595801439136,
+    "usage": {
+      "prompt_tokens": 65516,
+      "total_tokens": 69612,
+      "completion_tokens": 4096,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4093
+      }
+    },
+    "finish_reason": "length",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.4825949367088604,
+        "draft_acceptance_rate": 0.36550632911392406,
+        "acceptance_histogram": [
+          88,
+          91,
+          84,
+          65,
+          36,
+          41,
+          22,
+          26,
+          19,
+          15,
+          10,
+          11,
+          3,
+          3,
+          5,
+          113
+        ],
+        "num_spec_steps": 632,
+        "num_accepted_draft_tokens": 3465,
+        "num_draft_tokens": 9480,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 9480
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.4825949367088604,
+      "draft_acceptance_rate": 0.36550632911392406,
+      "acceptance_histogram": [
+        88,
+        91,
+        84,
+        65,
+        36,
+        41,
+        22,
+        26,
+        19,
+        15,
+        10,
+        11,
+        3,
+        3,
+        5,
+        113
+      ],
+      "num_spec_steps": 632,
+      "num_accepted_draft_tokens": 3465,
+      "num_draft_tokens": 9480,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 9480
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 4093,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}

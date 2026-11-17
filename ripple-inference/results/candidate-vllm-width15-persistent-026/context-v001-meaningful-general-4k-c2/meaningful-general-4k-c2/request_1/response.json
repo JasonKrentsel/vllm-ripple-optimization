@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n{\"accounts\":[{\"id\":\"A000\",\"revision\":3,\"status\":\"review\",\"quota\":51},{\"id\":\"A001\",\"revision\":3,\"status\":\"active\",\"quota\":850},{\"id\":\"A002\",\"revision\":3,\"status\":\"active\",\"quota\":618},{\"id\":\"A003\",\"revision\":3,\"status\":\"paused\",\"quota\":706},{\"id\":\"A004\",\"revision\":3,\"status\":\"review\",\"quota\":564},{\"id\":\"A005\",\"revision\":3,\"status\":\"paused\",\"quota\":515},{\"id\":\"A006\",\"revision\":3,\"status\":\"paused\",\"quota\":151},{\"id\":\"A007\",\"revision\":3,\"status\":\"review\",\"quota\":328},{\"id\":\"A008\",\"revision\":3,\"status\":\"paused\",\"quota\":625},{\"id\":\"A009\",\"revision\":3,\"status\":\"active\",\"quota\":92},{\"id\":\"A010\",\"revision\":3,\"status\":\"paused\",\"quota\":346},{\"id\":\"A011\",\"revision\":3,\"status\":\"active\",\"quota\":186},{\"id\":\"A012\",\"revision\":3,\"status\":\"paused\",\"quota\":548},{\"id\":\"A013\",\"revision\":3,\"status\":\"review\",\"quota\":835},{\"id\":\"A014\",\"revision\":3,\"status\":\"active\",\"quota\":264},{\"id\":\"A015\",\"revision\":3,\"status\":\"active\",\"quota\":418}],\"total_quota\":7097}",
+    "reasoning_content": "We need answer only final JSON object no markdown. Need reconcile requested IDs A000-A015, select highest revision per account, include exactly id,revision,status,quota. Sort accounts by id and total_quota? Wording: \"Return one JSON object with accounts sorted by id and total_quota. Each account must include exactly id,revision,status,quota. total_quota sums the selected quotas.\" Need parse: likely JSON object with accounts array sorted by id, and total_quota field. \"accounts sorted by id and total_quota\" maybe means object has accounts sorted by id, and total_quota. Need output one JSON object. Need compute selected highest revision for each requested A000..A015 from export. Need ignore B accounts. Need ensure highest revision per id. Let's extract A entries.\n\nList A entries:\n\nA000:\nrev1 paused quota732\nrev3 review quota51\nrev2 paused quota68\nHighest rev3 -> status review quota51.\n\nA001:\nrev1 paused quota118\nrev3 active quota850\nrev2 review quota157\nHighest rev3 -> active quota850.\n\nA002:\nrev1 active quota130\nrev3 active quota618\nrev2 review quota638\nHighest rev3 -> active quota618.\n\nA003:\nrev1 paused quota35\nrev3 paused quota706\nrev2 review quota406\nHighest rev3 -> paused quota706.\n\nA004:\nrev1 active quota488\nrev3 review quota564\nrev2 paused quota339\nHighest rev3 -> review quota564.\n\nA005:\nrev1 review quota445\nrev3 paused quota515\nrev2 paused quota258\nHighest rev3 -> paused quota515.\n\nA006:\nrev1 active quota307\nrev3 paused quota151\nrev2 active quota468\nHighest rev3 -> paused quota151.\n\nA007:\nrev1 paused quota147\nrev3 review quota328\nrev2 paused quota656\nHighest rev3 -> review quota328.\n\nA008:\nrev1 review quota836\nrev3 paused quota625\nrev2 review quota252\nHighest rev3 -> paused quota625.\n\nA009:\nrev1 review quota34\nrev3 active quota92\nrev2 review quota34\nHighest rev3 -> active quota92.\n\nA010:\nrev1 paused quota802\nrev3 paused quota346\nrev2 active quota245\nHighest rev3 -> paused quota346.\n\nA011:\nrev1 active quota32\nrev3 active quota186\nrev2 paused quota297\nHighest rev3 -> active quota186.\n\nA012:\nrev1 active quota229\nrev3 paused quota548\nrev2 active quota324\nHighest rev3 -> paused quota548.\n\nA013:\nrev1 paused quota714\nrev3 review quota835\nrev2 paused quota800\nHighest rev3 -> review quota835.\n\nA014:\nrev1 active quota770\nrev3 active quota264\nrev2 review quota478\nHighest rev3 -> active quota264.\n\nA015:\nrev1 paused quota790\nrev3 active quota418\nrev2 review quota672\nHighest rev3 -> active quota418.\n\nNeed total_quota sum selected quotas. Let's sum carefully.\n\nA000 51\nA001 850 -> 901\nA002 618 -> 1519\nA003 706 -> 2225\nA004 564 -> 2789\nA005 515 -> 3304\nA006 151 -> 3455\nA007 328 -> 3783\nA008 625 -> 4408\nA009 92 -> 4500\nA010 346 -> 4846\nA011 186 -> 5032\nA012 548 -> 5580\nA013 835 -> 6415\nA014 264 -> 6679\nA015 418 -> 7097\n\nTotal 7097. Need verify arithmetic. Let's recalc with grouping:\n51+850=901\n+618=1519\n+706=2225\n+564=2789\n+515=3304\n+151=3455\n+328=3783\n+625=4408\n+92=4500\n+346=4846\n+186=5032\n+548=5580\n+835=6415\n+264=6679\n+418=7097 yes.\n\nNeed output JSON object. Format? \"Return one JSON object with accounts sorted by id and total_quota. Each account must include exactly id,revision,status,quota. total_quota sums the selected quotas.\" Could be:\n{\"accounts\":[{\"id\":\"A000\",\"revision\":3,\"status\":\"review\",\"quota\":51}, ...],\"total_quota\":7097}\nNeed ensure accounts sorted by id. IDs A000..A015 lexicographic same numeric. Include exactly fields in each account. total_quota maybe top-level. \"accounts sorted by id and total_quota\" maybe \"accounts sorted by id and total_quota\" means sort accounts by id, and include total_quota. Could also mean object with \"accounts\" sorted by id and \"total_quota\". We'll do that.\n\nNeed no markdown. Final only JSON. Ensure valid JSON, no trailing commas. Let's craft.\n\nCheck statuses exactly from selected:\nA000 rev3 review quota51\nA001 rev3 active quota850\nA002 rev3 active quota618\nA003 rev3 paused quota706\nA004 rev3 review quota564\nA005 rev3 paused quota515\nA006 rev3 paused quota151\nA007 rev3 review quota328\nA008 rev3 paused quota625\nA009 rev3 active quota92\nA010 rev3 paused quota346\nA011 rev3 active quota186\nA012 rev3 paused quota548\nA013 rev3 review quota835\nA014 rev3 active quota264\nA015 rev3 active quota418\n\nNeed maybe \"revision\" numeric. Yes.\n\nLet's final."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794896017.144862,
+    "wall_finished_unix": 1794896039.0382452,
+    "response_s": 21.893323280964978,
+    "first_output_delta_s": 14.952782681910321,
+    "first_content_delta_s": 21.12765357689932,
+    "first_reasoning_delta_s": 14.952782681910321,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 21.892636192962527,
+    "output_chunk_count": 155,
+    "completion_tokens": 1495,
+    "completion_tokens_per_response_second": 68.28565863729875,
+    "generation_span_normalized_tps": 215.27831929315218,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.19702582992613316,
+    "usage": {
+      "prompt_tokens": 4087,
+      "total_tokens": 5582,
+      "completion_tokens": 1495,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1206
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 9.64516129032258,
+        "draft_acceptance_rate": 0.5763440860215053,
+        "acceptance_histogram": [
+          13,
+          12,
+          9,
+          14,
+          9,
+          6,
+          7,
+          2,
+          6,
+          5,
+          1,
+          3,
+          2,
+          2,
+          0,
+          64
+        ],
+        "num_spec_steps": 155,
+        "num_accepted_draft_tokens": 1340,
+        "num_draft_tokens": 2325,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 2325
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 9.64516129032258,
+      "draft_acceptance_rate": 0.5763440860215053,
+      "acceptance_histogram": [
+        13,
+        12,
+        9,
+        14,
+        9,
+        6,
+        7,
+        2,
+        6,
+        5,
+        1,
+        3,
+        2,
+        2,
+        0,
+        64
+      ],
+      "num_spec_steps": 155,
+      "num_accepted_draft_tokens": 1340,
+      "num_draft_tokens": 2325,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 2325
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 283,
+    "retokenized_reasoning_tokens": 1206,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
