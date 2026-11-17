@@ -29,7 +29,7 @@ for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'la
     selected.update(root.glob(name))
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
-                           ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py']),
+                           ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py','*.json']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
                            ('plugins',['**/*.py','**/*.json','**/*.dist-info/METADATA','**/*.dist-info/entry_points.txt']),
                            ('resume-analysis-v001',['*.py','package-manifest.json']),
