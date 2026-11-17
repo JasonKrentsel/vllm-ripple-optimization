@@ -1,0 +1,19 @@
+{
+  "model": "ripple",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Independent input archive 15825890881419.\nImplement all four functions below in one complete Python module. Return only Python source. No imports, attribute access, decorators, or top-level executable code. Use function definitions, loops, indexing, comprehensions, and safe builtins. Do not mutate inputs. List concatenation is available instead of append.\n\nRepair window_sums in code_window_sums.py. window_sums(values, width) returns sums of every contiguous full window of width, left to right. width is a positive integer. If width exceeds input length, return []. Values are integers. Do not mutate inputs. \n\nRepair balances in code_ledger.py. balances(rows) takes [account, integer_delta] rows. Sum deltas by account, omit accounts with zero balance, and return [account,balance] rows sorted lexicographically by account. Negative balances are allowed. Do not mutate inputs. \n\nRepair lru_misses in code_lru.py. lru_misses(capacity, requests) returns cache misses for an initially empty least-recently-used cache. Requests are strings. A hit refreshes recency; a miss inserts the item, evicting the least recently used item if needed. capacity is nonnegative; capacity 0 means every request misses. Do not mutate inputs. \n\nRepair reconcile in code_event_reconcile.py. reconcile(events) receives [key, integer_timestamp, value] rows in arbitrary timestamp order. For each key choose greatest timestamp; ties choose the last input row. A winning value of None is a tombstone and omits the key. Return [key,value] rows sorted by key. Other values are strings. Do not mutate inputs. \n\nThese initial implementations are defective:\ndef window_sums(values, width):\n    return [sum(values[i:i + width]) for i in range(len(values))]\n\ndef balances(rows):\n    return sorted(rows)\n\ndef lru_misses(capacity, requests):\n    return len(set(requests))\n\ndef reconcile(events):\n    return [[row[0], row[2]] for row in events if row[2] is not None]\n"
+    }
+  ],
+  "max_tokens": 8192,
+  "temperature": 0,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true,
+    "continuous_usage_stats": true
+  },
+  "chat_template_kwargs": {
+    "clear_thinking": false
+  }
+}
