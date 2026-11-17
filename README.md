@@ -1,6 +1,6 @@
 # Ripple NVFP4 inference: pinned vLLM deployment
 
-**Deploy on an RTX PRO 5000 Blackwell 72 GB:** follow [DEPLOY-RTX5000-72GB.md](ripple-inference/DEPLOY-RTX5000-72GB.md). Use its automatic actual-CUDA-memory sizing launcher; do not copy the 96 GB card's `0.655` fraction.
+**Deploy on a generic Ubuntu host with Docker and an RTX PRO 5000 Blackwell 72 GB:** follow [DEPLOY-RTX5000-72GB.md](ripple-inference/DEPLOY-RTX5000-72GB.md). Use its automatic actual-CUDA-memory sizing launcher; do not copy the 96 GB card's `0.655` fraction.
 
 The current balanced deployment is [run028](ripple-inference/configs/candidate-vllm-final-width15-028.json). It is running on Pod A with a persistent memory guard. Streaming, JSON-schema output, actual tool execution, reasoning/history and two independent near-128K requests passed. Recorded whole-device peak: **68,613,373,952 bytes**, below the **70,000,000,000-byte** limit. Actual RTX PRO5000 72 GB execution has not been tested; the guide makes sizing automatic and provides target-hardware acceptance checks. It does not claim unseen-hardware certification.
 

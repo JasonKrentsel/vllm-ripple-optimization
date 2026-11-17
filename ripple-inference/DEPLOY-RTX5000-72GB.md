@@ -13,17 +13,18 @@ These are workload choices, not a universal speed ranking. The measured long C2 
 
 ## 1. Start the pinned Linux environment
 
-Use a dedicated single visible SM120 GPU, Linux x86-64, a compatible NVIDIA host driver, and the recorded image:
+On the Ubuntu host, install Docker, a compatible NVIDIA driver, and the [NVIDIA Container Toolkit configured for Docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html). Confirm `nvidia-smi` works on the host and Docker can access the GPU before proceeding. Use a dedicated single visible SM120 GPU and the recorded image below. The image is publicly distributed under Runpod’s name but runs as a normal Docker container: no Runpod account, API, or service is needed.
 
 ```text
 runpod/pytorch@sha256:0e4233027c75e504110202dfd5c5ccc0b315826d9c5cb808738982dffcfda2ec
 ```
 
-Allocate a 200 GB workspace for the recorded setup. Models, environment, generated caches and logs need persistent storage if they must survive pod deletion. There is no independently established minimum host-RAM requirement here. The recorded pinned-image environment provided Python 3.12.3 and CUDA 13.2 compiler tools at `/usr/local/cuda/bin`; the launcher verifies them. Do not substitute a runtime-only CUDA image. CUDA `nvcc`/`ptxas`, Ninja and a C++ compiler are needed for cold kernel compilation. The tested host drivers were 595.91.07 and 595.112.07; the host driver is not part of the Python lock.
+Allocate a 200 GB workspace for the recorded setup. Models, environment, generated caches and logs need persistent storage across container removal or host restarts. There is no independently established minimum host-RAM requirement here. The recorded pinned-image environment provided Python 3.12.3 and CUDA 13.2 compiler tools at `/usr/local/cuda/bin`; the launcher verifies them. Do not substitute a runtime-only CUDA image. CUDA `nvcc`/`ptxas`, Ninja and a C++ compiler are needed for cold kernel compilation. The tested host drivers were 595.91.07 and 595.112.07; the host driver is not part of the Python lock.
 
-On Runpod, SSH enters this container. On your own Linux Docker host, use a persistent workspace and **host networking**:
+On the Ubuntu host, create a persistent workspace and use **host networking**:
 
 ```bash
+sudo mkdir -p /srv/ripple-workspace
 docker run -d --name ripple-72gb --gpus '"device=0"' --network host \
   --ipc=host -v /srv/ripple-workspace:/workspace \
   --entrypoint /bin/bash \
@@ -41,7 +42,7 @@ Run inside the container as the workspace owner. The private clone requires your
 ```bash
 set -euo pipefail
 cd /workspace
-git clone --branch ripple-deploy-2026-11-17 --single-branch \
+git clone --branch main --single-branch \
   https://github.com/JasonKrentsel/vllm-ripple-optimization.git ripple-source
 SOURCE=/workspace/ripple-source/ripple-inference
 ROOT=/workspace/ripple-opt
@@ -134,10 +135,10 @@ Normal tool calling and JSON-schema structured outputs passed on the final 96 GB
 
 ## 5. Connect and operate privately
 
-From your workstation, tunnel to the current SSH host/port shown by your provider (or your own host):
+On the Ubuntu host, connect directly to `http://127.0.0.1:8000/v1`. From another machine, tunnel to the Ubuntu host over SSH:
 
 ```bash
-ssh -p SSH_PORT -N -L 18000:127.0.0.1:8000 root@SSH_HOST
+ssh -p SSH_PORT -N -L 18000:127.0.0.1:8000 USER@UBUNTU_HOST
 ```
 
 Use OpenAI-compatible base URL `http://127.0.0.1:18000/v1`, model `ripple`, and the API key stored with mode 600 at `/workspace/ripple-opt/secrets/api.key`. Read it through your trusted SSH session or secret manager; do not commit or paste it into logs. The local test helper supplies it from the file without command-line disclosure. Keep all management routes behind this private connection.
@@ -148,4 +149,4 @@ To stop only this owned run, use the preserved ownership-checking helper:
 "$PY" "$ROOT/stop_run.py" "$RUN_ID"
 ```
 
-For another run, retain the evidence and use a fresh run ID with the launcher. If the host reboots, start the container again, then launch a fresh ID against the retained pinned files/caches. Pod B used for the comparison was stopped and released from GPU service; this guide does not depend on reconnecting to it.
+For another run, retain the evidence and use a fresh run ID with the launcher. If the host reboots, start the container again, then launch a fresh ID against the retained pinned files/caches. The Docker container and workspace on the Ubuntu host are independent of the benchmark pods.
