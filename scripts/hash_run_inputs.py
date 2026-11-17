@@ -26,6 +26,9 @@ for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
                            ('plugins',['**/*.py','**/*.json']),
+                           ('matrix-plan-002',['*.py','*.json','*.sh']),
+                           ('prepared/matrix-plan-002',['**/*.json']),
+                           ('cold-serving-launch-v001',['*.py','*.json']),
                            ('sglang-candidate',['*.py','*.json','*.jinja']),
                            ('environment',['**/requirements.lock','**/requirements.in','**/freeze.txt'])]:
     for pattern in patterns:
