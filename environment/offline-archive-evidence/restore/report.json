@@ -1,0 +1,98 @@
+{
+  "started_utc": "2026-11-17T01:01:55.445825+00:00",
+  "initially_absent_paths": {
+    "environment": "/workspace/ripple-opt/venvs/vllm-offline-check-001",
+    "cache": "/workspace/ripple-offline-cache-check-001"
+  },
+  "uv_version": "uv 0.13.4 (x86_64-unknown-linux-musl)",
+  "uv_binary_sha256": "de77a01a86452cc465a734257b5a2073d41115d1b8bbfe84ac636af53851b499",
+  "uv_source_path": "/usr/bin/uv",
+  "script_sha256": "2fb1f3d2b7c2778ad5a5afb5ada446465ef3941aff245251fa12ad424cf87d58",
+  "input_sha256": {
+    "archived-v003.json": "ee803891620b8737ce59988f2671d7b1406b5d4b67a0cf420409505f3d76d45b",
+    "offline.requirements.lock": "2a8990cff1b8a8f8befcc503cd30390ddee45f56440ff9e55de61e8b6c0a0a78",
+    "provenance.json": "0006483c744fb648bb2a43cca11d9c943d160733516ff9fe4463673b1b7df071",
+    "verify_environment_v001.py": "a581303106cd40c28c877fc6a47941d2666076a3b27bdc36f62e9a3be1fe67ba"
+  },
+  "network_controls": {
+    "UV_OFFLINE": "1",
+    "UV_PYTHON_DOWNLOADS": "never",
+    "no_index": true,
+    "os_network_namespace_isolation": false
+  },
+  "scope": "Package restore and metadata check only. Cold GPU serving remains a separate validation.",
+  "commands": [
+    {
+      "name": "create-venv",
+      "argv": [
+        "/usr/bin/uv",
+        "venv",
+        "--python",
+        "/usr/bin/python3.12",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "/usr/bin/uv",
+        "pip",
+        "sync",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "--offline",
+        "--no-index",
+        "--find-links",
+        "/workspace/ripple-artifact-archive/vllm-2deea9af-001/wheels",
+        "--require-hashes",
+        "/workspace/ripple-artifact-archive/vllm-2deea9af-001/offline.requirements.lock"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "dependency-check",
+      "argv": [
+        "/usr/bin/uv",
+        "pip",
+        "check",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "metadata-check",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "-I",
+        "-B",
+        "/workspace/ripple-artifact-archive/vllm-2deea9af-001/verify_environment_v001.py",
+        "--provenance",
+        "/workspace/ripple-artifact-archive/vllm-2deea9af-001/provenance.json",
+        "--provenance-sha256",
+        "0006483c744fb648bb2a43cca11d9c943d160733516ff9fe4463673b1b7df071",
+        "--expected-prefix",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001",
+        "--expected-count",
+        "199",
+        "--output",
+        "/workspace/ripple-artifact-archive/vllm-2deea9af-001/offline-restore-001/environment-check.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "freeze",
+      "argv": [
+        "/usr/bin/uv",
+        "pip",
+        "freeze",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "passed": true,
+  "finished_utc": "2026-11-17T01:02:05.781679+00:00"
+}
