@@ -50,7 +50,7 @@ def main():
     (output / 'controller.py').write_bytes(Path(__file__).read_bytes())
     report = {'run_id': args.run_id, 'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'gpu_uuid': uuid, 'started_unix': time.time(), 'steps': [], 'pass': False,
-              'capacity_output_tokens': 64,
+              'capacity_output_tokens': 2048,
               'scope': 'Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.'}
 
     def save():
@@ -78,12 +78,13 @@ def main():
                 ['--output', run / 'smoke', '--max-tokens', '2048', '--timeout', '300'])
         if json.loads((run / 'smoke/summary.json').read_text())['pass'] is not True:
             raise RuntimeError('Feature gate failed')
-        execute('capacity-reset', auth + [ROOT / 'reset_owned_prefix.py', args.run_id, '--label', 'capacity64'])
+        execute('capacity-reset', auth + [ROOT / 'reset_owned_prefix.py', args.run_id, '--label', 'capacity2048'])
         execute('capacity', auth + [ROOT / 'bench-v3-r2/ripple_bench.py', 'capacity'] + common +
-                ['--output', run / 'capacity64', '--max-tokens', '64', '--timeout', '1800', '--concurrency', '2',
+                ['--output', run / 'capacity', '--max-tokens', '2048', '--timeout', '1800', '--concurrency', '2',
                  '--context-tokens', '131072'])
-        execute('capacity-audit', [PYTHON, ROOT / 'bench-v3-r2/capacity_evidence.py', run / 'capacity64'])
-        if json.loads((run / 'capacity64/capacity-evidence.json').read_text())['strict_sampled_overlap_gate_pass'] is not True:
+        execute('capacity-audit', [PYTHON, ROOT / 'bench-v3-r2/capacity_evidence.py', run / 'capacity'])
+        capacity = json.loads((run / 'capacity/capacity-evidence.json').read_text())
+        if capacity['strict_sampled_overlap_gate_pass'] is not True or capacity['no_observed_preemptions'] is not True:
             raise RuntimeError('Strict simultaneous-capacity gate failed')
         report['feature_capacity_pass'] = True
         speed_pass = []
