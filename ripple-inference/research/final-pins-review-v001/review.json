@@ -1,0 +1,115 @@
+{
+  "scope": "Local source/config review only;026 live runtime archive and final measured qualification pending primary.",
+  "candidate_source_commit": "6d4d61e378dcb17314c54a4c0653d6c83d1077b8",
+  "config_changes_from024": [
+    "hypothesis",
+    "max_runtime_seconds",
+    "run_id"
+  ],
+  "command_identical_to024": true,
+  "environment_identical_to024": true,
+  "persistent_runtime_explicit_null": true,
+  "memory_limit_bytes": 70000000000,
+  "startup_timeout_seconds": 1200,
+  "model_pins": [
+    {
+      "repo": "RedHatAI/Ripple-65B-Preview-NVFP4",
+      "revision": "b23d6f294102d2266a77f166bd0a35574579810b",
+      "file_count": 14
+    },
+    {
+      "repo": "ricursiveAI/Ripple-65B-Preview-DFlash2",
+      "revision": "35609b3be3dd08a822b3ba1257c1ea5dd6f87632",
+      "file_count": 5
+    }
+  ],
+  "plugin_manifest_checks": [
+    {
+      "file": "baseline005-speculation.json",
+      "expected_sha256": "16e7d356ec497767760b8b0eec01ca7a3a35965489e5442306fc16d70f158bb8",
+      "actual_sha256": "c1212d11d48d9c7c8866b0d078635c4821aae559498f36822ac65c4e3e50e117",
+      "pass": false,
+      "local_bytes": 4337,
+      "exact_CRLF_reconstruction_matches_expected": true
+    },
+    {
+      "file": "candidate-vllm-prefill-runtime-003.json",
+      "expected_sha256": "604461a7937adaddaadd00ebdaf88ec18d5f757ff27fda6e032d211418978fbd",
+      "actual_sha256": "74a649505ca1196450d25cdd293a94179ea74a5f2fc581c426a7d80c79a9123f",
+      "pass": false,
+      "local_bytes": 1605,
+      "exact_CRLF_reconstruction_matches_expected": true
+    },
+    {
+      "file": "probe_runtime.py",
+      "expected_sha256": "d17a3d1ed6d3720878112660a2668e7e12008cad4d53a9b58b93185192a6672a",
+      "actual_sha256": "d17a3d1ed6d3720878112660a2668e7e12008cad4d53a9b58b93185192a6672a",
+      "pass": true,
+      "local_bytes": 15794,
+      "exact_CRLF_reconstruction_matches_expected": false
+    },
+    {
+      "file": "README.md",
+      "expected_sha256": "310465908239f6272fa63e9b97baa3e4c157aff734abf5c6982a5b1ca66eaa9c",
+      "actual_sha256": "310465908239f6272fa63e9b97baa3e4c157aff734abf5c6982a5b1ca66eaa9c",
+      "pass": true,
+      "local_bytes": 10861,
+      "exact_CRLF_reconstruction_matches_expected": false
+    },
+    {
+      "file": "ripple_prefill_reasoning.py",
+      "expected_sha256": "de648a550ca17f099b2cd23845c5b37a70ddade11b0babfaa9eabbfc8d165ec7",
+      "actual_sha256": "c7180bc8bdd21d9d26ccb50330a04869648d2ce76e67a023303222d4744b00ab",
+      "pass": false,
+      "local_bytes": 6982,
+      "exact_CRLF_reconstruction_matches_expected": true
+    },
+    {
+      "file": "test_probe_runtime.py",
+      "expected_sha256": "aac6ab202ef748da44e20448bd96a320ff21d0ed1fe7daa402d04852d014eb6f",
+      "actual_sha256": "aac6ab202ef748da44e20448bd96a320ff21d0ed1fe7daa402d04852d014eb6f",
+      "pass": true,
+      "local_bytes": 3712,
+      "exact_CRLF_reconstruction_matches_expected": false
+    }
+  ],
+  "source_sha256": {
+    "configs/candidate-vllm-width15-persistent-026.json": "eba78fe45e68cf34fc9be6487d80d0545e9a0e34d7962738aeadbc60eef636d7",
+    "configs/candidate-vllm-width15-reasoning-json-024.json": "846a309881ec24277f2a0301fd718d34140c716ecf47f525b1ce884eccc8bfc1",
+    "scripts/serve_guarded.py": "3186e786a61b5e1568fc097729ba22ab5d0bf1bb8efaa08b155bca6921e81cfa",
+    "scripts/hash_run_inputs.py": "17d54436d5dd07e543d8ea4596c6b22dcd1e348bc4af46a52507d92d6ad77fbf",
+    "environment/models.lock.json": "9782ea7236956ea3e7c025429bd7006c865abb733888043463726bd97bd2d09a",
+    "environment/requirements.lock": "c2e6d7563f88da1e7663c7fcdac47645ace9d71b44b358bd98e550054a6b7ab9",
+    "environment/requirements.in": "77d6d2b57d15d1fa16f04f5176130ffd124c281743141180d9487b927192e071",
+    "environment/fresh-rebuild-freeze-001.txt": "aeab13b75522990fb182b174803d3c1a552c44a3c0bfd2ad0647b4c47ead4c7d",
+    "plugins/ripple-prefill-v003/ripple_prefill_reasoning.py": "c7180bc8bdd21d9d26ccb50330a04869648d2ce76e67a023303222d4744b00ab",
+    "plugins/ripple-prefill-v003/manifest.json": "fe206e435819353794742bbc64f24ea7db9a7dff3b40fd2ddd7d33a644ae697c"
+  },
+  "version_pins": {
+    "vllm_commit": "2deea9af98f5d26334fa98cde44df2db4a09ba72",
+    "vllm_wheel_sha256": "8e4e78e2a16b790ac7d7a966cc43184b46f1ddccd153c9c4815a9ecf10c4d73b",
+    "torch": "2.14.0+cu132",
+    "flashinfer-python": "0.7.4",
+    "compressed-tensors": "0.20.1",
+    "xgrammar": "0.2.9"
+  },
+  "access": {
+    "bind": "127.0.0.1",
+    "key_source": "private secrets/api.key mode0600 -> VLLM_API_KEY environment; no key in argv or this report",
+    "server_dev_mode": "1 for local benchmark controls; loopback scope retained"
+  },
+  "limits": [
+    "Guard sampling is fail-stop, not a hardware allocation ceiling.",
+    "Plugin staging manifest retains historical CPU-only/unaccepted wording; runtime evidence is separate and should be linked without rewriting frozen plugin bytes.",
+    "026 initial runtime snapshot not present in local archive at review; exact deployed-byte checks remain pending.",
+    "Final source snapshot must include new benchmark packages and nested manifest dependencies before their first traffic.",
+    "No default promotion implied by config review."
+  ],
+  "historical024_snapshot": {
+    "sha256": "c9d2c76a361f54e764b45413256f1bab0159afe33588a90b10eeb9c7f0070c9c",
+    "matches_original_manifest": true,
+    "plugin_sha256": "de648a550ca17f099b2cd23845c5b37a70ddade11b0babfaa9eabbfc8d165ec7",
+    "plugin_bytes": 7149,
+    "plugin_matches_staging_manifest": true
+  }
+}
