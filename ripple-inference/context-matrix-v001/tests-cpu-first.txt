@@ -1,0 +1,71 @@
+test_all_context_sizes_and_independent_inputs (test_context.ContextTests.test_all_context_sizes_and_independent_inputs) ... ok
+test_distributed_document_integrity (test_context.ContextTests.test_distributed_document_integrity) ... ok
+test_executable_code_oracle (test_context.ContextTests.test_executable_code_oracle) ... ERROR
+test_independent_arithmetic_edge_cases (test_context.ContextTests.test_independent_arithmetic_edge_cases) ... ok
+test_json_oracle_and_wrong_or_duplicate_answers (test_context.ContextTests.test_json_oracle_and_wrong_or_duplicate_answers) ... ok
+
+======================================================================
+ERROR: test_executable_code_oracle (test_context.ContextTests.test_executable_code_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\context-matrix-v001\oracle.py", line 45, in check
+    (root / "code.py").write_text(source, encoding="utf-8")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 1008, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Jason\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7d115b14-180c-42c3-bd9b-25412369c029}\\Temp\\tmp8oyreeot\\code.py'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\shutil.py", line 707, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Jason\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7d115b14-180c-42c3-bd9b-25412369c029}\\Temp\\tmp8oyreeot'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\context-matrix-v001\test_context.py", line 64, in test_executable_code_oracle
+    self.assertTrue(check("repository_coding-99", source, "stop")["pass"])
+                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\context-matrix-v001\oracle.py", line 43, in check
+    with tempfile.TemporaryDirectory() as directory:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 1051, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 1055, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 1035, in _rmtree
+    _shutil.rmtree(name, onexc=onexc, dir_fd=dir_fd, _onexc_kwargs=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\shutil.py", line 859, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\shutil.py", line 711, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 999, in onexc
+    _resetperms_at(base, dir_fd, fullpath)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 314, in _resetperms_at
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 287, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\tempfile.py", line 273, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Jason\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7d115b14-180c-42c3-bd9b-25412369c029}\\Temp\\tmp8oyreeot'
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.821s
+
+FAILED (errors=1)
