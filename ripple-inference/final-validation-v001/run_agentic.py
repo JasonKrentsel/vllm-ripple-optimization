@@ -1,7 +1,6 @@
 """One frozen heldout agentic suite on an explicitly bound, already-owned server."""
 import argparse
 import ast
-import datetime
 import hashlib
 import json
 import os
@@ -14,7 +13,7 @@ import sys
 import time
 
 ROOT = Path("/workspace/ripple-opt")
-DEADLINE = datetime.datetime(2026, 11, 17, 7, 9, 59, tzinfo=datetime.timezone.utc).timestamp()
+HISTORICAL_DEADLINE = "2026-11-17T07:09:59Z"
 LIMIT = 70_000_000_000
 TASK_SHA = "c3c3dcb2a8d266a63af2a97c2deb4242844fc5aff1f1b9073905d7b27d0769c6"
 WORKER_SHA = "fba76a2b81dd420d5317861be69c8d966f787f5891520e3b46213a4b894cf22c"
@@ -123,8 +122,14 @@ def execute(args, *, root=ROOT, runner=run_process, query_gpu=gpu_uuid, now=time
         raise RuntimeError("Invalid concurrency or explicit manifest hash")
     if not re.fullmatch(r"GPU-[0-9a-fA-F-]+", args.expected_gpu_uuid):
         raise RuntimeError("Explicit GPU UUID required")
-    if now() >= DEADLINE - 60:
-        raise RuntimeError("Insufficient time before original goal deadline")
+    if type(args.max_runtime_seconds) is not int or not 120 <= args.max_runtime_seconds <= 7200:
+        raise RuntimeError("Explicit bounded runtime must be 120 through 7200 seconds")
+    deadline = now() + args.max_runtime_seconds
+    # Keep the venv entry point: resolving a symlink can select system Python.
+    python_path = Path(args.python)
+    if not python_path.is_absolute() or not python_path.is_file():
+        raise RuntimeError("An existing absolute virtual-environment Python entry point is required")
+    python = str(python_path)
     bound = bindings(args, root)
     run = root / "runs" / args.run_id
     identity = query_gpu()
@@ -133,8 +138,8 @@ def execute(args, *, root=ROOT, runner=run_process, query_gpu=gpu_uuid, now=time
     validate_owner = validate_owner or ownership_validator(root / "reset_owned_prefix.py")
 
     def ready(check_deadline=True):
-        if check_deadline and now() >= DEADLINE - 30:
-            raise RuntimeError("Original goal deadline reached")
+        if check_deadline and now() >= deadline - 30:
+            raise RuntimeError("Explicit operator runtime limit reached")
         if bindings(args, root) != bound:
             raise RuntimeError("Immutable run/source binding changed")
         state = read(run / "state.json")
@@ -175,7 +180,9 @@ def execute(args, *, root=ROOT, runner=run_process, query_gpu=gpu_uuid, now=time
     shutil.copyfile(HERE / "source-lock.json", out / "source-lock.json")
     report = {"run_id": args.run_id, "concurrency": args.concurrency, "first_use": role == "first",
               "prior_c2": prior, "gpu_uuid": identity, "input_binding": bound, "state_before": before,
-              "deadline_unix": DEADLINE, "started_unix": now(), "steps": [], "benchmark_started": False,
+              "deadline_unix": deadline, "max_runtime_seconds": args.max_runtime_seconds,
+              "historical_goal_deadline": HISTORICAL_DEADLINE,
+              "started_unix": now(), "steps": [], "benchmark_started": False,
               "controller_pass": False, "needs_offline_qualification": True}
 
     def persist():
@@ -193,14 +200,16 @@ def execute(args, *, root=ROOT, runner=run_process, query_gpu=gpu_uuid, now=time
         persist()
         return row
 
-    python = str(Path(args.python).resolve())
     auth = [python, root / "run_authenticated.py", python]
     try:
-        reset_step = step("reset", auth + [root / "reset_owned_prefix.py", args.run_id, "--label", label], min(60, DEADLINE - now() - 30))
+        reset_step = step("reset", auth + [root / "reset_owned_prefix.py", args.run_id, "--label", label], min(60, max(1, deadline - now() - 30)))
         if reset_step.get("returncode") != 0 or reset_step.get("timed_out"):
             raise RuntimeError("Owned idle reset failed; benchmark refused")
         reset_report = read(reset / "summary.json")
-        if reset_report.get("pass") is not True or reset_report.get("reset_confirmed") is not True:
+        if (reset_report.get("pass") is not True or reset_report.get("reset_confirmed") is not True
+                or reset_report.get("run_id") != args.run_id or reset_report.get("label") != label
+                or reset_report.get("driver_sha256") != bound["source_sha256"]["reset_owned_prefix.py"]
+                or reset_report.get("helper_sha256") != bound["source_sha256"]["cache-control-v002/run_cold_stage.py"]):
             raise RuntimeError("Owned reset did not explicitly confirm success")
         after_reset = ready()
         if after_reset.get("supervisor_pid") != before.get("supervisor_pid") or after_reset.get("server_pid") != before.get("server_pid"):
@@ -215,7 +224,7 @@ def execute(args, *, root=ROOT, runner=run_process, query_gpu=gpu_uuid, now=time
         command[command.index("--tokenizer") + 1] = root.parent / "models/RedHatAI/Ripple-65B-Preview-NVFP4"
         report["benchmark_started"] = True
         report["state_after_reset"] = after_reset
-        benchmark_step = step("benchmark", command, min(1800, DEADLINE - now() - 30))
+        benchmark_step = step("benchmark", command, max(1, deadline - now() - 30))
         report["benchmark_returncode"] = benchmark_step.get("returncode")
         report["benchmark_timed_out"] = benchmark_step.get("timed_out", False)
         report["state_after_benchmark"] = ready(check_deadline=False)
@@ -224,27 +233,35 @@ def execute(args, *, root=ROOT, runner=run_process, query_gpu=gpu_uuid, now=time
     finally:
         # Always attempt the existing read-only snapshot after attempted work,
         # even when the benchmark fails, times out, or the guard is no longer ready.
-        if sha(root / "snapshot_evidence.py") == bound["source_sha256"]["snapshot_evidence.py"]:
+        if (root / "snapshot_evidence.py").is_file() and sha(root / "snapshot_evidence.py") == bound["source_sha256"]["snapshot_evidence.py"]:
             snapshot_step = step("snapshot", [python, root / "snapshot_evidence.py", args.run_id, "--label", "after-" + label], 45)
         else:
             snapshot_step = {"returncode": None, "error": "Pinned snapshot source changed; refused execution"}
             report["steps"].append({"name": "snapshot", **snapshot_step})
-        if snapshot_step.get("returncode") != 0:
+        if snapshot_step.get("returncode") != 0 or snapshot_step.get("timed_out"):
             fallback = out / "fallback-snapshot"
             fallback.mkdir()
             for name in ("state.json", "server.log", "gpu-telemetry.jsonl"):
                 if (run / name).is_file():
                     shutil.copyfile(run / name, fallback / name)
         if (bench / "summary.json").is_file():
-            summary = read(bench / "summary.json")
-            report["raw_benchmark_summary"] = {"path": str(bench / "summary.json"), "sha256": sha(bench / "summary.json"),
-                                               "success_count": summary.get("success_count"), "task_count": summary.get("task_count"),
-                                               "sampled_memory_limit_pass": summary.get("sampled_memory_limit_pass")}
-        report["artifact_sha256"] = {str(path.relative_to(run)): sha(path) for folder in (bench, reset, snapshot, out / "fallback-snapshot")
+            try:
+                summary = read(bench / "summary.json")
+                report["raw_benchmark_summary"] = {"path": str(bench / "summary.json"), "sha256": sha(bench / "summary.json"),
+                                                   "success_count": summary.get("success_count"), "task_count": summary.get("task_count"),
+                                                   "pass": summary.get("pass"), "sampled_memory_limit_pass": summary.get("sampled_memory_limit_pass")}
+            except (ValueError, AttributeError, OSError) as error:
+                report["summary_error"] = type(error).__name__ + ": " + str(error)
+        report["artifact_sha256"] = {path.relative_to(run).as_posix(): sha(path) for folder in (bench, reset, snapshot, out / "fallback-snapshot")
                                     if folder.is_dir() for path in sorted(folder.rglob("*")) if path.is_file()}
         report["finished_unix"] = now()
         report["controller_pass"] = (not report.get("error") and report.get("benchmark_returncode") == 0
-                                      and not report.get("benchmark_timed_out") and snapshot_step.get("returncode") == 0)
+                                      and not report.get("benchmark_timed_out") and snapshot_step.get("returncode") == 0
+                                      and not snapshot_step.get("timed_out")
+                                      and report.get("raw_benchmark_summary", {}).get("pass") is True
+                                      and report.get("raw_benchmark_summary", {}).get("task_count") == 12
+                                      and report.get("raw_benchmark_summary", {}).get("success_count") == 12
+                                      and report.get("raw_benchmark_summary", {}).get("sampled_memory_limit_pass") is True)
         report["scope"] = "Execution/binding evidence only. Preserve original quality results; offline stream/cache/memory/coverage review is still required. No automatic speed ranking or promotion."
         persist()
     return report
@@ -258,6 +275,8 @@ def main():
     parser.add_argument("--expected-gpu-uuid", required=True)
     parser.add_argument("--python", required=True, type=Path)
     parser.add_argument("--concurrency", required=True, type=int, choices=(1, 2))
+    parser.add_argument("--max-runtime-seconds", required=True, type=int,
+                        help="Explicit suite/controller work limit; read-only snapshot may take another45 seconds")
     parser.add_argument("--prior-c2-controller", type=Path)
     result = execute(parser.parse_args())
     print(json.dumps({key: result[key] for key in ("run_id", "concurrency", "controller_pass", "benchmark_started")}))
