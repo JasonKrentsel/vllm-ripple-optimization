@@ -1,0 +1,152 @@
+{
+  "lane": 0,
+  "task_id": "distributed_general-970483351791",
+  "category": "general",
+  "quality": {
+    "status": "pass",
+    "pass": true,
+    "oracle": {
+      "pass": true,
+      "status": "pass",
+      "expected_sha256": "7b148b6c42042c11f5a26ab3c732efb71d4fe927b9072d020aeb1e6f72fde5d0"
+    }
+  },
+  "speed": {
+    "counter_errors": [],
+    "positive_counter_points": 595,
+    "post_first_burst": {
+      "available": true,
+      "observed_tokens": 4020,
+      "duration_s": 61.155469776000245,
+      "tokens_per_second": 65.73410382954171,
+      "fixed_target_tokens": 512,
+      "fixed_window_complete": true,
+      "start_s": 36.00698392399863,
+      "end_s": 97.16245369999888,
+      "first_count": 7,
+      "last_count": 4027,
+      "fixed_window_actual_tokens": 519,
+      "fixed_window_s": 27.7156329010013,
+      "fixed_window_tps": 18.725893861195203,
+      "fixed_window_start_s": 36.00698392399863,
+      "fixed_window_end_s": 63.72261682499993
+    },
+    "reasoning_inner": {
+      "available": true,
+      "observed_tokens": 3728,
+      "duration_s": 59.1272309420001,
+      "tokens_per_second": 63.050475062106685,
+      "fixed_target_tokens": 512,
+      "fixed_window_complete": true,
+      "start_s": 36.20566528699965,
+      "end_s": 95.33289622899974,
+      "first_count": 8,
+      "last_count": 3736,
+      "fixed_window_actual_tokens": 518,
+      "fixed_window_s": 27.516951538000285,
+      "fixed_window_tps": 18.824759686212108,
+      "fixed_window_start_s": 36.20566528699965,
+      "fixed_window_end_s": 63.72261682499993
+    },
+    "reasoning_only_counter_points": 559,
+    "reasoning_boundary_points_excluded": 2,
+    "reasoning_observed_duration_s": 59.376339347001704,
+    "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+    "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase."
+  },
+  "primary_speed_phase": "post_first_burst",
+  "speed_eligible_before_memory_gate": true,
+  "primary_phase_tps": 65.73410382954171,
+  "primary_fixed_window_tps": 18.725893861195203,
+  "actual_token_window_pass": true,
+  "local_prompt_tokens": 114687,
+  "server_prompt_matches_local": true,
+  "server_reasoning_tokens": 3738,
+  "reasoning_character_count": 11740,
+  "truncated": false,
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794896277.681878,
+    "wall_finished_unix": 1794896374.8461688,
+    "response_s": 97.16425681599867,
+    "first_output_delta_s": 36.00698392399863,
+    "first_content_delta_s": 95.43190987699927,
+    "first_reasoning_delta_s": 36.00698392399863,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 97.16245369999888,
+    "output_chunk_count": 595,
+    "completion_tokens": 4027,
+    "completion_tokens_per_response_second": 41.44528175238336,
+    "generation_span_normalized_tps": 65.83221443227237,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.4792652090000047,
+    "usage": {
+      "prompt_tokens": 114687,
+      "total_tokens": 118714,
+      "completion_tokens": 4027,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3738
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.766386554621849,
+        "draft_acceptance_rate": 0.8237695078031213,
+        "acceptance_histogram": [
+          33,
+          32,
+          19,
+          21,
+          29,
+          19,
+          7,
+          435
+        ],
+        "num_spec_steps": 595,
+        "num_accepted_draft_tokens": 3431,
+        "num_draft_tokens": 4165,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 4165
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.766386554621849,
+      "draft_acceptance_rate": 0.8237695078031213,
+      "acceptance_histogram": [
+        33,
+        32,
+        19,
+        21,
+        29,
+        19,
+        7,
+        435
+      ],
+      "num_spec_steps": 595,
+      "num_accepted_draft_tokens": 3431,
+      "num_draft_tokens": 4165,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 4165
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 283,
+    "retokenized_reasoning_tokens": 3738,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  },
+  "forced_length_completed": null,
+  "response_wall_output_tps": 41.44528175238336,
+  "speculation_note": "Speculative metrics are whole-request; no phase acceptance attribution is made."
+}

@@ -1,6 +1,6 @@
 # Ripple checkpoint and execution rules
 
-The owner resumed the optimization goal at 2026-11-17 03:04 UTC. Follow the current goal state and original 07:09:59 UTC deadline.
+The owner most recently resumed steps 1-5 at 2026-11-17 05:50 UTC and then explicitly relaxed the schedule. Follow the current goal state: the original 07:09:59 UTC timestamp is a historical planning reference, not a cutoff for rushing comparisons or validation.
 
 This checkout is the canonical local source repository. Work under `ripple-inference/` for experiments and modify vLLM core only when a measured hypothesis warrants it. Preserve the recorded baseline and immutable run inputs. The user authorized a second pod and delegated experiment management on November 17 UTC. Root owns pod A and account-level provisioning; the explicitly assigned pod B agent owns that pod's server lifecycle and benchmarks. Never run two independent benchmark owners on one GPU.
 

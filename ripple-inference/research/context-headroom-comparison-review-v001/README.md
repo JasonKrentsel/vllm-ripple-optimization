@@ -1,0 +1,11 @@
+# Separate headroom reader review
+
+Cleared exact `compare_headroom.py` SHA256 `3443df94acd82038dab7c907974b33fb21843846d39582c0663f51cfd73e4b03` for offline comparisons of the separately frozen16384-cap condition. This does not replace or excuse any original4096 result and makes no runtime speed ranking.
+
+All six source-manifest members were independently verified. Eleven author CPU tests passed independently (0.450s), including altered message/seed/task, wrong cap/window, missing counters, changed PID, legacy reset source binding and archived016 stream integration. The actual released fixture was checked again: nine groups/13 requests, exact audit/selection hashes, and restoring only outer caps reproduces each complete original object. Both headroom owner controller hashes match the reader's allowlist.
+
+The new binding first invokes the cleared original reader at `8d17b294...` and requires the original controller to have completed. It preserves original server/config/source bindings, then adds one exact headroom supplement, the known headroom controller/GPU, ordered selection, immutable audit/builder, original prepared/tokenizer/source identities, all twelve supplemental prepared members, counts and exact per-request cap-change evidence. The frozen audit binds the known parent and limits. Original and headroom cache, stage, snapshot and strict-report paths remain distinct.
+
+An independent AST comparison established that `controls` and `stage` are identical to the cleared original reader after only the documented headroom path substitutions and4096→16384 output-cap change. Six additional shared utility/reader functions are unchanged. Thus stream accounting, finite-rate checks, time containment, cold reset/counters, process evidence, strict memory and quality gates retain the prior implementation. The comparison loop still removes qualified ratios when outer gates fail; no new timing formula or acceptance-phase attribution was added.
+
+The original review's limits apply: saved semantic results are retained rather than rerun, B's legacy reset ownership scope remains explicit, PID evidence has one post-stage start-time snapshot, trajectories/overlap may differ, and no cross-pod or universal winner is inferred. Complete matched archived results remain necessary. No inference, GPU or remote operation occurred in this review.

@@ -1,6 +1,12 @@
 # Pod B speculation experiments
 
-Exclusive experiment owner: reference_guide. Pod `3r67e0gprvh2ct`; branch `experiment/pod-b-speculation`. Root owns account provisioning and main integration. Deadline remains2026-11-17 07:09:59UTC. No Pod A traffic or filesystem access is needed.
+Exclusive experiment owner: reference_guide. Pod `3r67e0gprvh2ct`; branch `experiment/pod-b-speculation`. Root owns account provisioning and main integration. The original07:09:59UTC deadline became a historical planning reference after the user explicitly relaxed the schedule. No Pod A traffic or filesystem access is needed.
+
+Current status: all approved B005/B006 context, output-headroom and utility-code comparisons are complete; both owned GPU servers are stopped. Root stopped the pod after verifying backups; Runpod readback was EXITED with no mounts. It was stopped, not deleted. The provisional deployment/rebuild route is [DEPLOYMENT-HANDOFF-DRAFT.md](DEPLOYMENT-HANDOFF-DRAFT.md); final Pod A selection and held-out validation remain pending. Final reports are [CONTEXT-005.md](CONTEXT-005.md) and [CONTEXT-006.md](CONTEXT-006.md); exact operational status is [CURRENT-STATUS.json](CURRENT-STATUS.json). Independent paired and uniformly versioned evaluator supplements determine final workload claims. All original caps and failures remain unchanged.
+
+Full stopped archives contain764 files for B005 and762 for B006, with per-member SHA256 verification. The final generated-cache backup contains2325 verified files and is retained locally outsideGit;33 small autotune files plus their archive and inventory are versioned here. Exact image, hardware/toolchain inventory,199-package metadata verification, model manifests, input snapshots and startup/server logs are preserved.
+
+The sections below retain earlier experiment history. Completed width7 repeat and combined-prefill results are in [REPEAT-003.md](REPEAT-003.md) and [COMBINED-004.md](COMBINED-004.md); earlier pending statements describe their checkpoint time, not current unfinished work.
 
 Live inventory: RTX PRO6000 Blackwell Server Edition, SM120, GPU UUID `GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d`, driver595.112.07, power limit600W. CUDA usable total101,975,851,008 bytes; NVML total102,641,958,912 bytes. Image is `runpod/pytorch@sha256:0e4233027c75e504110202dfd5c5ccc0b315826d9c5cb808738982dffcfda2ec`. Hardware/driver differences prohibit ranking configurations by raw cross-pod TPS.
 

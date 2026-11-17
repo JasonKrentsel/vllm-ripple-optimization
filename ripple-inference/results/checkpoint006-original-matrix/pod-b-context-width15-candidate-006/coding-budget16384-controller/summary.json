@@ -1,0 +1,451 @@
+{
+  "run_id": "pod-b-context-width15-candidate-006",
+  "controller_commit": "b9c6c7fbc4af5deed9ea93af597a55c05132adef",
+  "controller_sha256": "f2eb57bf973d87bdaea98b1df5aad298eec1b67ccb15ccaa5ff6b222e1e2d92d",
+  "prepared_sha256": "0956bb04d98b461e2991886a9c2518c58a9c88c4904d1cc761be175cebf27b93",
+  "bindings_sha256": {
+    "inputs-manifest.json": "31d329261593ff08f4121722724bbe8e5066e3269903bb8aa20d0fd798f98b29",
+    "config.json": "d6678c9014f6f83a8617fbd2be6d03817de9465b2c8e2de4e81bcbf7fd352881",
+    "context-inputs-manifest.json": "e10a765724a59a53c4dda1783ecc0fa31e257a9709519407d788683aeb6d11c7"
+  },
+  "steps": [
+    {
+      "name": "reset",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/reset_owned_prefix.py",
+        "pod-b-context-width15-candidate-006",
+        "--label",
+        "coding-short-c1-cap16384"
+      ],
+      "started_unix": 1794899444.9188776,
+      "state_before": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "returncode": 0,
+      "finished_unix": 1794899447.0818176,
+      "state_after": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "generation",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "-B",
+        "/workspace/ripple-opt/speed-bench/run_speed.py",
+        "--engine",
+        "vllm",
+        "--model",
+        "ripple",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--prepared",
+        "/workspace/ripple-opt/prepared-coding-short-c1-cap16384.json",
+        "--categories",
+        "coding",
+        "--contexts",
+        "short",
+        "--concurrencies",
+        "1",
+        "--reasoning-oracle",
+        "/workspace/ripple-opt/reasoning-cases-v2/oracle.py",
+        "--reasoning-tasks",
+        "/workspace/ripple-opt/reasoning-cases-v2/tasks.json",
+        "--code-tasks",
+        "/workspace/ripple-opt/bench-expanded/tasks.json",
+        "--repeats",
+        "1",
+        "--window-tokens",
+        "512",
+        "--min-reasoning-tokens",
+        "1024",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/inputs-manifest.json",
+        "--cache-label",
+        "coding-budget16384-reset-before-case",
+        "--max-cases",
+        "1",
+        "--timeout",
+        "600",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/coding-short-c1-cap16384"
+      ],
+      "started_unix": 1794899447.0845673,
+      "state_before": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "returncode": 0,
+      "finished_unix": 1794899497.604499,
+      "state_after": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "snapshot",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/snapshot_evidence.py",
+        "pod-b-context-width15-candidate-006",
+        "--label",
+        "after-coding-short-c1-cap16384"
+      ],
+      "started_unix": 1794899497.6072645,
+      "state_before": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "returncode": 0,
+      "finished_unix": 1794899497.694122,
+      "state_after": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/coding-short-c1-cap16384",
+        "--strict-dir",
+        "/workspace/ripple-opt/bench-v3-r2",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-context-width15-candidate-006/strict-coding-short-c1-cap16384.json"
+      ],
+      "started_unix": 1794899497.6965785,
+      "state_before": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "returncode": 0,
+      "finished_unix": 1794899497.7480536,
+      "state_after": {
+        "run_id": "pod-b-context-width15-candidate-006",
+        "phase": "ready",
+        "started_at_utc": "2026-11-17T06:51:41.656955+00:00",
+        "supervisor_pid": 13788,
+        "sampled_peak_gpu_memory_bytes": 68613373952,
+        "memory_limit_bytes": 70000000000,
+        "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+        "gpu_total_bytes": 102641958912,
+        "server_pid": 13790,
+        "ready_after_seconds": 38.21977289900133,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ripple",
+              "object": "model",
+              "created": 1794898339,
+              "owned_by": "vllm",
+              "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+              "parent": null,
+              "max_model_len": 131072,
+              "permission": [
+                {
+                  "id": "modelperm-9d4169df6c4a6439",
+                  "object": "model_permission",
+                  "created": 1794898339,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "completed": true,
+  "scope": "Separate matched16384-cap natural diagnostic. Original capped cases remain unchanged. Orchestration completion is not speed qualification.",
+  "finished_unix": 1794899497.750343
+}

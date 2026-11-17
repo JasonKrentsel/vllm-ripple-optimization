@@ -1,0 +1,77 @@
+{
+  "vllm_pin": "2deea9af98f5d26334fa98cde44df2db4a09ba72",
+  "source_sha256": {
+    "vllm/v1/worker/utils.py": "d07dc45ca6ec4965a0c8da7883b617666a8db133f3656061b5d9905ce5266666",
+    "vllm/utils/mem_utils.py": "88017731b8e25a4fa00b213320b348df9df82ad23d57d4e853dfe4bc4bccbbb1",
+    "vllm/v1/worker/gpu_worker.py": "6aac3ae35a8612c6163159af4da55fd696b0f153f973fe9b9ac5dd08040bc06a",
+    "vllm/v1/worker/extensible_kv_cache.py": "ac3265c167fac4a5d69edb70521458e2789886f524084f1c4cbcf259256bb839",
+    "vllm/config/cache.py": "156ec1a4a077f3b84d6237bbaa3ce33852732f2722394978a44eb2f5caacc375",
+    "vllm/config/vllm.py": "9ab77e22ae38d826363a7e8a679e2a669e65d7240d5d82ee97b206773f273203",
+    "vllm/engine/arg_utils.py": "c56d613cb3498c00e7dd1a1cdf980931729176519e44500604b6592dc3db011d",
+    "ripple-inference/environment/exact-gpu-memory-capacity.json": "03b66c491ba616997710a3e277bb7617303093f61fd6f1d664bb0efab74d9fb1"
+  },
+  "calculator_sha256": "f351fc2e9a3441a2cef3b1e04a44fbd677659796c9634603f6b1c635a7dcf5a4",
+  "exact_capacity_record": {
+    "cuda_mem_get_info_free_bytes": 101390548992,
+    "cuda_mem_get_info_total_bytes": 101975851008,
+    "torch_device_properties_total_bytes": 101975851008,
+    "nvml_total_bytes": 102641958912,
+    "tested_utilization": 0.655,
+    "tested_request_memory_budget_bytes": 66794182411
+  },
+  "formula_cpu_checks": [
+    {
+      "cuda_total_bytes": 101975851008,
+      "target_budget_bytes": 66794182411,
+      "gpu_memory_utilization_argument": "0.6550000000074527",
+      "pinned_formula_requested_bytes": 66794182411,
+      "cuda_total_minus_sizing_budget_bytes": 35181668597,
+      "warning": "Sizing-budget equivalence only. Preserve extensible KV sizing and whole-device guard; revalidate actual pool, two128K capacity, features, memory and speed on target hardware.",
+      "example": "measured96GB-card CUDA denominator",
+      "exact_pinned_source_formula_pass": true
+    },
+    {
+      "cuda_total_bytes": 72000000000,
+      "target_budget_bytes": 66794182411,
+      "gpu_memory_utilization_argument": "0.9276969779305555",
+      "pinned_formula_requested_bytes": 66794182411,
+      "cuda_total_minus_sizing_budget_bytes": 5205817589,
+      "warning": "Sizing-budget equivalence only. Preserve extensible KV sizing and whole-device guard; revalidate actual pool, two128K capacity, features, memory and speed on target hardware.",
+      "example": "hypothetical CUDA total exactly72 decimalGB",
+      "exact_pinned_source_formula_pass": true
+    },
+    {
+      "cuda_total_bytes": 77309411328,
+      "target_budget_bytes": 66794182411,
+      "gpu_memory_utilization_argument": "0.8639851379492838",
+      "pinned_formula_requested_bytes": 66794182411,
+      "cuda_total_minus_sizing_budget_bytes": 10515228917,
+      "warning": "Sizing-budget equivalence only. Preserve extensible KV sizing and whole-device guard; revalidate actual pool, two128K capacity, features, memory and speed on target hardware.",
+      "example": "hypothetical CUDA total exactly72GiB",
+      "exact_pinned_source_formula_pass": true
+    },
+    {
+      "cuda_total_bytes": 66794182411,
+      "target_budget_bytes": 66794182411,
+      "gpu_memory_utilization_argument": "1.0",
+      "pinned_formula_requested_bytes": 66794182411,
+      "cuda_total_minus_sizing_budget_bytes": 0,
+      "warning": "Sizing-budget equivalence only. Preserve extensible KV sizing and whole-device guard; revalidate actual pool, two128K capacity, features, memory and speed on target hardware.",
+      "example": "arithmetic boundary only; zero hardware headroom, not deployable recommendation",
+      "exact_pinned_source_formula_pass": true
+    }
+  ],
+  "invalid_totals_refused": [
+    0,
+    -1,
+    66794182410
+  ],
+  "gpu_calls": false,
+  "reference026_log_sha256": "cdc3c75f61d0aa0e6fbad152df97df273a831f3a01724c0618d0d2169d3858cb",
+  "reference026_log_excerpt": [
+    "(EngineCore pid=49658) INFO 11-17 05:54:22 [gpu_worker.py:1218] Free memory on device (94.21/94.97 GiB) on startup. Desired GPU memory utilization is (0.655, 62.21 GiB). Actual usage is 45.74 GiB for consumed memory (weights + non-torch), 0.39 GiB for peak activation, and 0.2 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=16896114443` (15.74 GiB) to fit into requested memory, or `--kv-cache-memory=51259697152` (47.74 GiB) to fully utilize gpu memory. Current kv cache memory in use is 16.08 GiB.",
+    "(EngineCore pid=49658) INFO 11-17 05:54:23 [extensible_kv_cache.py:693] Memory after warmup: 46.69 GiB free, 0.0 GiB committed to the KV cache, 0.78 GiB kept for transient activations (0.4 GiB allocated at peak, 0.78 GiB of torch reservation growth); 56976 KV cache blocks (13.91 GiB) fit within the requested 62.21 GiB. Torch may reserve up to 79.69 GiB.",
+    "(EngineCore pid=49658) INFO 11-17 05:54:23 [kv_cache_utils.py:1134] GPU KV cache size: 365,717 tokens, Maximum concurrency for 131,072 tokens per request: 2.79x",
+    "(EngineCore pid=49658) INFO 11-17 05:54:23 [extensible_kv_cache.py:536] Extended KV cache to 56976 blocks (13.91 GiB)."
+  ]
+}

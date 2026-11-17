@@ -1,0 +1,96 @@
+{
+  "run_id": "pod-b-context-width7-control-005",
+  "recorded_utc": "2026-11-17T06:17:52.445731+00:00",
+  "state": {
+    "run_id": "pod-b-context-width7-control-005",
+    "phase": "ready",
+    "started_at_utc": "2026-11-17T05:53:15.964794+00:00",
+    "supervisor_pid": 10003,
+    "sampled_peak_gpu_memory_bytes": 68682579968,
+    "memory_limit_bytes": 70000000000,
+    "memory_accounting": "max(nvml_used, nvml_total_minus_free)",
+    "gpu_total_bytes": 102641958912,
+    "server_pid": 10005,
+    "ready_after_seconds": 38.1924253090001,
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "ripple",
+          "object": "model",
+          "created": 1794894834,
+          "owned_by": "vllm",
+          "root": "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+          "parent": null,
+          "max_model_len": 131072,
+          "permission": [
+            {
+              "id": "modelperm-8fc488380a4e60a8",
+              "object": "model_permission",
+              "created": 1794894834,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "processes": [
+    {
+      "pid": 10003,
+      "parent_pid": 1,
+      "start_clock_ticks": 833761,
+      "name": "python",
+      "cmdline_sha256": "f61ec4a96908022bde7f06370c03596f2a0e23863a894f8bcddd95907e9e3ea5"
+    },
+    {
+      "pid": 10005,
+      "parent_pid": 10003,
+      "start_clock_ticks": 833769,
+      "name": "vllm",
+      "cmdline_sha256": "eff6f71958ef17d73f1cface4ecb4aa8b333a475153bfbc5f6aeb06e4bf0c514"
+    },
+    {
+      "pid": 10260,
+      "parent_pid": 10005,
+      "start_clock_ticks": 834739,
+      "name": "python",
+      "cmdline_sha256": "96a4b249b294f8c32acb686e9bb3fbead8fb3afa74fefe0dfebb0ae9add4f6e1"
+    },
+    {
+      "pid": 10261,
+      "parent_pid": 10005,
+      "start_clock_ticks": 834739,
+      "name": "VLLM::EngineCor",
+      "cmdline_sha256": "53201864f6748a6a754f7b5a7d9dfb121847d24c8a5af412a6bffbc0ab955ebf"
+    }
+  ],
+  "files": {
+    "metrics.txt": {
+      "bytes": 68310,
+      "sha256": "6ee5c4cc0dacea9f3cc8258e88268c8ef6b5d5ea2e4fd7f78cc7f1e7db62a571"
+    },
+    "server.log": {
+      "bytes": 156735,
+      "sha256": "247b9198cc5cfd4ef7a3489b736d792d63b6fa302bd865b820f95a6fc145fb34"
+    }
+  },
+  "retraction_warning_counts": {
+    "KV cache pool is full": 0,
+    "Retract requests": 0,
+    "Testing retraction": 0,
+    "#retracted_reqs": 0,
+    "retract_decode: aborted": 0,
+    "Retraction host KV pool exhausted": 0
+  },
+  "retraction_metric_lines": [],
+  "scope": "Snapshot, not retroactive proof of a starting full scrape. Complete log bytes through capture and current process identities are preserved. No credentials are included."
+}
