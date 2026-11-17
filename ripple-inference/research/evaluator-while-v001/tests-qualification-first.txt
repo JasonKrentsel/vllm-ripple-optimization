@@ -1,0 +1,35 @@
+test_actual_coverage_correction_qualifies_separately (test_qualification.QualificationTests.test_actual_coverage_correction_qualifies_separately) ... ok
+test_cache_counter_loss_cannot_use_exit_exception (test_qualification.QualificationTests.test_cache_counter_loss_cannot_use_exit_exception) ... ok
+test_changed_actual_payload_rejected (test_qualification.QualificationTests.test_changed_actual_payload_rejected) ... ok
+test_changed_final_code_rejected (test_qualification.QualificationTests.test_changed_final_code_rejected) ... ok
+test_failed_new_semantics_cannot_qualify (test_qualification.QualificationTests.test_failed_new_semantics_cannot_qualify) ... ok
+test_final_usage_counter_disagreement_cannot_qualify (test_qualification.QualificationTests.test_final_usage_counter_disagreement_cannot_qualify) ... ERROR
+test_missing_primary_nvml_sample_cannot_qualify (test_qualification.QualificationTests.test_missing_primary_nvml_sample_cannot_qualify) ... ok
+test_finite_while (test_worker.WorkerTests.test_finite_while) ... ok
+test_forbidden_syntax_remains_rejected (test_worker.WorkerTests.test_forbidden_syntax_remains_rejected) ... ok
+test_infinite_for_already_bounded (test_worker.WorkerTests.test_infinite_for_already_bounded) ... ok
+test_infinite_while_is_killed (test_worker.WorkerTests.test_infinite_while_is_killed) ... ok
+test_mutation_still_rejected (test_worker.WorkerTests.test_mutation_still_rejected) ... ok
+test_only_allowed_delta (test_worker.WorkerTests.test_only_allowed_delta) ... ok
+test_versioned_harness_routes_to_own_worker (test_worker.WorkerTests.test_versioned_harness_routes_to_own_worker) ... ok
+test_while_else_break_continue (test_worker.WorkerTests.test_while_else_break_continue) ... ok
+test_wrong_output_still_fails (test_worker.WorkerTests.test_wrong_output_still_fails) ... ok
+
+======================================================================
+ERROR: test_final_usage_counter_disagreement_cannot_qualify (test_qualification.QualificationTests.test_final_usage_counter_disagreement_cannot_qualify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\research\evaluator-while-v001\test_qualification.py", line 88, in test_final_usage_counter_disagreement_cannot_qualify
+    self.result()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\research\evaluator-while-v001\test_qualification.py", line 34, in result
+    return qualify(self.run / STAGE, self.validation, CACHE)
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\research\evaluator-while-v001\qualify_coding.py", line 107, in qualify
+    if not math.isclose(selected.get("tokens_per_second", 0), evidence["primary_full"].get("tokens_per_second", -1), rel_tol=1e-9):
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: must be real number, not NoneType
+
+----------------------------------------------------------------------
+Ran 16 tests in 7.830s
+
+FAILED (errors=1)
