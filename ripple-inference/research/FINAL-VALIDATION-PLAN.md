@@ -1,5 +1,7 @@
 # Final validation and remaining requirements
 
+For the current agentic heldout execution, use [FINAL-HELDOUT-RUN-V001.md](FINAL-HELDOUT-RUN-V001.md). It keeps this plan's matrix003 headroom fixture and planned caps, pins its deployed bytes, and supersedes the older `bench-v3-r2` command below with the separately versioned `bench-v3-r3-while` harness. The remaining long-context and feasibility requirements still apply.
+
 Freeze the chosen vLLM configuration before the first held-out request. Keep FP8 draft quantization as the user-selected default, retain 016 as the measured reference, and keep BF16/no-speculation controls archived. Neither a faster isolated stage nor lower memory alone qualifies a replacement. Every additional combination of draft width, backend, parser or scheduling settings needs its own final validation.
 
 ## Current evidence and remaining gates
