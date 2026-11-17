@@ -26,6 +26,7 @@ def main():
     parser.add_argument('run_id', choices=sorted(ALLOWED))
     parser.add_argument('--matrix-only', action='store_true', help='Reuse already passed feature/capacity evidence; do not rerun those requests')
     parser.add_argument('--label', choices=('001', '002'), default='001')
+    parser.add_argument('--stages', nargs='+', choices=STAGES + ('coding-short-c1', 'coding-short-c2'), default=STAGES)
     args = parser.parse_args()
     if args.matrix_only and args.label == '001':
         parser.error('Preserve the initial attempt; matrix-only retry requires label002')
@@ -55,6 +56,7 @@ def main():
     report = {'run_id': args.run_id, 'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'gpu_uuid': uuid, 'started_unix': time.time(), 'steps': [], 'pass': False,
               'matrix_only_retry': args.matrix_only,
+              'requested_stages': list(args.stages),
               'capacity_output_tokens': 2048,
               'scope': 'Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.'}
 
@@ -98,7 +100,7 @@ def main():
                                               for name in ('smoke/summary.json', 'capacity/capacity-evidence.json')}
         report['feature_capacity_pass'] = True
         speed_pass = []
-        for stage in STAGES:
+        for stage in args.stages:
             stage_ok = execute(stage, auth + [ROOT / 'cache-control-v002/run_cold_stage.py', '--engine', 'vllm', '--stage', stage,
                     '--run-dir', run, '--server-manifest', run / 'inputs-manifest.json', '--python', PYTHON], required=False)
             strict_ok = execute(stage + '-strict', [PYTHON, ROOT / 'cache-control-v002/validate_matrix_streams.py',
