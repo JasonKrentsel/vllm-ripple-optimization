@@ -15,8 +15,12 @@ DEADLINE = datetime.datetime(2026, 11, 17, 7, 9, 59, tzinfo=datetime.timezone.ut
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run_id', choices=('pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003'))
+    parser.add_argument('--server-manifest', type=Path)
     args = parser.parse_args()
     run = ROOT / 'runs' / args.run_id
+    server_manifest = args.server_manifest or run / 'inputs-manifest.json'
+    if server_manifest.resolve().parent != run.resolve() or not server_manifest.is_file():
+        raise RuntimeError('Server manifest must be an existing file in the owned run')
     out = run / 'agentic-controller-001'
     if out.exists():
         raise RuntimeError('Preserve existing controller evidence')
@@ -24,7 +28,7 @@ def main():
     if gpu != 'GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d':
         raise RuntimeError('Not the explicitly owned Pod B GPU')
     initial_hashes = {name: hashlib.sha256((run / name).read_bytes()).hexdigest()
-                      for name in ('inputs-manifest.json', 'config.json')}
+                      for name in (server_manifest.name, 'config.json')}
     capacity = json.loads((run / 'capacity/capacity-evidence.json').read_text())
     if capacity['strict_sampled_overlap_gate_pass'] is not True or capacity['no_observed_preemptions'] is not True:
         raise RuntimeError('Required independent capacity gate unavailable')
@@ -49,6 +53,7 @@ def main():
     out.mkdir()
     (out / 'controller.py').write_bytes(Path(__file__).read_bytes())
     report = {'run_id': args.run_id, 'gpu_uuid': gpu, 'input_binding_sha256': initial_hashes,
+              'server_manifest': str(server_manifest),
               'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'state_before': before, 'steps': [], 'completed': False,
               'scope': 'Frozen real agentic tuning C1/C2. Preserve suite failures; no overall speed qualification is inferred from successful command orchestration.'}
