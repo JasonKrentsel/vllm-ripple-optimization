@@ -1,0 +1,99 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "The user wants me to use the add_numbers tool to calculate 23 plus 19.",
+    "tool_calls": [
+      {
+        "id": "chatcmpl-tool-9cd6c5612fbc3ba7",
+        "type": "function",
+        "function": {
+          "name": "add_numbers",
+          "arguments": "{\"a\": 23, \"b\": 19}"
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794889330.751359,
+    "wall_finished_unix": 1794889331.3063216,
+    "response_s": 0.5549531609285623,
+    "first_output_delta_s": 0.23288421297911555,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 0.23288421297911555,
+    "first_tool_delta_s": 0.4342000199249014,
+    "tool_call_ready_s": 0.5549531609285623,
+    "last_output_delta_s": 0.5138784719165415,
+    "output_chunk_count": 7,
+    "completion_tokens": 55,
+    "completion_tokens_per_response_second": 99.10746324603782,
+    "generation_span_normalized_tps": 192.1747447944307,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.08024616201873869,
+    "usage": {
+      "prompt_tokens": 235,
+      "total_tokens": 290,
+      "completion_tokens": 55,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "finish_reason": "tool_calls",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 5.5,
+        "draft_acceptance_rate": 0.6428571428571429,
+        "acceptance_histogram": [
+          1,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          5
+        ],
+        "num_spec_steps": 10,
+        "num_accepted_draft_tokens": 45,
+        "num_draft_tokens": 70,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 70
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 5.5,
+      "draft_acceptance_rate": 0.6428571428571429,
+      "acceptance_histogram": [
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5
+      ],
+      "num_spec_steps": 10,
+      "num_accepted_draft_tokens": 45,
+      "num_draft_tokens": 70,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 70
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 18,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
