@@ -17,4 +17,4 @@ Descriptive client SSE intervals only. Shared-window counts use first/last actua
 
 Does not replace whole-block/aggregate metrics, prove steady-state throughput, isolate kernel causes, or attribute whole-request acceptance to a phase. One-span periods include leading prefill asymmetry and ending output-length imbalance; an observed span can contain scheduling stalls.
 
-Both all-output and reasoning-only phase views are retained in JSON, including the exact observed token deltas, measured interval coverage and hashes. Rates inside a shared interval can cover slightly different endpoint observations for each lane; no artificial synchronization or interpolation was added. Whole-output length and generation path can differ between015 and016 despite identical inputs.
+Both all-output and reasoning-only phase views are retained in JSON, including the exact observed token deltas, measured interval coverage and hashes. Rates inside a shared interval can cover slightly different endpoint observations for each lane; no artificial synchronization or interpolation was added. Whole-output length and generation path can differ between 015 and 016 despite identical inputs.

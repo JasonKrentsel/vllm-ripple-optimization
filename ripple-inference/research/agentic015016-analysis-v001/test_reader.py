@@ -1,7 +1,10 @@
 import copy
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import read_agentic as reader
 import overlap_analysis as overlap
@@ -58,6 +61,31 @@ class Tests(unittest.TestCase):
         self.assertEqual(reader.paired(missing, missing, None)["status"], "not_yet_archived")
         invalid = {**missing, "status": "incomplete_or_invalid", "issues": ["bad evidence"]}
         self.assertEqual(reader.paired(invalid, missing, None)["status"], "comparison_unavailable")
+
+    def test_cache_runtime_error_becomes_invalid_evidence(self):
+        with TemporaryDirectory(dir=Path(__file__).resolve().parent) as temporary:
+            root = Path(temporary)
+            stage = root / "matrix003-agentic-tuning-c1"
+            stage.mkdir()
+            tasks = root / "tasks.json"
+            tasks.write_text("[]", encoding="utf-8")
+            args = {"split": "all", "repeats": 1, "concurrency": 1}
+            aggregate = {"categories": {}, "all_tasks": {"primary_speed_ranking_eligible": False}}
+            for name, value in (("summary.json", {}), ("manifest.json", {"args": args}), ("output-speed.json", aggregate)):
+                (stage / name).write_text(json.dumps(value), encoding="utf-8")
+            compact = {"input_identity": {"errors": [], "hashes": {"workload/tasks_file": reader.sha(tasks)}},
+                       "benchmark_configuration": {}}
+            data = {"success_count": 0, "task_count": 0, "tasks": [], "label": "test", "configured_concurrency": 1,
+                    "telemetry": {"primary_memory_evidence_complete": True, "primary_memory_source": "nvml_total_minus_free",
+                                  "sampled_peak_gpu_memory_bytes": 100}, "sampled_memory_limit_pass": True,
+                    "wall_s": 1, "measured_output_speed": aggregate}
+            comparator = SimpleNamespace(summarize=lambda path: (compact, data), REQUIRED_CODE=[])
+            speed = SimpleNamespace(benchmark_speed=lambda *args: aggregate)
+            with patch.object(reader, "cache_evidence", side_effect=RuntimeError("Missing or active request evidence")):
+                result = reader.inventory(root, 1, tasks, [comparator, speed, None, None], None)
+            self.assertEqual(result["status"], "incomplete_or_invalid")
+            self.assertFalse(result["controls_pass"])
+            self.assertIn("RuntimeError", result["issues"][0])
 
     def test_category_ratio_requires_both_quality_and_input_controls(self):
         category = {"offline_verified_category_qualified": True, "primary_qualified_output_tps": 100,
