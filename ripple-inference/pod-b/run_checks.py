@@ -16,7 +16,7 @@ import time
 ROOT = Path('/workspace/ripple-opt')
 PYTHON = ROOT / 'venvs/vllm-offline-check-001/bin/python'
 GPU_UUID = 'GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d'
-ALLOWED = {'pod-b-fp8-width7-control-001', 'pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003'}
+ALLOWED = {'pod-b-fp8-width7-control-001', 'pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003', 'pod-b-fp8-width15-prefillfair-004'}
 DEADLINE = datetime.datetime(2026, 11, 17, 7, 9, 59, tzinfo=datetime.timezone.utc)
 STAGES = ('general-short-c1', 'general-short-c2', 'reasoning-short-c1')
 
