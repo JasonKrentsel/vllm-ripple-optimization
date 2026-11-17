@@ -1,0 +1,89 @@
+{
+  "pod_id": "3r67e0gprvh2ct",
+  "pid": 693,
+  "phase": "complete",
+  "started_utc": "2026-11-17T03:57:37.482655+00:00",
+  "inputs_sha256": {
+    "inputs.tar": "7744e0ef448fe2f3bb8215b03accdb6c5f2eee644430cb2471f14d44fec3da56",
+    "bootstrap.py": "084630c1184ac2e00b3bf4e3b0a395b3c3a0757de4d10f6d68996fef8f35807b",
+    "rebuild_environment.py": "6df37479bbdb26b345349529801f45bc394424d866b79db1913c3ea4913dcffe",
+    "restore_models.py": "0951b5010a3997091d1c0bb6cd737a1c5455444bcf6a0c3fa909e5ce76004b90",
+    "models.lock.json": "9782ea7236956ea3e7c025429bd7006c865abb733888043463726bd97bd2d09a",
+    "requirements.lock": "c2e6d7563f88da1e7663c7fcdac47645ace9d71b44b358bd98e550054a6b7ab9",
+    "provenance.json": "0006483c744fb648bb2a43cca11d9c943d160733516ff9fe4463673b1b7df071",
+    "verify_environment_v001.py": "a581303106cd40c28c877fc6a47941d2666076a3b27bdc36f62e9a3be1fe67ba",
+    "supervisor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "launch.json": "c23959ae6799e3e04acca65c2149df9f76f2a4718e8e2ac72ead6a358e93368d"
+  },
+  "completed": [
+    {
+      "name": "models-1",
+      "argv": [
+        "/usr/bin/python3.12",
+        "/workspace/ripple-opt/bootstrap-pod-b/restore_models.py",
+        "--manifest",
+        "/workspace/ripple-opt/bootstrap-pod-b/models-part-1.json",
+        "--models-root",
+        "/workspace/models"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "metadata-check",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "-I",
+        "-B",
+        "/workspace/ripple-opt/bootstrap-pod-b/verify_environment_v001.py",
+        "--provenance",
+        "/workspace/ripple-opt/bootstrap-pod-b/provenance.json",
+        "--provenance-sha256",
+        "0006483c744fb648bb2a43cca11d9c943d160733516ff9fe4463673b1b7df071",
+        "--expected-prefix",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001",
+        "--expected-count",
+        "199",
+        "--output",
+        "/workspace/ripple-opt/bootstrap-pod-b/environment-check.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "models-0",
+      "argv": [
+        "/usr/bin/python3.12",
+        "/workspace/ripple-opt/bootstrap-pod-b/restore_models.py",
+        "--manifest",
+        "/workspace/ripple-opt/bootstrap-pod-b/models-part-0.json",
+        "--models-root",
+        "/workspace/models"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "models-3",
+      "argv": [
+        "/usr/bin/python3.12",
+        "/workspace/ripple-opt/bootstrap-pod-b/restore_models.py",
+        "--manifest",
+        "/workspace/ripple-opt/bootstrap-pod-b/models-part-3.json",
+        "--models-root",
+        "/workspace/models"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "models-2",
+      "argv": [
+        "/usr/bin/python3.12",
+        "/workspace/ripple-opt/bootstrap-pod-b/restore_models.py",
+        "--manifest",
+        "/workspace/ripple-opt/bootstrap-pod-b/models-part-2.json",
+        "--models-root",
+        "/workspace/models"
+      ],
+      "returncode": 0
+    }
+  ],
+  "finished_utc": "2026-11-17T03:58:56.158304+00:00"
+}

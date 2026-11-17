@@ -1,0 +1,214 @@
+{
+  "run_id": "pod-b-fp8-width7-control-001",
+  "controller_sha256": "3f667970ac7b901f5c3b8dd8ea2b106cc84cd52a8ac3dedc33ca6728eda9168b",
+  "gpu_uuid": "GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d",
+  "started_unix": 1794889195.243402,
+  "steps": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/ripple_bench.py",
+        "smoke",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/smoke",
+        "--max-tokens",
+        "2048",
+        "--timeout",
+        "300"
+      ],
+      "started_unix": 1794889195.2435808,
+      "returncode": 0,
+      "finished_unix": 1794889200.241179
+    },
+    {
+      "name": "capacity-reset",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/reset_owned_prefix.py",
+        "pod-b-fp8-width7-control-001",
+        "--label",
+        "capacity2048"
+      ],
+      "started_unix": 1794889200.2425914,
+      "returncode": 0,
+      "finished_unix": 1794889202.3940234
+    },
+    {
+      "name": "capacity",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/ripple_bench.py",
+        "capacity",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/capacity",
+        "--max-tokens",
+        "2048",
+        "--timeout",
+        "1800",
+        "--concurrency",
+        "2",
+        "--context-tokens",
+        "131072"
+      ],
+      "started_unix": 1794889202.3947551,
+      "returncode": 0,
+      "finished_unix": 1794889314.9249926
+    },
+    {
+      "name": "capacity-audit",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/capacity_evidence.py",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/capacity"
+      ],
+      "started_unix": 1794889314.9261177,
+      "returncode": 0,
+      "finished_unix": 1794889314.9885018
+    },
+    {
+      "name": "general-short-c1",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py",
+        "--engine",
+        "vllm",
+        "--stage",
+        "general-short-c1",
+        "--run-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/inputs-manifest.json",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "started_unix": 1794889314.989235,
+      "returncode": 1,
+      "finished_unix": 1794889315.0801437
+    },
+    {
+      "name": "general-short-c1-strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/matrix003-general-short-c1",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/strict-general-short-c1.json"
+      ],
+      "started_unix": 1794889315.080836,
+      "returncode": 1,
+      "finished_unix": 1794889315.1164722
+    },
+    {
+      "name": "general-short-c2",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py",
+        "--engine",
+        "vllm",
+        "--stage",
+        "general-short-c2",
+        "--run-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/inputs-manifest.json",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "started_unix": 1794889315.1170347,
+      "returncode": 1,
+      "finished_unix": 1794889315.2056665
+    },
+    {
+      "name": "general-short-c2-strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/matrix003-general-short-c2",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/strict-general-short-c2.json"
+      ],
+      "started_unix": 1794889315.20639,
+      "returncode": 1,
+      "finished_unix": 1794889315.2423043
+    },
+    {
+      "name": "reasoning-short-c1",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py",
+        "--engine",
+        "vllm",
+        "--stage",
+        "reasoning-short-c1",
+        "--run-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/inputs-manifest.json",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "started_unix": 1794889315.2428422,
+      "returncode": 1,
+      "finished_unix": 1794889315.3325732
+    },
+    {
+      "name": "reasoning-short-c1-strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/matrix003-reasoning-short-c1",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width7-control-001/strict-reasoning-short-c1.json"
+      ],
+      "started_unix": 1794889315.3333085,
+      "returncode": 1,
+      "finished_unix": 1794889315.369437
+    }
+  ],
+  "pass": false,
+  "capacity_output_tokens": 2048,
+  "scope": "Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.",
+  "feature_capacity_pass": true,
+  "all_speed_groups_qualified": false,
+  "finished_unix": 1794889315.3700268
+}
