@@ -20,6 +20,8 @@ def collect_runtime_dependencies(root):
          'source_hashes_by_deployed_relative_path', 'package_file_sha256'),
         ('heldout-long-quality-v001/source-lock.json',
          'root_source_sha256', 'package_sha256'),
+        ('context-sweep-v001/context-matrix-v001/source-lock.json',
+         'files', None),
     )
     for name, root_field, package_field in manifests:
         manifest_path = root / name
@@ -30,8 +32,8 @@ def collect_runtime_dependencies(root):
         content = manifest_path.read_bytes()
         manifest = json.loads(content)
         count = 0
-        for field, base in ((root_field, root),
-                            (package_field, manifest_path.parent)):
+        maps = ((root_field, root), (package_field, manifest_path.parent)) if package_field else ((root_field, manifest_path.parent.parent),)
+        for field, base in maps:
             entries = manifest[field]
             if not isinstance(entries, dict) or not entries:
                 raise ValueError('Invalid runtime dependency map: ' + name)
@@ -76,10 +78,12 @@ snapshot=output.with_name('inputs-snapshot'+suffix+'.tar')
 if output.exists() or snapshot.exists():
     raise FileExistsError('Inputs already frozen for '+args.run_id)
 selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authenticated.py',root/'models.lock.json',root/'hash_run_inputs.py'}
-for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'launch_profile.py'):
+for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'launch_profile.py', 'run_context_matrix.py'):
     selected.update(root.glob(name))
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
                            ('bench-v3-r3-while',['*.py','*.json','README.md','.gitattributes']),
+                           ('context-sweep-v001',['**/*.py','**/*.json','**/*.md','**/.gitattributes']),
+                           ('prepared/context-matrix-v001',['**/*.json']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py','*.json']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
