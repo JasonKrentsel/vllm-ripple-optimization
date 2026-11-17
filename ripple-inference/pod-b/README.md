@@ -1,0 +1,15 @@
+# Pod B speculation experiments
+
+Exclusive experiment owner: reference_guide. Pod `3r67e0gprvh2ct`; branch `experiment/pod-b-speculation`. Root owns account provisioning and main integration. Deadline remains2026-11-17 07:09:59UTC. No Pod A traffic or filesystem access is needed.
+
+Live inventory: RTX PRO6000 Blackwell Server Edition, SM120, GPU UUID `GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d`, driver595.112.07, power limit600W. CUDA usable total101,975,851,008 bytes; NVML total102,641,958,912 bytes. Image is `runpod/pytorch@sha256:0e4233027c75e504110202dfd5c5ccc0b315826d9c5cb808738982dffcfda2ec`. Hardware/driver differences prohibit ranking configurations by raw cross-pod TPS.
+
+Bootstrap uses the existing hashed199-package lock, pinned uv0.13.4, Python3.12.3 and CUDA13.2 toolchain. Four disjoint model-manifest shards download the exact19 model files, preserving the recorded target/draft revisions and SHA256. Environment metadata verification uses the original normalized-text hash semantics and requires199 exact packages. No dependency resolution or unpinned model download occurs. Package restore is online with required hashes; the previously archived offline wheelhouse remains the rebuild fallback. GPU serving is a separate gate.
+
+The complete156-file candidate016 replay snapshot is verified and materialized into a new staging root, then copied only to absent paths under `/workspace/ripple-opt`. This preserves historical deployed line endings and all prepared matrix003 fixtures. New run configurations and input snapshots are separately frozen.
+
+`pod-b-fp8-width7-control-001` retains candidate016 serving arguments. The only initial operational changes are a new run ID and a1800-second first-start timeout for fresh compilation caches. It uses the FP8 online per-channel draft, BF16 draft KV, FP8 target KV, 131072 total context and C2. It establishes a same-machine control.
+
+`pod-b-fp8-width15-candidate-002` changes draft width7→15 and adds32 to graph capture sizes; all other serving settings stay fixed. First compare identical prepared general C1/C2 and natural scheduling C1 under the existing cache-reset policy. Retain failures/capped outputs. Required probes include tools/schema/reasoning/streaming and independent near128K C2 capacity below70,000,000,000 bytes. Expand winning comparisons and repeat controls before any promotion; combine with Pod A changes only after an independent combined validation.
+
+Both runs use the existing sampled whole-device guard, private loopback API and fresh private API key. The memory flag is not proof of a hard allocation cap. Secrets, weights, wheels and raw profiler binaries stay outside Git. Exact bootstrap, hardware, inputs and results are archived on this branch; root reviews evidence before merging into main.
