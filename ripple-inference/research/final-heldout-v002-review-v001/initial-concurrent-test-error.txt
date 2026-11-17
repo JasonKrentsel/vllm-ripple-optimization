@@ -1,0 +1,35 @@
+WARN `--no-project` was provided, but no project was found
+test_c1_requires_finished_bound_c2 (test_controller.ControllerTests.test_c1_requires_finished_bound_c2) ... ok
+test_changed_task_manifest_or_config_refused (test_controller.ControllerTests.test_changed_task_manifest_or_config_refused) ... ok
+test_changed_worker_refused_before_reset (test_controller.ControllerTests.test_changed_worker_refused_before_reset) ... ERROR
+test_failed_suite_always_snapshots_and_preserves_returncode (test_controller.ControllerTests.test_failed_suite_always_snapshots_and_preserves_returncode) ... ok
+test_process_timeout_terminates_only_created_process_group (test_controller.ControllerTests.test_process_timeout_terminates_only_created_process_group) ... ok
+test_reset_failure_skips_inference_but_snapshots (test_controller.ControllerTests.test_reset_failure_skips_inference_but_snapshots) ... ok
+test_snapshot_failure_falls_back_and_malformed_summary_is_controlled (test_controller.ControllerTests.test_snapshot_failure_falls_back_and_malformed_summary_is_controlled) ... ok
+test_snapshot_timeout_with_zero_exit_still_fails (test_controller.ControllerTests.test_snapshot_timeout_with_zero_exit_still_fails) ... ok
+test_success_command_caps_and_venv_entrypoint (test_controller.ControllerTests.test_success_command_caps_and_venv_entrypoint) ... ok
+test_wrong_gpu_memory_or_owner_refused (test_controller.ControllerTests.test_wrong_gpu_memory_or_owner_refused) ... ok
+test_actual_tool_route_uses_new_sibling_worker (test_version.VersionTests.test_actual_tool_route_uses_new_sibling_worker) ... ok
+test_controller_only_paths_and_worker_pin_change (test_version.VersionTests.test_controller_only_paths_and_worker_pin_change) ... ok
+test_harness_runtime_change_is_only_worker_builtin (test_version.VersionTests.test_harness_runtime_change_is_only_worker_builtin) ... ok
+
+======================================================================
+ERROR: test_changed_worker_refused_before_reset (test_controller.ControllerTests.test_changed_worker_refused_before_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jason\Documents\Codex\2026-11-16\do-you\outputs\worktrees\benchmark-validation\ripple-inference\final-validation-v002\test_controller.py", line 29, in setUp
+    shutil.copytree(REPO / 'bench-v3-r4-isinstance', self.root / 'bench-v3-r4-isinstance', ignore=shutil.ignore_patterns('__pycache__'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\shutil.py", line 654, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+                     ignore=ignore, copy_function=copy_function,
+                     ignore_dangling_symlinks=ignore_dangling_symlinks,
+                     dirs_exist_ok=dirs_exist_ok)
+  File "C:\Users\Jason\AppData\Local\Python\pythoncore-3.15-64\Lib\shutil.py", line 608, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\worktrees\\benchmark-validation\\ripple-inference\\bench-v3-r4-isinstance\\test-temp\\tmpbie06qrm\\b\\manifest.json', 'C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\tmp0trsjypg\\bench-v3-r4-isinstance\\test-temp\\tmpbie06qrm\\b\\manifest.json', '[WinError 2] The system cannot find the file specified'), ('C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\outputs\\worktrees\\benchmark-validation\\ripple-inference\\bench-v3-r4-isinstance\\test-temp\\tmpbie06qrm\\b\\summary.json', 'C:\\Users\\Jason\\Documents\\Codex\\2026-11-16\\do-you\\tmp0trsjypg\\bench-v3-r4-isinstance\\test-temp\\tmpbie06qrm\\b\\summary.json', '[WinError 3] The system cannot find the path specified')]
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.787s
+
+FAILED (errors=1)
