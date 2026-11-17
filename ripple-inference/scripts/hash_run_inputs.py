@@ -4,9 +4,60 @@ import datetime
 import hashlib
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import tarfile
+
+
+def collect_runtime_dependencies(root):
+    """Close the source locks that serving benchmark preflights actually verify."""
+    expected_hashes = {}
+    checks = []
+    manifests = (
+        ('matrix-plan-002/source-manifest.json',
+         'source_hashes_by_deployed_relative_path', 'package_file_sha256'),
+        ('matrix-plan-003/source-manifest.json',
+         'source_hashes_by_deployed_relative_path', 'package_file_sha256'),
+        ('heldout-long-quality-v001/source-lock.json',
+         'root_source_sha256', 'package_sha256'),
+    )
+    for name, root_field, package_field in manifests:
+        manifest_path = root / name
+        if not manifest_path.parent.exists():
+            continue
+        if not manifest_path.resolve(strict=True).is_relative_to(root):
+            raise ValueError('Runtime manifest escapes root: ' + name)
+        content = manifest_path.read_bytes()
+        manifest = json.loads(content)
+        count = 0
+        for field, base in ((root_field, root),
+                            (package_field, manifest_path.parent)):
+            entries = manifest[field]
+            if not isinstance(entries, dict) or not entries:
+                raise ValueError('Invalid runtime dependency map: ' + name)
+            for relative, expected in entries.items():
+                path_parts = PurePosixPath(relative)
+                if (not relative or '\\' in relative or ':' in relative
+                        or path_parts.is_absolute() or '..' in path_parts.parts
+                        or path_parts.as_posix() != relative
+                        or not isinstance(expected, str)
+                        or not re.fullmatch(r'[a-f0-9]{64}', expected)):
+                    raise ValueError('Invalid runtime dependency: ' + str(relative))
+                path = base / relative
+                resolved = path.resolve(strict=True)
+                if not resolved.is_relative_to(root) or not resolved.is_file():
+                    raise ValueError('Runtime dependency escapes root: ' + relative)
+                if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                    raise ValueError('Runtime dependency hash mismatch: ' + relative)
+                if expected_hashes.get(path, expected) != expected:
+                    raise ValueError('Conflicting runtime dependency: ' + relative)
+                expected_hashes[path] = expected
+                count += 1
+        expected_hashes[manifest_path] = hashlib.sha256(content).hexdigest()
+        checks.append({'manifest': name, 'references_verified': count,
+                       'sha256': hashlib.sha256(content).hexdigest()})
+    return expected_hashes, checks
+
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--run-id',required=True)
@@ -49,6 +100,8 @@ for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r
                            ('environment',['**/requirements.lock','**/requirements.in','**/freeze.txt'])]:
     for pattern in patterns:
         selected.update((root/directory).glob(pattern))
+dependencies, dependency_checks = collect_runtime_dependencies(root)
+selected.update(dependencies)
 files=[]
 buffer=io.BytesIO()
 with tarfile.open(fileobj=buffer,mode='w',format=tarfile.PAX_FORMAT) as archive:
@@ -56,6 +109,8 @@ with tarfile.open(fileobj=buffer,mode='w',format=tarfile.PAX_FORMAT) as archive:
         if not path.is_file():
             raise FileNotFoundError(path)
         content=path.read_bytes()
+        if path in dependencies and hashlib.sha256(content).hexdigest() != dependencies[path]:
+            raise ValueError('Runtime dependency changed while collecting: '+str(path))
         relative=path.relative_to(root).as_posix()
         files.append({'path':relative,'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()})
         entry=tarfile.TarInfo(relative)
@@ -69,6 +124,7 @@ with snapshot.open('xb') as stream:
 result={'run_id':args.run_id,'source_git_commit':args.source_commit,
         'snapshot_label':args.snapshot_label,'snapshot_kind':'complete-input-snapshot',
         'recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':files,
+        'runtime_dependency_checks':dependency_checks,
         'source_snapshot':{'path':snapshot.name,'bytes':len(snapshot_bytes),'sha256':hashlib.sha256(snapshot_bytes).hexdigest(),
                            'purpose':'Exact deployed bytes, preserving line endings independently of Git checkout normalization.'},
         'scope':'Hashes deployed bytes including full benchmark helpers. Model manifest contains separately verified large-file hashes. Secrets, caches and mutable logs are intentionally excluded.'}
