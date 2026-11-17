@@ -11,9 +11,9 @@ The objective remains output tokens/second. A portable budget must retain two in
 | Item | Evidence/value | Interpretation |
 |---|---|---|
 | Device | RTX PRO 6000 Blackwell Server Edition, SM120 | Not the eventual RTX 5000 |
-| `nvidia-smi memory.total` | **97,887 MiB** | Integer-MiB display; equivalent to 102,641,958,912 bytes at that display precision, not a raw exact NVML byte measurement |
-| vLLM startup CUDA total | **94.97 GiB**, rounded | Different from the `nvidia-smi` display; do not use NVML total as the utilization denominator |
-| vLLM requested budget | `0.655 × CUDA total`, logged **62.21 GiB** | Roughly 66.8 billion bytes; log rounding is insufficient to recover the exact integer |
+| NVML total | **102,641,958,912 bytes** | Raw between-server measurement; agrees with the older 97,887 MiB display |
+| CUDA memory-info total | **101,975,851,008 bytes** | Raw between-server measurement; device-properties total agrees. This is the utilization denominator |
+| vLLM requested budget | **66,794,182,411 bytes** = `ceil(101975851008 × 0.655)` | Exact budget reconstructed from measured CUDA total; old startup log rounds to 62.21 GiB |
 | Model load | **49.14 GiB**, rounded | Target plus draft model-runner loading footprint, before full serving allocations |
 | Final KV pool | **40,872 blocks × 262,144 = 10,714,349,568 logical bytes** | Final post-warmup pool, not the earlier 11.74 GiB provisional budget |
 | Capacity log | **262,349 tokens; 2.00× at 131,072** | Group-aware capacity, with small spare-block margin |
@@ -22,7 +22,7 @@ The objective remains output tokens/second. A portable budget must retain two in
 
 Local evidence: `outputs/ripple-inference/hardware.json`; `environment/provenance.json`; and `results/baseline-vllm-dflash-fp8kv-004/{config.json,state.json,server.log,gpu-telemetry.jsonl,capacity-cold-001/summary.json,capacity-cold-001/capacity-evidence.json}`. Log lines 57, 60, 108–112 give model load, LBNHC layout, memory sizing and final capacity. Telemetry records used bytes but not exact total bytes.
 
-**Inventory gap:** at audit time, the saved original inventory did not include raw CUDA total bytes, raw NVML total bytes or the VMM granularity/segment list. Capture these before claiming an exact historical requested budget. Do not multiply the advertised “96 GB” by 0.655. The two rounded log values bound the old budget to roughly 66.792–66.796 billion bytes, but are not an exact launch constant.
+The primary subsequently measured exact capacity between servers; the unchanged raw record is [exact-gpu-memory-capacity.json](exact-gpu-memory-capacity.json), copied from `work/exact-gpu-memory-capacity.json`. CUDA total and NVML total differ by 666,107,904 bytes. The reconstructed budget assumes the device/driver capacity was unchanged since 004, consistent with its rounded startup log. The VMM granularity and segment list remain unrecorded. Do not multiply the advertised “96 GB” by 0.655.
 
 ## Exact meaning of the two allocation controls
 
@@ -36,12 +36,18 @@ B = ceil(D × gpu_memory_utilization)
 
 `D` is `MemorySnapshot.total_memory`. [`MemorySnapshot.measure` and `device_memory_info`](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm/utils/mem_utils.py#L105) obtain it from `torch.accelerator.get_memory_info(device)[1]` (CUDA memory-info total). It is not the advertised capacity, NVML total, free memory, or necessarily the device-properties total used by another allocator policy.
 
-Record the source GPU's exact `D_source`; then freeze `B_source = ceil(D_source × 0.655)` as an integer. For a destination with measured `D_destination`, generate `f_destination = B_source / D_destination` and record `ceil(D_destination × f_destination)` as well. Use Python's round-trip float representation, not a hand-rounded three-decimal fraction. A one-byte float rounding discrepancy is immaterial to a 262,144-byte block, but must remain visible. Refuse `f <= 0` or `f > 1` rather than silently changing the budget.
+Freeze `B_source = 66,794,182,411` bytes. For a destination with measured `D_destination`, generate `f_destination = B_source / D_destination`. The CPU-only [portable_budget.py](portable_budget.py) calculator adjusts at most a few floating-point ULPs so the pinned formula `ceil(D_destination × f_destination)` reproduces that exact integer; it rejects insufficient total capacity and prints a round-trip CLI value. It neither imports CUDA nor launches an engine.
 
-| Hypothetical CUDA-reported total, not a card specification | Old fraction 0.655 requests | Fraction for an approximately 66.794-billion-byte budget |
+```text
+python portable_budget.py --cuda-total-bytes ACTUAL_CUDA_TOTAL_BYTES
+```
+
+Use the returned `gpu_memory_utilization_cli` string in a new candidate config. Do not round it to three decimals. The calculator's default retains 004's allocation budget; `--budget-bytes` creates a different candidate. There are **3,205,817,589 bytes** between this requested budget and the whole-device ceiling, but they are not wholly unused: 004's observed peak exceeded the budget by **1,621,993,717 bytes**. Initial CUDA/runtime allocations and later Torch/non-Torch growth are outside a simple budget-to-peak equivalence.
+
+| Hypothetical CUDA-reported total, not a card specification | Old fraction 0.655 requests | Fraction reproducing 66,794,182,411 bytes |
 |---|---:|---:|
-| 72,000,000,000 bytes | 47,160,000,000 bytes | approximately 0.9277 |
-| 72 GiB = 77,309,411,328 bytes | 50,637,664,420 bytes | approximately 0.8640 |
+| 72,000,000,000 bytes | 47,160,000,000 bytes | `0.9276969779305555` |
+| 72 GiB = 77,309,411,328 bytes | 50,637,664,420 bytes | `0.8639851379492838` |
 
 Both old-fraction budgets are below the approximately 52.76-billion-byte model-loading footprint. The higher destination fraction simply preserves the original absolute budget; it is not permission to exceed 70 GB. These rows are arithmetic illustrations, **not measured capacities of an RTX 5000**.
 
@@ -100,3 +106,5 @@ VMM physical commitment is [`sum(ceil(blocks × segment_stride / granule) × gra
 **Limits of either recipe:** vLLM's VMM finalizer sets its Torch allocator limit from physical free memory, not the requested budget ([extensible_kv_cache.py:683–691](https://github.com/vllm-project/vllm/blob/2deea9af98f5d26334fa98cde44df2db4a09ba72/vllm/v1/worker/extensible_kv_cache.py#L683)); 004 logs a possible 83.63 GiB Torch reservation. Explicit KV bytes also leave non-KV growth uncapped. The current guard is sampled observation plus termination and can miss very short peaks. A strict pre-allocation whole-device cap has not been validated. [MEMORY-CAP-CONTROLS.md](MEMORY-CAP-CONTROLS.md) documents opt-in Torch-only controls and their excluded allocations; do not activate them without a separate trial.
 
 A 68.416 GB observed peak on this 96 GB card is evidence that the tested workload fits the user's byte ceiling. It is not proof of 72 GB card reliability, availability of the same memory, or equal speed. Future deployment must validate the actual device; memory bandwidth, compute resources, power limit and backend workspaces can all change while SM remains 120.
+
+The source/evidence checksums are in [portable-memory-source-manifest.json](portable-memory-source-manifest.json). Calculator arithmetic was checked against the source device, both hypothetical totals above, 1000 deterministic capacity samples, and invalid/insufficient-capacity inputs; this is CPU validation only.
