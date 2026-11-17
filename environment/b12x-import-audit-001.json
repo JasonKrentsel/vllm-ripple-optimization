@@ -1,0 +1,94 @@
+{
+  "scope": "CPU import/config eligibility only; no CUDA kernel, model load, compilation or benchmark requested",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cuda_visible_devices_forced_empty": true,
+  "versions": {
+    "vllm": {
+      "expected": "0.34.0rc1.dev643+g2deea9af9",
+      "actual": "0.34.0rc1.dev643+g2deea9af9",
+      "match": true
+    },
+    "torch": {
+      "expected": "2.14.0+cu132",
+      "actual": "2.14.0+cu132",
+      "match": true
+    },
+    "flashinfer-python": {
+      "expected": "0.7.4",
+      "actual": "0.7.4",
+      "match": true
+    },
+    "nvidia-cutlass-dsl": {
+      "expected": "4.8.0",
+      "actual": "4.8.0",
+      "match": true
+    },
+    "nvidia-cutlass-dsl-libs-base": {
+      "expected": "4.8.0",
+      "actual": "4.8.0",
+      "match": true
+    },
+    "nvidia-cutlass-dsl-libs-core": {
+      "expected": "4.8.0",
+      "actual": "4.8.0",
+      "match": true
+    },
+    "nvidia-cutlass-dsl-libs-cu13": {
+      "expected": "4.8.0",
+      "actual": "4.8.0",
+      "match": true
+    },
+    "compressed-tensors": {
+      "expected": "0.20.1",
+      "actual": "0.20.1",
+      "match": true
+    },
+    "apache-tvm-ffi": {
+      "expected": "0.1.11",
+      "actual": "0.1.11",
+      "match": true
+    },
+    "ninja": {
+      "expected": "1.13.2",
+      "actual": "1.13.2",
+      "match": true
+    }
+  },
+  "checks": {
+    "package_versions_match_pinned_environment": true,
+    "ninja_and_nvcc_discoverable": false,
+    "batch_invariant_not_forcing_other_kernel": true,
+    "b12x_kernel_not_explicitly_disabled": true,
+    "cuda_uninitialized_before_imports": true,
+    "b12x_class_export_present": true,
+    "mm_fp4_export_present": true,
+    "vllm_b12x_dependency_probe": true,
+    "per_quant_override_parses": true,
+    "global_linear_backend_remains_auto": true,
+    "installed_selector_uses_exact_quantization_key": true,
+    "cuda_uninitialized_after_imports": true
+  },
+  "errors": [],
+  "source_hashes": {
+    "vllm/config/kernel.py": "ecbd70e6c1104a8db5c4e54acefcaef986ca24e6eab62be52ce57e9190e7f67e",
+    "vllm/model_executor/kernels/linear/__init__.py": "1778215cbda3cace69c50837de944e487e04725c0486e30b650c48b3afc95369",
+    "vllm/model_executor/kernels/linear/nvfp4/flashinfer.py": "e252bbd41aade747ba9080adda93c926bcffc03b76ddaab46353b1de3b83e026",
+    "vllm/utils/flashinfer.py": "c40d4069e96e879ef70b8bf7e69cdaf00c4dfa40bd73426d2403108ecc985eca"
+  },
+  "tools": {
+    "ninja": "/workspace/ripple-opt/venvs/vllm-cu132-2deea9af9/bin/ninja",
+    "nvcc": null,
+    "ptxas": null
+  },
+  "flashinfer_gemm_exports": {
+    "Sm120B12xBlockScaledDenseGemmKernel": true,
+    "Sm120BlockScaledDenseGemmKernel": false,
+    "mm_fp4": true
+  },
+  "passed": false,
+  "limitations": [
+    "Device-specific is_supported() is intentionally not called with GPUs hidden.",
+    "Import availability does not prove compilation, kernel dispatch, numerics or speed.",
+    "No package installation or environment mutation outside this child process was performed."
+  ]
+}
