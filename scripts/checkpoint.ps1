@@ -3,7 +3,12 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 Push-Location $repoRoot
 try {
-    $privateRepo = & gh repo view --json isPrivate --jq .isPrivate
+    $expectedOrigin = 'https://github.com/JasonKrentsel/vllm-ripple-optimization.git'
+    $actualOrigin = & git config --get remote.origin.url
+    if ($LASTEXITCODE -ne 0 -or $actualOrigin -cne $expectedOrigin) { throw 'Unexpected Git origin; refusing checkpoint.' }
+    # gh may resolve an upstream repository from a linked worktree. Bind the
+    # privacy check to the same explicit destination that git push will use.
+    $privateRepo = & gh repo view 'JasonKrentsel/vllm-ripple-optimization' --json isPrivate --jq .isPrivate
     if ($LASTEXITCODE -ne 0 -or $privateRepo -ne 'true') { throw 'Cannot verify private GitHub destination.' }
     & git add -A
     if ($LASTEXITCODE -ne 0) { throw 'Staging failed.' }
