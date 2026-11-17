@@ -1,0 +1,841 @@
+{
+  "sqlite_sha256": "ba57b922ea529ed1bd43e94b7414f6dd371bc4dc1ded5ae15243802cf9639f19",
+  "trace_only": true,
+  "roles_discovered": {
+    "target": 977,
+    "draft": 983
+  },
+  "role_evidence": {
+    "977": {
+      "launch_count": 16,
+      "kernel_counts_per_launch": {
+        "1185": 16
+      },
+      "launch_api_containing_nvtx": {
+        "execute_context_0(0)_generation_1(8)": 16
+      },
+      "families_no_ownership": {
+        "other_unattributed": {
+          "count": 10000,
+          "sum_ns": 32638237
+        },
+        "typed_fp8_gemm": {
+          "count": 3840,
+          "sum_ns": 163757454
+        },
+        "cache_store": {
+          "count": 1280,
+          "sum_ns": 4275948
+        },
+        "attention": {
+          "count": 1280,
+          "sum_ns": 77849758
+        },
+        "typed_nvfp4_gemm": {
+          "count": 2560,
+          "sum_ns": 321347297
+        }
+      }
+    },
+    "983": {
+      "launch_count": 16,
+      "kernel_counts_per_launch": {
+        "145": 16
+      },
+      "launch_api_containing_nvtx": {},
+      "families_no_ownership": {
+        "other_unattributed": {
+          "count": 1456,
+          "sum_ns": 2955021
+        },
+        "typed_fp8_gemm": {
+          "count": 576,
+          "sum_ns": 49325642
+        },
+        "cache_store": {
+          "count": 160,
+          "sum_ns": 267649
+        },
+        "attention": {
+          "count": 80,
+          "sum_ns": 41761833
+        },
+        "opaque_gemm_or_reduction": {
+          "count": 48,
+          "sum_ns": 10903787
+        }
+      }
+    }
+  },
+  "window": {
+    "start_ns": 37651685,
+    "end_ns": 720381575,
+    "duration_ns": 682729890,
+    "complete_cycles": 15,
+    "mean_cycle_ms": 45.515326
+  },
+  "categories": {
+    "draft_fp8_gemm": {
+      "events": 540,
+      "duration_sum_ns": 46240861,
+      "duration_union_ns": 46240861,
+      "cycle_fraction": 0.06772936365800536,
+      "mean_work_per_cycle_ms": 3.0827240666666667
+    },
+    "draft_full_attention": {
+      "events": 15,
+      "duration_sum_ns": 33718986,
+      "duration_union_ns": 33718986,
+      "cycle_fraction": 0.049388471918228156,
+      "mean_work_per_cycle_ms": 2.2479324
+    },
+    "draft_full_kv_store": {
+      "events": 30,
+      "duration_sum_ns": 49345,
+      "duration_union_ns": 49345,
+      "cycle_fraction": 7.22760211948535e-05,
+      "mean_work_per_cycle_ms": 0.003289666666666667
+    },
+    "draft_opaque_gemm_reduction": {
+      "events": 45,
+      "duration_sum_ns": 10222441,
+      "duration_union_ns": 10222441,
+      "cycle_fraction": 0.014972892134545333,
+      "mean_work_per_cycle_ms": 0.6814960666666666
+    },
+    "draft_other": {
+      "events": 1365,
+      "duration_sum_ns": 2770956,
+      "duration_union_ns": 2770956,
+      "cycle_fraction": 0.004058641697963451,
+      "mean_work_per_cycle_ms": 0.1847304
+    },
+    "draft_swa_attention": {
+      "events": 60,
+      "duration_sum_ns": 5434004,
+      "duration_union_ns": 5434004,
+      "cycle_fraction": 0.007959229674271328,
+      "mean_work_per_cycle_ms": 0.3622669333333333
+    },
+    "draft_swa_kv_store": {
+      "events": 120,
+      "duration_sum_ns": 201184,
+      "duration_union_ns": 201184,
+      "cycle_fraction": 0.00029467583439184126,
+      "mean_work_per_cycle_ms": 0.013412266666666667
+    },
+    "outside_opaque_gemm_reduction": {
+      "events": 15,
+      "duration_sum_ns": 10204777,
+      "duration_union_ns": 10204777,
+      "cycle_fraction": 0.014947019530666806,
+      "mean_work_per_cycle_ms": 0.6803184666666666
+    },
+    "outside_other": {
+      "events": 1650,
+      "duration_sum_ns": 2903646,
+      "duration_union_ns": 2903646,
+      "cycle_fraction": 0.0042529938157534015,
+      "mean_work_per_cycle_ms": 0.1935764
+    },
+    "target_fp8_gemm": {
+      "events": 3600,
+      "duration_sum_ns": 153520581,
+      "duration_union_ns": 153520581,
+      "cycle_fraction": 0.2248628385085059,
+      "mean_work_per_cycle_ms": 10.2347054
+    },
+    "target_full_attention": {
+      "events": 240,
+      "duration_sum_ns": 51913362,
+      "duration_union_ns": 51913362,
+      "cycle_fraction": 0.0760379218200041,
+      "mean_work_per_cycle_ms": 3.4608908
+    },
+    "target_full_kv_store": {
+      "events": 240,
+      "duration_sum_ns": 814656,
+      "duration_union_ns": 814656,
+      "cycle_fraction": 0.001193233241919436,
+      "mean_work_per_cycle_ms": 0.0543104
+    },
+    "target_nvfp4_gemm": {
+      "events": 2400,
+      "duration_sum_ns": 301256911,
+      "duration_union_ns": 301256911,
+      "cycle_fraction": 0.44125343772483727,
+      "mean_work_per_cycle_ms": 20.083794066666666
+    },
+    "target_other": {
+      "events": 9375,
+      "duration_sum_ns": 30602159,
+      "duration_union_ns": 30601999,
+      "cycle_fraction": 0.044822995811711126,
+      "mean_work_per_cycle_ms": 2.0401439333333333
+    },
+    "target_swa_attention": {
+      "events": 960,
+      "duration_sum_ns": 21066649,
+      "duration_union_ns": 21066649,
+      "cycle_fraction": 0.03085649143030782,
+      "mean_work_per_cycle_ms": 1.4044432666666666
+    },
+    "target_swa_kv_store": {
+      "events": 960,
+      "duration_sum_ns": 3195434,
+      "duration_union_ns": 3195434,
+      "cycle_fraction": 0.004680378062838292,
+      "mean_work_per_cycle_ms": 0.21302893333333334
+    }
+  },
+  "attention_nodes_inferred_from_layer_order": {
+    "target_swa_attention": [
+      {
+        "layer": 0,
+        "node": 4196183048198,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 6
+      },
+      {
+        "layer": 1,
+        "node": 4196183048214,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 21
+      },
+      {
+        "layer": 2,
+        "node": 4196183048230,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 36
+      },
+      {
+        "layer": 3,
+        "node": 4196183048246,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 51
+      },
+      {
+        "layer": 5,
+        "node": 4196183048277,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 80
+      },
+      {
+        "layer": 6,
+        "node": 4196183048293,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 95
+      },
+      {
+        "layer": 7,
+        "node": 4196183048309,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 110
+      },
+      {
+        "layer": 8,
+        "node": 4196183048325,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 125
+      },
+      {
+        "layer": 10,
+        "node": 4196183048356,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 154
+      },
+      {
+        "layer": 11,
+        "node": 4196183048372,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 169
+      },
+      {
+        "layer": 12,
+        "node": 4196183048388,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 184
+      },
+      {
+        "layer": 13,
+        "node": 4196183048404,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 199
+      },
+      {
+        "layer": 15,
+        "node": 4196183048435,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 228
+      },
+      {
+        "layer": 16,
+        "node": 4196183048451,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 243
+      },
+      {
+        "layer": 17,
+        "node": 4196183048467,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 258
+      },
+      {
+        "layer": 18,
+        "node": 4196183048483,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 273
+      },
+      {
+        "layer": 20,
+        "node": 4196183048514,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 302
+      },
+      {
+        "layer": 21,
+        "node": 4196183048530,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 317
+      },
+      {
+        "layer": 22,
+        "node": 4196183048546,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 332
+      },
+      {
+        "layer": 23,
+        "node": 4196183048562,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 347
+      },
+      {
+        "layer": 25,
+        "node": 4196183048593,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 376
+      },
+      {
+        "layer": 26,
+        "node": 4196183048609,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 391
+      },
+      {
+        "layer": 27,
+        "node": 4196183048625,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 406
+      },
+      {
+        "layer": 28,
+        "node": 4196183048641,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 421
+      },
+      {
+        "layer": 30,
+        "node": 4196183048672,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 450
+      },
+      {
+        "layer": 31,
+        "node": 4196183048688,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 465
+      },
+      {
+        "layer": 32,
+        "node": 4196183048704,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 480
+      },
+      {
+        "layer": 33,
+        "node": 4196183048720,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 495
+      },
+      {
+        "layer": 35,
+        "node": 4196183048751,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 524
+      },
+      {
+        "layer": 36,
+        "node": 4196183048767,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 539
+      },
+      {
+        "layer": 37,
+        "node": 4196183048783,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 554
+      },
+      {
+        "layer": 38,
+        "node": 4196183048799,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 569
+      },
+      {
+        "layer": 40,
+        "node": 4196183048830,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 598
+      },
+      {
+        "layer": 41,
+        "node": 4196183048846,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 613
+      },
+      {
+        "layer": 42,
+        "node": 4196183048862,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 628
+      },
+      {
+        "layer": 43,
+        "node": 4196183048878,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 643
+      },
+      {
+        "layer": 45,
+        "node": 4196183048909,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 672
+      },
+      {
+        "layer": 46,
+        "node": 4196183048925,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 687
+      },
+      {
+        "layer": 47,
+        "node": 4196183048941,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 702
+      },
+      {
+        "layer": 48,
+        "node": 4196183048957,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 717
+      },
+      {
+        "layer": 50,
+        "node": 4196183048988,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 746
+      },
+      {
+        "layer": 51,
+        "node": 4196183049004,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 761
+      },
+      {
+        "layer": 52,
+        "node": 4196183049020,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 776
+      },
+      {
+        "layer": 53,
+        "node": 4196183049036,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 791
+      },
+      {
+        "layer": 55,
+        "node": 4196183049067,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 820
+      },
+      {
+        "layer": 56,
+        "node": 4196183049083,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 835
+      },
+      {
+        "layer": 57,
+        "node": 4196183049099,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 850
+      },
+      {
+        "layer": 58,
+        "node": 4196183049115,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 865
+      },
+      {
+        "layer": 60,
+        "node": 4196183049146,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 894
+      },
+      {
+        "layer": 61,
+        "node": 4196183049162,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 909
+      },
+      {
+        "layer": 62,
+        "node": 4196183049178,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 924
+      },
+      {
+        "layer": 63,
+        "node": 4196183049194,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 939
+      },
+      {
+        "layer": 65,
+        "node": 4196183049225,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 968
+      },
+      {
+        "layer": 66,
+        "node": 4196183049241,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 983
+      },
+      {
+        "layer": 67,
+        "node": 4196183049257,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 998
+      },
+      {
+        "layer": 68,
+        "node": 4196183049273,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1013
+      },
+      {
+        "layer": 70,
+        "node": 4196183049304,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1042
+      },
+      {
+        "layer": 71,
+        "node": 4196183049320,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1057
+      },
+      {
+        "layer": 72,
+        "node": 4196183049336,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1072
+      },
+      {
+        "layer": 73,
+        "node": 4196183049352,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1087
+      },
+      {
+        "layer": 75,
+        "node": 4196183049383,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1116
+      },
+      {
+        "layer": 76,
+        "node": 4196183049399,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1131
+      },
+      {
+        "layer": 77,
+        "node": 4196183049415,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1146
+      },
+      {
+        "layer": 78,
+        "node": 4196183049431,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1161
+      }
+    ],
+    "target_full_attention": [
+      {
+        "layer": 4,
+        "node": 4196183048261,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 65
+      },
+      {
+        "layer": 9,
+        "node": 4196183048340,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 139
+      },
+      {
+        "layer": 14,
+        "node": 4196183048419,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 213
+      },
+      {
+        "layer": 19,
+        "node": 4196183048498,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 287
+      },
+      {
+        "layer": 24,
+        "node": 4196183048577,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 361
+      },
+      {
+        "layer": 29,
+        "node": 4196183048656,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 435
+      },
+      {
+        "layer": 34,
+        "node": 4196183048735,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 509
+      },
+      {
+        "layer": 39,
+        "node": 4196183048814,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 583
+      },
+      {
+        "layer": 44,
+        "node": 4196183048893,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 657
+      },
+      {
+        "layer": 49,
+        "node": 4196183048972,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 731
+      },
+      {
+        "layer": 54,
+        "node": 4196183049051,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 805
+      },
+      {
+        "layer": 59,
+        "node": 4196183049130,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 879
+      },
+      {
+        "layer": 64,
+        "node": 4196183049209,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 953
+      },
+      {
+        "layer": 69,
+        "node": 4196183049288,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1027
+      },
+      {
+        "layer": 74,
+        "node": 4196183049367,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1101
+      },
+      {
+        "layer": 79,
+        "node": 4196183049446,
+        "name": "kernel_mha(unsigned int, unsigned int, unsigned int, const unsigned int *, float, const float *, Vec<__nv_bfloat16, (unsigned int)128> *, const Vec<__nv_bfloat16, (unsigned int)128> *, const unsigned int *, const float *, KVCacheList<(bool)1>, unsigned int, float, const float *, unsigned int, unsigned int, unsigned int, unsigned int *, void *)",
+        "ordinal": 1175
+      }
+    ],
+    "draft_swa_attention": [
+      {
+        "layer": 0,
+        "node": 4221952852002,
+        "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::bfloat16_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::bfloat16_t>>, (bool)0, (bool)1, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)",
+        "ordinal": 31
+      },
+      {
+        "layer": 1,
+        "node": 4221952852024,
+        "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::bfloat16_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::bfloat16_t>>, (bool)0, (bool)1, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)",
+        "ordinal": 53
+      },
+      {
+        "layer": 2,
+        "node": 4221952852046,
+        "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::bfloat16_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::bfloat16_t>>, (bool)0, (bool)1, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)",
+        "ordinal": 75
+      },
+      {
+        "layer": 3,
+        "node": 4221952852068,
+        "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::bfloat16_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::bfloat16_t>>, (bool)0, (bool)1, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)",
+        "ordinal": 97
+      }
+    ],
+    "draft_full_attention": [
+      {
+        "layer": 4,
+        "node": 4221952852089,
+        "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::bfloat16_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::bfloat16_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)",
+        "ordinal": 118
+      }
+    ]
+  },
+  "every_selected_node_occurrences": 16,
+  "separately_named_combine_kernels": [
+    "_combine_sampled_and_draft_tokens_kernel"
+  ],
+  "no_recorded_activity_fraction": 0.012517118592830334,
+  "model_config_sha256": {
+    "work\\research\\HF__RedHatAI__Ripple-65B-Preview-NVFP4\\config.json": "29337ac605c3e2f9a7d7756dd43a874480bc173849e07b6da162cabe6e0a6bed",
+    "work\\research\\HF__ricursiveAI__Ripple-65B-Preview-DFlash2\\config.json": "868841f16379f34f97e8a17575c6a9f1f4cab4eae214e6d947e2641c38962171"
+  },
+  "diagnostics": [
+    {
+      "timestamp": 44297753,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "Not all NVTX events might have been collected.",
+      "globalPid": 282210657632256
+    },
+    {
+      "timestamp": 44301443,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "No NVTX events collected. Does the process use NVTX?",
+      "globalPid": 282210657632256
+    },
+    {
+      "timestamp": 44302003,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "Not all NVTX events might have been collected.",
+      "globalPid": 282215086817280
+    },
+    {
+      "timestamp": 44305263,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "Not all NVTX events might have been collected.",
+      "globalPid": 282215070040064
+    },
+    {
+      "timestamp": 44305503,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "No NVTX events collected. Does the process use NVTX?",
+      "globalPid": 282215070040064
+    },
+    {
+      "timestamp": 44305793,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "Not all NVTX events might have been collected.",
+      "globalPid": 282210540191744
+    },
+    {
+      "timestamp": 44305993,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "No NVTX events collected. Does the process use NVTX?",
+      "globalPid": 282210540191744
+    },
+    {
+      "timestamp": 44307033,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "CUDA profiling might have not been started correctly.",
+      "globalPid": 282210657632256
+    },
+    {
+      "timestamp": 44307573,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "No CUDA events collected. Does the process use CUDA?",
+      "globalPid": 282210657632256
+    },
+    {
+      "timestamp": 44307923,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "Not all CUDA events might have been collected.",
+      "globalPid": 282215086817280
+    },
+    {
+      "timestamp": 44308623,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "CUDA profiling might have not been started correctly.",
+      "globalPid": 282215070040064
+    },
+    {
+      "timestamp": 44308883,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "No CUDA events collected. Does the process use CUDA?",
+      "globalPid": 282215070040064
+    },
+    {
+      "timestamp": 44309173,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "CUDA profiling might have not been started correctly.",
+      "globalPid": 282210540191744
+    },
+    {
+      "timestamp": 44309363,
+      "timestampType": 2,
+      "source": 3,
+      "severity": 2,
+      "text": "No CUDA events collected. Does the process use CUDA?",
+      "globalPid": 282210540191744
+    }
+  ],
+  "draft_attention_scope": {
+    "fraction": 0.05734770159249948,
+    "ideal_delete_speedup": 1.06083653717217,
+    "assume_2x_scope_speedup": 1.0295203118126237,
+    "scope_speedup_for_3pct_cycle_speedup": 2.0320580400281507,
+    "assumption": "Same accepted tokens/cycle and all other work fixed; not measured TPS"
+  }
+}

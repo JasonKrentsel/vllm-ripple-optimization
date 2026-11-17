@@ -1,0 +1,9 @@
+# Persistent service runtime control
+
+Set `"max_runtime_seconds": null` in a new immutable final service configuration to disable experiment runtime expiry. Omitting the field preserves the existing10800-second default. Positive finite integers or floats specify a finite expiry; booleans, zero, negative values, strings, containers, NaN and infinities are rejected before creating a run directory, initializing NVML or launching a child.
+
+This changes only runtime expiry and records the resolved setting in `state.json`. Whole-device memory sampling and fail-stop, the startup timeout, private API-key handling, process-group ownership, shutdown cleanup and normal child-exit reporting remain active. Persistent operation does not guarantee survival of host/pod failures or replace allocation headroom and capacity validation. The actual final service still needs its normal GPU feature and memory gates.
+
+Validation uses `scripts/test_serve_guarded.py` through the actual `serve_guarded.py` entrypoint with isolated filesystem state, simulated NVML/clock/HTTP health, and recorded owned-child/process-group calls. Six tests passed locally: persistent operation exceeds3h and still stops on memory violation; omitted timeout expires at its original default; positive fractional timeout expires; persistent startup timeout remains enforced; normal child exit is recorded without a signal; ten malformed input variants fail before launch. No real GPU, HTTP endpoint or subprocess is touched by the test. The subprocess simulation verifies SIGTERM targets the launched child's PID and `start_new_session=True` remains set; it is not a host-level signal-delivery integration test.
+
+Run with the repository's uv-managed Python, for example `uv run --no-project --python .venv/bin/python -- python -B ripple-inference/scripts/test_serve_guarded.py`. Freeze the changed guard source in the final run's input snapshot. Earlier run archives and configurations remain immutable.

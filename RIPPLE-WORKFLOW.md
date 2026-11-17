@@ -20,3 +20,5 @@ Before every push: review the diff, check secrets including inside input archive
 
 No standalone scheduled job is required: checkpoints are part of active experiment work. Paused means no optimization runs. A running rented pod continues billing independently of goal status.
 
+
+Experiment code, analysis, and checkpoint commits produced during this agent session are AI-assisted work. Published history stays immutable; future agent commits include a Co-authored-by: Codex trailer. Human use of the checkpoint helper does not automatically imply agent authorship.
