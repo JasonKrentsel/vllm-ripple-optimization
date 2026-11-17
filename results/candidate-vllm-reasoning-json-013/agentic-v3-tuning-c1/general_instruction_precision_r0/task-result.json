@@ -1,0 +1,216 @@
+{
+  "id": "general_instruction_precision",
+  "category": "general",
+  "split": "tuning",
+  "pass": true,
+  "wall_started_unix": 1794878843.5173576,
+  "wall_finished_unix": 1794878843.6997175,
+  "task_s": 0.1823358900146559,
+  "turn_metrics": [
+    {
+      "engine": "vllm",
+      "wall_started_unix": 1794878843.5173576,
+      "wall_finished_unix": 1794878843.6997175,
+      "response_s": 0.1823358900146559,
+      "first_output_delta_s": 0.146640024962835,
+      "first_content_delta_s": 0.146640024962835,
+      "first_reasoning_delta_s": null,
+      "first_tool_delta_s": null,
+      "tool_call_ready_s": null,
+      "last_output_delta_s": 0.1818157290108502,
+      "output_chunk_count": 2,
+      "completion_tokens": 6,
+      "completion_tokens_per_response_second": 32.90630275541326,
+      "generation_span_normalized_tps": 142.14356571726188,
+      "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+      "max_output_chunk_gap_s": 0.03517570404801518,
+      "usage": {
+        "prompt_tokens": 60,
+        "total_tokens": 66,
+        "completion_tokens": 6,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "usage_raw": {
+        "prompt_tokens": 60,
+        "total_tokens": 66,
+        "completion_tokens": 6,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "usage_validation_errors": [],
+      "final_completion_usage_valid": true,
+      "server_metrics": {
+        "speculative_decoding": {
+          "mean_acceptance_length": 5.0,
+          "draft_acceptance_rate": 0.5714285714285714,
+          "acceptance_histogram": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "num_spec_steps": 1,
+          "num_accepted_draft_tokens": 4,
+          "num_draft_tokens": 7,
+          "num_spec_tokens": 7,
+          "num_verified_draft_tokens": 7
+        }
+      },
+      "speculative_decoding": {
+        "mean_acceptance_length": 5.0,
+        "draft_acceptance_rate": 0.5714285714285714,
+        "acceptance_histogram": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "num_spec_steps": 1,
+        "num_accepted_draft_tokens": 4,
+        "num_draft_tokens": 7,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 7
+      },
+      "speculative_decoding_normalization": {
+        "engine": "vllm",
+        "status": "validated",
+        "source": "metrics.speculative_decoding",
+        "proposal_denominator_kind": "server_reported_proposals",
+        "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+        "missing_fields": []
+      },
+      "speculation_active": true,
+      "sglext_raw": [],
+      "saw_done": true,
+      "error": null,
+      "retokenized_content_tokens": 5,
+      "retokenized_reasoning_tokens": 0,
+      "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage.",
+      "cumulative_output_speed": {
+        "counter_errors": [],
+        "positive_counter_points": 2,
+        "post_first_burst": {
+          "available": true,
+          "observed_tokens": 5,
+          "duration_s": 0.03517570404801518,
+          "tokens_per_second": 142.14356571726188,
+          "fixed_target_tokens": 512,
+          "fixed_window_complete": false,
+          "start_s": 0.146640024962835,
+          "end_s": 0.1818157290108502,
+          "first_count": 1,
+          "last_count": 6
+        },
+        "reasoning_inner": {
+          "available": false,
+          "observed_tokens": 0,
+          "duration_s": null,
+          "tokens_per_second": null,
+          "fixed_target_tokens": 512,
+          "fixed_window_complete": false
+        },
+        "reasoning_only_counter_points": 0,
+        "reasoning_boundary_points_excluded": 0,
+        "reasoning_observed_duration_s": null,
+        "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+        "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase.",
+        "strict_validation": "passed",
+        "final_usage_reconciled": true
+      },
+      "measured_post_first_burst_tps": 142.14356571726188,
+      "measured_reasoning_interior_tps": null,
+      "primary_speed_note": "Use measured cumulative counters above. generation_span_normalized_tps remains a legacy burst-biased estimate for compatibility, not the primary output-speed metric. Speculative counters cover the whole request, not an individual phase."
+    }
+  ],
+  "measured_output_speed": {
+    "task_count": 1,
+    "task_pass_count": 1,
+    "all_tasks_pass": true,
+    "configured_concurrency": 1,
+    "memory_gate_pass": null,
+    "primary_phase": "post_first_burst",
+    "primary_observed_span_output_tps": 142.1441401140053,
+    "primary_speed_ranking_eligible": false,
+    "primary_qualified_output_tps": null,
+    "primary_overlap_gate_pass": true,
+    "phases": {
+      "post_first_burst": {
+        "phase": "post_first_burst",
+        "available": true,
+        "total_turns": 1,
+        "turns_without_this_phase": 0,
+        "expected_phase_turns": 1,
+        "measured_turns": 1,
+        "unmeasured_turns": [],
+        "complete_expected_turn_interval_coverage": true,
+        "fixed512_window_turns": 0,
+        "observed_tokens": 5,
+        "active_interval_union_s": 0.03517556190490723,
+        "aggregate_active_output_tps": 142.1441401140053,
+        "complete_coverage_aggregate_active_output_tps": 142.1441401140053,
+        "sum_turn_generation_s": 0.03517570404801518,
+        "pooled_per_turn_output_tps": 142.14356571726188,
+        "generation_envelope_s": 0.03517556190490723,
+        "observed_tokens_per_generation_envelope_second": 142.1441401140053,
+        "actual_all_turn_completion_tokens": 6,
+        "concurrency": {
+          "maximum_simultaneous_observed_turn_spans": 1,
+          "seconds_with_at_least_two_output_spans": 0.0,
+          "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+        },
+        "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+        "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+        "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+      },
+      "reasoning_inner": {
+        "phase": "reasoning_inner",
+        "available": false,
+        "total_turns": 1,
+        "turns_without_this_phase": 1,
+        "expected_phase_turns": 0,
+        "measured_turns": 0,
+        "unmeasured_turns": [],
+        "complete_expected_turn_interval_coverage": false,
+        "fixed512_window_turns": 0,
+        "observed_tokens": 0,
+        "active_interval_union_s": 0.0,
+        "aggregate_active_output_tps": null,
+        "complete_coverage_aggregate_active_output_tps": null,
+        "sum_turn_generation_s": 0,
+        "pooled_per_turn_output_tps": null,
+        "generation_envelope_s": null,
+        "observed_tokens_per_generation_envelope_second": null,
+        "actual_all_turn_completion_tokens": 6,
+        "concurrency": {
+          "maximum_simultaneous_observed_turn_spans": 0,
+          "seconds_with_at_least_two_output_spans": 0.0,
+          "note": "Client-observed interval overlap; not an independent GPU-kernel concurrency measurement."
+        },
+        "numerator_note": "Cumulative server-token deltas inside selected intervals; excludes each initial burst and reasoning boundary bursts. Not all completion tokens.",
+        "denominator_note": "Active union excludes gaps between observed spans. Pooled per-turn uses summed span durations and counts overlapping durations twice. Generation envelope includes tool/prefill gaps between the first and last selected span.",
+        "coverage_note": "When coverage is incomplete, aggregate_active_output_tps describes only explicitly measured spans. It is not a complete task/category generation-rate claim. Failed tasks remain present."
+      }
+    },
+    "task_wall_envelope_s": 0.18235993385314941,
+    "actual_completion_tokens_per_task_wall_envelope_second": 32.901964116918755,
+    "tool_execution_count": 0,
+    "tools_with_duration": 0,
+    "sum_tool_execution_s": 0,
+    "tool_execution_union_s": 0.0,
+    "wall_note": "Task wall envelopes include prefill, stream transport and actual tool execution/idle gaps; interleaved other-category work can also occupy category envelopes. Final external validation follows the preserved legacy task timer. Suite wall includes that validation and executor overhead.",
+    "speculation_note": "Per-turn speculative counters are whole-request only; do not attribute them to reasoning or other phases.",
+    "qualification_note": "Quality, complete phase-interval coverage, at least one 512-token observed window, c2 overlap when requested, and complete under-limit NVML evidence gate primary ranking. Tiny/unmeasured turns and failures remain visible."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n{\"early\":31,\"middle\":90,\"late\":20,\"checksum\":293}",
+    "reasoning_content": "We need answer only JSON. Need locate ANSWER_RECORD values. From archive:\nANSWER_RECORD|EARLY_KEY|31\nANSWER_RECORD|MIDDLE_KEY|90\nANSWER_RECORD|LATE_KEY|20\nNeed checksum = 3*31 + 2*90 + 20 = 93 + 180 + 20 = 293. Return JSON object integer fields early, middle, late, checksum. Ensure only JSON no markdown."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794878748.4087765,
+    "wall_finished_unix": 1794878749.5952506,
+    "response_s": 1.1864451910369098,
+    "first_output_delta_s": 0.3710243480745703,
+    "first_content_delta_s": 1.0896569549804553,
+    "first_reasoning_delta_s": 0.3710243480745703,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 1.1841980200260878,
+    "output_chunk_count": 19,
+    "completion_tokens": 113,
+    "completion_tokens_per_response_second": 95.24249485241043,
+    "generation_span_normalized_tps": 137.73195550123222,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.04979993891902268,
+    "usage": {
+      "prompt_tokens": 122749,
+      "total_tokens": 122862,
+      "completion_tokens": 113,
+      "completion_tokens_details": {
+        "reasoning_tokens": 92
+      }
+    },
+    "finish_reason": "stop",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.222222222222222,
+        "draft_acceptance_rate": 0.746031746031746,
+        "acceptance_histogram": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          0,
+          2,
+          10
+        ],
+        "num_spec_steps": 18,
+        "num_accepted_draft_tokens": 94,
+        "num_draft_tokens": 126,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 126
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.222222222222222,
+      "draft_acceptance_rate": 0.746031746031746,
+      "acceptance_histogram": [
+        1,
+        2,
+        1,
+        0,
+        2,
+        0,
+        2,
+        10
+      ],
+      "num_spec_steps": 18,
+      "num_accepted_draft_tokens": 94,
+      "num_draft_tokens": 126,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 126
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 18,
+    "retokenized_reasoning_tokens": 92,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
