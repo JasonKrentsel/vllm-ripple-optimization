@@ -1,0 +1,417 @@
+{
+  "source_sha256": "06a274666fb43295137b469d972e273d19ada1897ca45b94ebe51c3295e38e81",
+  "runs": [
+    {
+      "run": "pod-b-fp8-width15-candidate-002",
+      "replay": [
+        {
+          "directory": "replay128k-c2-001",
+          "summary_sha256": "1a262d620b11ebc2c5dba4f49b52fe0e69f60d5c83ad06aa8451c8423f0182a7",
+          "reported_pass": true,
+          "warm_started": true,
+          "original_error": null,
+          "warm_counters_independently_pass": true,
+          "process_continuity": true,
+          "exact_cold_warm_payloads": true,
+          "counter_deltas": [
+            {
+              "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 0.0,
+              "after": 0.0,
+              "delta": 0.0,
+              "coverage": "both"
+            },
+            {
+              "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 0.0,
+              "after": 0.0,
+              "delta": 0.0,
+              "coverage": "both"
+            },
+            {
+              "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 128.0,
+              "after": 228992.0,
+              "delta": 228864.0,
+              "coverage": "both"
+            },
+            {
+              "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 490277.0,
+              "after": 719364.0,
+              "delta": 229087.0,
+              "coverage": "both"
+            }
+          ],
+          "per_lane_cached_count_proof": null
+        }
+      ],
+      "capacity_audit": {
+        "engine": "vllm",
+        "original_harness_pass": true,
+        "decode_intersection_unix": [
+          1794889927.6451068,
+          1794889944.554991
+        ],
+        "running_samples_inside_decode_intersection": 64,
+        "running_sample_timestamps": [
+          1794889927.740189,
+          1794889928.00151,
+          1794889928.258951,
+          1794889928.5195203,
+          1794889928.7806113,
+          1794889929.0449471,
+          1794889929.3092606,
+          1794889929.580637,
+          1794889929.845376,
+          1794889930.1109447,
+          1794889930.3748212,
+          1794889930.6426854,
+          1794889930.90708,
+          1794889931.170836,
+          1794889931.4344695,
+          1794889931.7031229,
+          1794889931.9662747,
+          1794889932.2302396,
+          1794889932.4942756,
+          1794889932.7640357,
+          1794889933.0283754,
+          1794889933.292646,
+          1794889933.5561507,
+          1794889933.826782,
+          1794889934.0912752,
+          1794889934.3559155,
+          1794889934.6206663,
+          1794889934.890775,
+          1794889935.154768,
+          1794889935.4188898,
+          1794889935.682724,
+          1794889935.9530237,
+          1794889936.217137,
+          1794889936.4810731,
+          1794889936.7452664,
+          1794889937.0096085,
+          1794889937.2734866,
+          1794889937.5373642,
+          1794889937.8065815,
+          1794889938.0707715,
+          1794889938.334691,
+          1794889938.5986185,
+          1794889938.8709464,
+          1794889939.1351879,
+          1794889939.3991544,
+          1794889939.6626225,
+          1794889939.9370701,
+          1794889940.2013497,
+          1794889940.465242,
+          1794889940.7288806,
+          1794889941.0021868,
+          1794889941.2661848,
+          1794889941.5298965,
+          1794889941.7935886,
+          1794889942.0648465,
+          1794889942.3293517,
+          1794889942.5939379,
+          1794889942.8588326,
+          1794889943.1302848,
+          1794889943.3947005,
+          1794889943.6585848,
+          1794889943.9231763,
+          1794889944.1968236,
+          1794889944.461807
+        ],
+        "preemption_counter_deltas": {
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "no_observed_preemptions": true,
+        "interruption_kind": "preemption",
+        "interruption_counter_deltas": {
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "no_observed_preemptions_or_retractions": true,
+        "strict_sampled_overlap_gate_pass": true,
+        "server_prompt_tokens": [
+          128992,
+          128991
+        ],
+        "server_completion_tokens": [
+          2048,
+          2048
+        ],
+        "limitations": [
+          "First/last output delimit an interval; a request can pause within it. SSE chunks are not tokens.",
+          "Running gauge correlation plus zero measured preemptions/retractions is supporting evidence, not a complete scheduler trace.",
+          "Legacy no_observed_preemptions means the selected engine interruption signal: vLLM preemption or SGLang retraction. These events are not identical.",
+          "No interruption counter means unverified, not zero. A reset is not a pass.",
+          "Sampled memory does not prove absence of shorter transient peaks."
+        ]
+      },
+      "capacity_sources": {
+        "summary.json": "e762a0ab49a1632d9c321052e23192f6c8e2f3f4b74daf06d763dbf37cbc0042",
+        "telemetry.jsonl": "dcb2b5c0f1af09b2f17b9019f2fee32b4f230724e919ffa0d02fd05a64b39e89",
+        "capacity-evidence.json": "135457993a3db4cc5cac4438080cd376e24121a3b7c713543ab0d0d83af26fd4"
+      },
+      "all_length_finish_responses": [
+        {
+          "path": "capacity\\request_0\\response.json",
+          "response_sha256": "2bcec7d74589711d5048760aea27d39c049e8489da4727c4da2b629f50978c20",
+          "completion_tokens": 2048,
+          "max_tokens": 2048,
+          "forced_capacity": true,
+          "original_finish_reason": "length"
+        },
+        {
+          "path": "capacity\\request_1\\response.json",
+          "response_sha256": "4ccdc29ac4f5433c9b184160a05a7a3d816f26b3a4425ea421ee89b4762c8407",
+          "completion_tokens": 2048,
+          "max_tokens": 2048,
+          "forced_capacity": true,
+          "original_finish_reason": "length"
+        },
+        {
+          "path": "matrix003-agentic-tuning-c2\\reasoning_assignment_r0\\response.json",
+          "response_sha256": "8c26e67c2223c731bface0cdb50b1e76c30c41aea0a3de2a5c7850a9a9d97ef6",
+          "completion_tokens": 8192,
+          "max_tokens": 8192,
+          "forced_capacity": false,
+          "original_finish_reason": "length"
+        }
+      ],
+      "agentic_original": [
+        {
+          "stage": "matrix003-agentic-tuning-c1",
+          "summary_sha256": "67d295a208801abc68620e18bbcd8ab8acd3f8b0e58b42bf21b69ef5cb0bf3ba",
+          "original_pass": false,
+          "success_count": 10,
+          "task_count": 12,
+          "note": "Original full task/tool gates preserved; While final-code replay is not a replay of the agentic trajectory."
+        },
+        {
+          "stage": "matrix003-agentic-tuning-c2",
+          "summary_sha256": "b56eb612fbf9d6afa877abbe37a58fb79dbb06e69e71502733882be542d09645",
+          "original_pass": false,
+          "success_count": 9,
+          "task_count": 12,
+          "note": "Original full task/tool gates preserved; While final-code replay is not a replay of the agentic trajectory."
+        }
+      ]
+    },
+    {
+      "run": "pod-b-fp8-width15-prefillfair-004",
+      "replay": [
+        {
+          "directory": "replay128k-c2-001",
+          "summary_sha256": "4c5b643773a10540b56ebbbb5ad4e46d52d24656b69bf87560ceacfceb366a0b",
+          "reported_pass": false,
+          "warm_started": false,
+          "original_error": "Cold controller failed; no replay started"
+        },
+        {
+          "directory": "replay128k-c2-002",
+          "summary_sha256": "bf924c8ad849d89d3761c8bfbb8b6a350bb28079d3f4c0445852dbd10ba366d7",
+          "reported_pass": true,
+          "warm_started": true,
+          "original_error": null,
+          "warm_counters_independently_pass": true,
+          "process_continuity": true,
+          "exact_cold_warm_payloads": true,
+          "counter_deltas": [
+            {
+              "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 0.0,
+              "after": 0.0,
+              "delta": 0.0,
+              "coverage": "both"
+            },
+            {
+              "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 0.0,
+              "after": 0.0,
+              "delta": 0.0,
+              "coverage": "both"
+            },
+            {
+              "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 28160.0,
+              "after": 257024.0,
+              "delta": 228864.0,
+              "coverage": "both"
+            },
+            {
+              "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+              "before": 770413.0,
+              "after": 999500.0,
+              "delta": 229087.0,
+              "coverage": "both"
+            }
+          ],
+          "per_lane_cached_count_proof": null
+        }
+      ],
+      "capacity_audit": {
+        "engine": "vllm",
+        "original_harness_pass": true,
+        "decode_intersection_unix": [
+          1794892256.5633776,
+          1794892277.2615843
+        ],
+        "running_samples_inside_decode_intersection": 77,
+        "running_sample_timestamps": [
+          1794892256.8260665,
+          1794892257.0905685,
+          1794892257.3546095,
+          1794892257.6187801,
+          1794892257.8834023,
+          1794892258.147426,
+          1794892258.4112575,
+          1794892258.675527,
+          1794892258.9415224,
+          1794892259.2043097,
+          1794892259.467661,
+          1794892259.7309089,
+          1794892259.9948642,
+          1794892260.258183,
+          1794892260.5217083,
+          1794892260.7862568,
+          1794892261.0506017,
+          1794892261.3146877,
+          1794892261.5795283,
+          1794892261.8468375,
+          1794892262.111164,
+          1794892262.375166,
+          1794892262.6405325,
+          1794892262.9089534,
+          1794892263.174765,
+          1794892263.4390574,
+          1794892263.7032716,
+          1794892263.9692824,
+          1794892264.2336798,
+          1794892264.4978106,
+          1794892264.7619271,
+          1794892265.0311131,
+          1794892265.2951508,
+          1794892265.5589578,
+          1794892265.822836,
+          1794892266.0923975,
+          1794892266.3564503,
+          1794892266.6202452,
+          1794892266.8930805,
+          1794892267.1580932,
+          1794892267.422203,
+          1794892267.6860576,
+          1794892267.9501443,
+          1794892268.2179532,
+          1794892268.482488,
+          1794892268.746767,
+          1794892269.0104876,
+          1794892269.2806203,
+          1794892269.5453348,
+          1794892269.8093677,
+          1794892270.0732577,
+          1794892270.344516,
+          1794892270.6088002,
+          1794892270.8727362,
+          1794892271.1366694,
+          1794892271.4074767,
+          1794892271.6717496,
+          1794892271.9357233,
+          1794892272.1995664,
+          1794892272.4706516,
+          1794892272.7349722,
+          1794892272.9989789,
+          1794892273.2628117,
+          1794892273.5342703,
+          1794892273.798572,
+          1794892274.0624082,
+          1794892274.3260937,
+          1794892274.5976765,
+          1794892274.8616276,
+          1794892275.1253548,
+          1794892275.3892777,
+          1794892275.6612377,
+          1794892275.9250214,
+          1794892276.1888888,
+          1794892276.4526749,
+          1794892276.7254224,
+          1794892276.9896462
+        ],
+        "preemption_counter_deltas": {
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "no_observed_preemptions": true,
+        "interruption_kind": "preemption",
+        "interruption_counter_deltas": {
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"ripple\"}": 0.0
+        },
+        "no_observed_preemptions_or_retractions": true,
+        "strict_sampled_overlap_gate_pass": true,
+        "server_prompt_tokens": [
+          128992,
+          128991
+        ],
+        "server_completion_tokens": [
+          2048,
+          2048
+        ],
+        "limitations": [
+          "First/last output delimit an interval; a request can pause within it. SSE chunks are not tokens.",
+          "Running gauge correlation plus zero measured preemptions/retractions is supporting evidence, not a complete scheduler trace.",
+          "Legacy no_observed_preemptions means the selected engine interruption signal: vLLM preemption or SGLang retraction. These events are not identical.",
+          "No interruption counter means unverified, not zero. A reset is not a pass.",
+          "Sampled memory does not prove absence of shorter transient peaks."
+        ]
+      },
+      "capacity_sources": {
+        "summary.json": "07c70ca173fae91bff7964c2f63712228b511cbe72025999f2a886012ce5261b",
+        "telemetry.jsonl": "b559125cd9053f5c4bf0fd252c9edb73ac8cb4653eda67214d4c22419afcb44c",
+        "capacity-evidence.json": "72e448819dd971ca6792c838732aee73ad7273b9b3bbe7e32ee9d7dfcc8624b5"
+      },
+      "all_length_finish_responses": [
+        {
+          "path": "capacity\\request_0\\response.json",
+          "response_sha256": "2184627bd6673978ba5b32343c9ae52dade60bf94cddfa3824672eaa06675709",
+          "completion_tokens": 2048,
+          "max_tokens": 2048,
+          "forced_capacity": true,
+          "original_finish_reason": "length"
+        },
+        {
+          "path": "capacity\\request_1\\response.json",
+          "response_sha256": "8780489c7786752354507b2acf1bb52a52b98c99ddeb6689db6e31f8ceece67a",
+          "completion_tokens": 2048,
+          "max_tokens": 2048,
+          "forced_capacity": true,
+          "original_finish_reason": "length"
+        },
+        {
+          "path": "replay128k-c2-001\\cold\\matrix003-reasoning-128k-c2\\reasoning_v2_schedule_6jobs-128k-c2-r0\\request_1\\response.json",
+          "response_sha256": "3f8cec2532c8426cf198b3747b4ac34103879bd0a7fcda89032f6aa5a377e270",
+          "completion_tokens": 16384,
+          "max_tokens": 16384,
+          "forced_capacity": false,
+          "original_finish_reason": "length"
+        }
+      ],
+      "agentic_original": [
+        {
+          "stage": "matrix003-agentic-tuning-c1",
+          "summary_sha256": "c9749d0f5c7da8a534af72d07c4a61f7a79c0f27530e4a4e1a1574842381aaa6",
+          "original_pass": false,
+          "success_count": 10,
+          "task_count": 12,
+          "note": "Original full task/tool gates preserved; While final-code replay is not a replay of the agentic trajectory."
+        },
+        {
+          "stage": "matrix003-agentic-tuning-c2",
+          "summary_sha256": "0ce3700692ccf89917a27a5e7ac8cb651c659cf55facf9bc0b5494f9dab44403",
+          "original_pass": false,
+          "success_count": 10,
+          "task_count": 12,
+          "note": "Original full task/tool gates preserved; While final-code replay is not a replay of the agentic trajectory."
+        }
+      ]
+    }
+  ],
+  "B004_first_repeat_cold_request_bytes_identical": true,
+  "limits": "All length finishes retained. Capacity caps intentional; natural caps unqualified. Warm group counter proof does not supply per-lane cached counts."
+}
