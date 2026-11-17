@@ -1,0 +1,37 @@
+{
+  "run_id": "profile-sglang-dflash-node-001",
+  "base_url": "http://127.0.0.1:31000",
+  "memory_limit_bytes": 70000000000,
+  "startup_timeout_seconds": 900,
+  "max_runtime_seconds": 1800,
+  "hypothesis": "Trace-only original003 serving configuration; Nsight node graph tracing for16 scheduler-forward steps after512 reasoning output tokens. Excluded from speed ranking.",
+  "command": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/sglang-profile-001/baseline-bundle/serve_redhat.py",
+    "--target",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+    "--draft",
+    "/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2",
+    "--port",
+    "31000",
+    "--mem-fraction-static",
+    "0.62",
+    "--draft-tokens",
+    "8",
+    "--draft-kv-cache-dtype",
+    "fp8_e4m3",
+    "--max-running-requests",
+    "3",
+    "--chunked-prefill-size",
+    "1024",
+    "--graphs"
+  ],
+  "env": {
+    "SGLANG_PROFILE_V2": "0",
+    "SGLANG_ENABLE_NVTX_SCHEDULER": "1",
+    "SGLANG_ENABLE_NVTX_OPERATIONS": "1",
+    "SGLANG_ENABLE_CUDA_GRAPH_CAPTURE_TRACE": "0",
+    "SGLANG_GRAPH_BATCH_CAPTURE": "0",
+    "SGLANG_TORCH_PROFILER_DIR": "/workspace/ripple-opt/runs/profile-sglang-dflash-node-001/cuda-profiler-control"
+  }
+}

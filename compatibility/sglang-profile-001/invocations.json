@@ -1,0 +1,54 @@
+{
+  "primary_only": true,
+  "runtime_validated": false,
+  "source_commit_note": "Replace SOURCE_GIT_COMMIT with the full primary repo commit containing this exact package; all configs copied byte-for-byte to the root paths before launch.",
+  "launch_profile": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/launch_profile.py",
+    "/workspace/ripple-opt/profile-sglang-dflash-node-001.json",
+    "--granularity",
+    "node",
+    "--source-commit",
+    "SOURCE_GIT_COMMIT"
+  ],
+  "profile_workload": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/run_authenticated.py",
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/profile-tools/profile_workload.py",
+    "--engine",
+    "sglang",
+    "--base-url",
+    "http://127.0.0.1:31000",
+    "--model",
+    "ripple-redhat-sglang-candidate",
+    "--api-key-env",
+    "VLLM_API_KEY",
+    "--prepared",
+    "/workspace/ripple-opt/sglang-profile-001/prepared-cases.json",
+    "--case-id",
+    "reasoning_v2_schedule_6jobs-short-c1-r0",
+    "--output",
+    "/workspace/ripple-opt/runs/profile-sglang-dflash-node-001/profile-control",
+    "--bench-dir",
+    "/workspace/ripple-opt/bench-v2",
+    "--granularity",
+    "node",
+    "--trigger-timeout",
+    "300",
+    "--generation-timeout",
+    "900",
+    "--control-timeout",
+    "15"
+  ],
+  "stop_owned_profile": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/stop_run.py",
+    "profile-sglang-dflash-node-001"
+  ],
+  "launch_compile_candidate_direct_under_guard": [
+    "/workspace/ripple-opt/venvs/sglang-0.5.19-cu130/bin/python",
+    "/workspace/ripple-opt/serve_guarded.py",
+    "/workspace/ripple-opt/candidate-sglang-torch-compile-001.json"
+  ]
+}
