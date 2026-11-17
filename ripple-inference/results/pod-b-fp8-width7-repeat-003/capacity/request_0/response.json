@@ -1,0 +1,147 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer. Need parse archive. User asks: \"Independent archive 92501. Use only this archive.\nEARLY_KEY=avrclzwqrtninoasih\nentry 0... \nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive. Retrieve the values of EARLY_KEY, MIDDLE_KEY, LATE_KEY. Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\"\n\nNeed provide values in order. Need be careful: There is weird line \"MIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\" It seems MIDDLE_KEY line got split? Let's inspect around entry 2287. The archive text:\n\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288: name=igurseszxdavvcnpdtoq; count=398780; segment=454968\n\nWait entry 2287 line is incomplete: \"entry 2287: name=phccfakythajecjdar\" then MIDDLE_KEY=... then \"qe; count=443636; segment=497760\". It appears the MIDDLE_KEY was inserted in middle of entry 2287, splitting its name? Let's reconstruct: entry 2287 should be name=phccfakythajecjdar? Actually line \"entry 2287: name=phccfakythajecjdar\" then MIDDLE_KEY=itnflcrrcltyvgzcgi then \"qe; count=443636; segment=497760\". Maybe the original entry 2287 name is \"phccfakythajecjdar\" + \"qe\"? Wait MIDDLE_KEY inserted after \"phccfakythajecjdar\" and before \"qe; count...\"? Let's look: \"entry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\"\n\nIf remove MIDDLE_KEY line, entry 2287 becomes \"entry 2287: name=phccfakythajecjdarqe; count=443636; segment=497760\" maybe name length? Let's count \"phccfakythajecjdar\" length? p h c c f a k y t h a j e c j d a r = 18? Let's count: phcc(4) faky(8) thaj(12) ecjd(16) ar(18). Then \"qe\" adds 2 -> 20. Names in entries are 20 chars? Let's check entry 0 name=okzxxbzjngwuydndeesg length? okzxx(5) bzjng(10) wuydn(15) deesg(20). Yes names are 20 lowercase letters. So entry 2287 name should be 20 chars: \"phccfakythajecjdarqe\" (18+2=20). The MIDDLE_KEY line was inserted between \"phccfakythajecjdar\" and \"qe; count...\"? Actually line break after \"dar\", then MIDDLE_KEY, then \"qe; count...\" So yes MIDDLE_KEY is embedded in the archive, splitting entry 2287. The value is \"itnflcrrcltyvgzcgi\" (20 chars? i t n f l c r r c l t y v g z c g i = 18? Let's count: itnfl(5) crrcl(10) tyvgz(15) cgi(18). Wait keys maybe 18? EARLY_KEY=avrclzwqrtninoasih length? avrcl(5) zwqrt(10) ninoasih(18). LATE_KEY=koxkpjgzrrxwknmpvn length? koxkp(5) jgzrr(10) xwknmpvn(18). So keys are 18 chars. MIDDLE_KEY=itnflcrrcltyvgzcgi length 18. Good.\n\nNeed answer exactly: ANSWER=avrclzwqrtninoasih|itnflcrrcltyvgzcgi|koxkpjgzrrxwknmpvn\n\nThen explain archive record format. Need mention entries have index, name (20 lowercase letters), count integer, segment integer. Keys are embedded markers EARLY_KEY, MIDDLE_KEY, LATE_KEY. The MIDDLE_KEY appears inserted mid-record at entry 2287, splitting the name; but value is as given. Need maybe explain format: Each entry line: entry N: name=<20-char string>; count=<integer>; segment=<integer>. Keys are standalone lines with KEY=value. The archive is independent, use only this archive. Need maybe mention no need to compute? The user asks retrieve values and explain format. We can provide concise.\n\nNeed ensure no extra? They requested \"Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\" So final should start with ANSWER=... then explanation. We can include explanation after.\n\nNeed maybe mention that MIDDLE_KEY line interrupts entry 2287, so if parsing strictly line-by-line, the entry 2287 record is split across lines; the key line is not an entry. But the requested values are exactly as shown.\n\nLet's craft final with desired oververbosity 5. Include format details: entries numbered sequentially from 0 to 4543? Actually archive has entries 0 through 4543? Let's check last entry 4543: name=oyakpqxzaxqhlsbte (incomplete? It ends \"entry 4543: name=oyakpqxzaxqhlsbte\" no count/segment? Wait archive ends at entry 4543: name=oyakpqxzaxqhlsbte then LATE_KEY. Actually LATE_KEY inserted before end? Let's inspect end:\n\nentry 4542: name=momnkyuvnuejebyoasse; count=994007; segment=100312\nentry 4543: name=oyakpqxzaxqhlsbte\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\n\nSo LATE_KEY also inserted mid-entry 4543, splitting name? Entry 4543 name should be 20 chars: \"oyakpqxzaxqhlsbte\" length? o y a k p q x z a x q h l s b t e = 18? Let's count: oyakp(5) qxza x? Let's count carefully: o(1)y2 a3 k4 p5 q6 x7 z8 a9 x10 q11 h12 l13 s14 b15 t16 e17? Wait \"oyakpqxzaxqhlsbte\": o y a k p q x z a x q h l s b t e = 17? Let's count string: oyakpqxzaxqhlsbte. Break: oyakp (5), qxza (9), xqhl (13), sbte (17). Hmm names are 20. Maybe missing \"???\" after? LATE_KEY inserted after \"oyakpqxzaxqhlsbte\" and before rest? But there is no rest after LATE_KEY except End. Wait maybe entry 4543 line is incomplete because LATE_KEY inserted at end? Let's re-read end from user:\n\nentry 4542: name=momnkyuvnuejebyoasse; count=994007; segment=100312\nentry 4543: name=oyakpqxzaxqhlsbte\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\n\nActually entry 4543 line lacks count/segment. Maybe LATE_KEY inserted in middle of entry 4543, and the remainder after LATE_KEY is missing? Wait \"End of archive\" after LATE_KEY. Could be LATE_KEY inserted at end of archive, but entry 4543 is incomplete? Let's check if \"oyakpqxzaxqhlsbte\" length maybe 18? Let's count again: o y a k p q x z a x q h l s b t e. That's 17? Let's use grouping: \"oyakp\" 5, \"qxza\" 4 ->9, \"xqhl\" 4 ->13, \"sbte\" 4 ->17. Yes 17. But names are 20. Maybe the line is \"entry 4543: name=oyakpqxzaxqhlsbte\" and then LATE_KEY line, but missing \"???\"? Wait maybe the name is \"oyakpqxzaxqhlsbte\" plus something hidden? Let's look at original text near end: \nentry 4542: name=momnkyuvnuejebyoasse; count=994007; segment=100312\nentry 4543: name=oyakpqxzaxqhlsbte\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\n\nCould be that LATE_KEY was inserted after \"oyakpqxzaxqhlsbte\" and the rest of entry 4543 (e.g., \""
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794891012.896367,
+    "wall_finished_unix": 1794891120.0981765,
+    "response_s": 107.2017478910002,
+    "first_output_delta_s": 86.642189272,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 86.642189272,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 107.19353734000015,
+    "output_chunk_count": 420,
+    "completion_tokens": 2048,
+    "completion_tokens_per_response_second": 19.104166119402738,
+    "generation_span_normalized_tps": 99.60417162061103,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.09478094600035547,
+    "usage": {
+      "prompt_tokens": 128992,
+      "total_tokens": 131040,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2045
+      }
+    },
+    "usage_raw": {
+      "prompt_tokens": 128992,
+      "total_tokens": 131040,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2045
+      }
+    },
+    "finish_reason": "length",
+    "usage_validation_errors": [],
+    "final_completion_usage_valid": true,
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 4.862232779097387,
+        "draft_acceptance_rate": 0.5517475398710553,
+        "acceptance_histogram": [
+          63,
+          55,
+          47,
+          39,
+          31,
+          23,
+          20,
+          143
+        ],
+        "num_spec_steps": 421,
+        "num_accepted_draft_tokens": 1626,
+        "num_draft_tokens": 2947,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 2947
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 4.862232779097387,
+      "draft_acceptance_rate": 0.5517475398710553,
+      "acceptance_histogram": [
+        63,
+        55,
+        47,
+        39,
+        31,
+        23,
+        20,
+        143
+      ],
+      "num_spec_steps": 421,
+      "num_accepted_draft_tokens": 1626,
+      "num_draft_tokens": 2947,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 2947
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 2044,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage.",
+    "cumulative_output_speed": {
+      "counter_errors": [],
+      "positive_counter_points": 420,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 2039,
+        "duration_s": 20.551348068000152,
+        "tokens_per_second": 99.21490275252852,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 86.642189272,
+        "end_s": 107.19353734000015,
+        "first_count": 9,
+        "last_count": 2048,
+        "fixed_window_actual_tokens": 519,
+        "fixed_window_s": 4.949070286000278,
+        "fixed_window_tps": 104.86818129621746,
+        "fixed_window_start_s": 86.642189272,
+        "fixed_window_end_s": 91.59125955800027
+      },
+      "reasoning_inner": {
+        "available": true,
+        "observed_tokens": 2027,
+        "duration_s": 20.45735036699989,
+        "tokens_per_second": 99.08419045654071,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 86.6792161049998,
+        "end_s": 107.13656647199969,
+        "first_count": 17,
+        "last_count": 2044,
+        "fixed_window_actual_tokens": 519,
+        "fixed_window_s": 4.961865269000555,
+        "fixed_window_tps": 104.59776149958617,
+        "fixed_window_start_s": 86.6792161049998,
+        "fixed_window_end_s": 91.64108137400035
+      },
+      "reasoning_only_counter_points": 420,
+      "reasoning_boundary_points_excluded": 2,
+      "reasoning_observed_duration_s": 20.551348068000152,
+      "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+      "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase.",
+      "strict_validation": "passed",
+      "final_usage_reconciled": true
+    },
+    "measured_post_first_burst_tps": 99.21490275252852,
+    "measured_reasoning_interior_tps": 99.08419045654071,
+    "primary_speed_note": "Use measured cumulative counters above. generation_span_normalized_tps remains a legacy burst-biased estimate for compatibility, not the primary output-speed metric. Speculative counters cover the whole request, not an individual phase."
+  }
+}

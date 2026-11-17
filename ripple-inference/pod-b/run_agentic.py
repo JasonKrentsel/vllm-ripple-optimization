@@ -14,7 +14,7 @@ DEADLINE = datetime.datetime(2026, 11, 17, 7, 9, 59, tzinfo=datetime.timezone.ut
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_id', choices=('pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003'))
+    parser.add_argument('run_id', choices=('pod-b-fp8-width15-candidate-002', 'pod-b-fp8-width7-repeat-003', 'pod-b-fp8-width15-prefillfair-004'))
     parser.add_argument('--server-manifest', type=Path)
     args = parser.parse_args()
     run = ROOT / 'runs' / args.run_id
