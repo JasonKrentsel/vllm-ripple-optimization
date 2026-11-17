@@ -24,9 +24,13 @@ STAGES = ('general-short-c1', 'general-short-c2', 'reasoning-short-c1')
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run_id', choices=sorted(ALLOWED))
+    parser.add_argument('--matrix-only', action='store_true', help='Reuse already passed feature/capacity evidence; do not rerun those requests')
+    parser.add_argument('--label', choices=('001', '002'), default='001')
     args = parser.parse_args()
+    if args.matrix_only and args.label == '001':
+        parser.error('Preserve the initial attempt; matrix-only retry requires label002')
     run = ROOT / 'runs' / args.run_id
-    output = run / 'pod-b-checks-001'
+    output = run / ('pod-b-checks-' + args.label)
     if output.exists():
         raise RuntimeError('Preserve the previous checks; output already exists')
     uuid = subprocess.check_output(['nvidia-smi', '--query-gpu=uuid', '--format=csv,noheader'], text=True).strip()
@@ -50,6 +54,7 @@ def main():
     (output / 'controller.py').write_bytes(Path(__file__).read_bytes())
     report = {'run_id': args.run_id, 'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'gpu_uuid': uuid, 'started_unix': time.time(), 'steps': [], 'pass': False,
+              'matrix_only_retry': args.matrix_only,
               'capacity_output_tokens': 2048,
               'scope': 'Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.'}
 
@@ -58,6 +63,8 @@ def main():
 
     def execute(name, command, required=True):
         require_ready()
+        if args.matrix_only and name in ('smoke', 'capacity-reset', 'capacity', 'capacity-audit'):
+            return True
         row = {'name': name, 'argv': list(map(str, command)), 'started_unix': time.time()}
         report['steps'].append(row)
         save()
@@ -86,6 +93,9 @@ def main():
         capacity = json.loads((run / 'capacity/capacity-evidence.json').read_text())
         if capacity['strict_sampled_overlap_gate_pass'] is not True or capacity['no_observed_preemptions'] is not True:
             raise RuntimeError('Strict simultaneous-capacity gate failed')
+        if args.matrix_only:
+            report['reused_evidence_sha256'] = {name: hashlib.sha256((run / name).read_bytes()).hexdigest()
+                                              for name in ('smoke/summary.json', 'capacity/capacity-evidence.json')}
         report['feature_capacity_pass'] = True
         speed_pass = []
         for stage in STAGES:
