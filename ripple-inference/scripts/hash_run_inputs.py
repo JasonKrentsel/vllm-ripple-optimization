@@ -79,6 +79,7 @@ selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authentic
 for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'launch_profile.py'):
     selected.update(root.glob(name))
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
+                           ('bench-v3-r3-while',['*.py','*.json','README.md','.gitattributes']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py','*.json']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
