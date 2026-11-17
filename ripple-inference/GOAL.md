@@ -8,7 +8,7 @@ Maximum working period: ten hours. Stop earlier if the user requests it. Do not 
 
 ## Objective
 
-Latest scope change on 2026-11-17: the user selected **vLLM only** and pinned the FP8 drafter as the default for further tuning. Preserve SGLang evidence for reference, but do not spend further experiment time on SGLang. Preserve the BF16 draft baseline as a control. A second pod was discussed as useful for parallel independent vLLM experiments; provisioning a second pod has not yet been requested.
+Latest scope change on 2026-11-17: the user selected **vLLM only** and pinned the FP8 drafter as the default for further tuning. Preserve SGLang evidence for reference, but do not spend further experiment time on SGLang. Preserve the BF16 draft baseline as a control. The user authorized renting one additional 96GB pod and delegating experiments across both. Pod A is f5dqvqsijhn3ep (root owner); pod B is 3r67e0gprvh2ct (reference_guide owner). Root retains account-level provisioning. Use separate branches/worktrees, preserve controls and merge reviewed winning candidates into main.
 
 Latest user steering: **output speed is the objective; memory is only a constraint.** Rank qualifying configurations by measured output tokens/second, reporting single-stream decode and aggregate output throughput at concurrency two across general, reasoning, code, and long contexts. Use all of the allowed memory when doing so improves speed. Do not award a configuration a better optimization score for using less memory. Memory tuning is only for feasibility, stability, or enabling a faster configuration. Preserve required feature behavior and quality checks; latency and successful task time remain supporting metrics, not a substitute for the output-speed objective.
 
@@ -40,7 +40,7 @@ Give SGLang a short, focused search for an already working compatible implementa
 
 Use the existing pod f5dqvqsijhn3ep. Read its current connection details before using stale addresses. Its /workspace data is on an ephemeral container disk. The target and draft downloads completed with file-size checks before goal start. Do not redownload complete weights unnecessarily.
 
-Primary agent owns remote deployment, server lifecycle, GPU allocation, and experiment scheduling. Subagents are explicitly authorized. Parallelize source research, harness implementation, and analysis; serialize GPU benchmark runs on this single device. Assign nonoverlapping file ownership and integrate reviewed results. Prioritize fast feedback and bounded experiments without weakening correctness.
+Latest user authorization permits explicit per-pod delegation. Root owns pod A; the assigned pod B agent owns its server lifecycle and GPU scheduling. Subagents are explicitly authorized. Parallelize source research, harness implementation, and analysis; serialize GPU benchmark runs on this single device. Assign nonoverlapping file ownership and integrate reviewed results. Prioritize fast feedback and bounded experiments without weakening correctness.
 
 Suggested time allocation: first hour compatibility and inventory; second hour isolated bring-up and functional/capacity checks; hours 2–4 matched baselines; hour 4–5 profiling and engine selection; hours 5–8 targeted tuning; hour 8–9 a justified kernel improvement or further tuning; final hour held-out validation, stress checks, and handoff. Adjust to evidence while respecting the deadline.
 
