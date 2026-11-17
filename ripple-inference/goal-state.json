@@ -1,5 +1,5 @@
 {
-  "status": "active",
+  "status": "paused",
   "started_at_utc": "2026-11-16T21:09:59Z",
   "deadline_utc": "2026-11-17T07:09:59Z",
   "timezone": "America/Los_Angeles",
@@ -21,15 +21,15 @@
   ],
   "baseline_preserved": "user superseded: create new pinned nightly baseline; previous setup is disposable",
   "subagents_authorized": true,
-  "phase": "Pod A023 width15: four features, general C1/C2, short reasoning, long cold/replay and strict dual128K capacity pass; code C1 capped, C2 running. Long profile021 attributes5.735percent to draft attention; prepare025 FlashInfer BF16 bridge before FP8 draft KV. Pod B003 matched control archived; B004 width15+prefill fairness running. Versioned While evaluator independently reviewed and merged; final held-out still untouched.",
+  "phase": "Paused at user request after all running batches finished. Both owned inference servers stopped; both pods remain provisioned. Main contains reviewed width15 short-workload candidate and complete A/B raw evidence.024 parser+width15 passed quick/natural/long features and general C1/C2/reasoning C1, but capacity and final heldout not run.025 draft FlashInfer rejected for short regressions. B004 has one capped cold pair and one passing unchanged repeat; broader audit unfinished. No new experiments after pause.",
   "operational_prompt": "OPTIMIZATION-GOAL.md",
   "primary_optimization_objective": "Maximize measured output tokens per second; single stream and aggregate concurrency two, by workload/context",
   "memory_role": "Hard pass/fail constraint, not an optimization score; use available budget when it improves speed",
   "reasoning_speed_priority": "Natural long reasoning, phase-isolated output TPS, spec-on/off matched controls",
-  "current_run": "candidate-vllm-fp8-width15-poda-023",
+  "current_run": null,
   "baseline_run": "baseline-vllm-dflash-fp8kv-004",
   "latest_sampled_peak_bytes": 68890198016,
-  "pause_status_checked_at_utc": "2026-11-17T02:44:16Z",
+  "pause_status_checked_at_utc": "2026-11-17T05:30:45Z",
   "fresh_environment_restore": "Full cold GPU serving PASS from199hashedlocalwheels andemptygeneratedcaches: startup987.095s,4features,dual128Kcapacity,naturalreasoning93.218TPS. Perlibraryoffline controls; noOSnetworkisolation. Noexternalcubins required.",
   "default_draft_quantization": "fp8_per_channel",
   "default_tuning_reference": "candidate-vllm-draft-fp8-matrix-016",
@@ -38,5 +38,8 @@
   "pod_b_id": "3r67e0gprvh2ct",
   "pod_b_owner": "reference_guide",
   "branching_policy": "Separate experiment worktrees; root-reviewed no-ff merges to main, evidence and candidate promotion distinguished",
-  "final_service_todo": "Final chosen deployment must avoid accidental experiment runtime expiry, retain70GBguard, document private endpoint/SSH access and72GB budget derivation; validate final exact tuple and held-out suites."
+  "final_service_todo": "Final chosen deployment must avoid accidental experiment runtime expiry, retain70GBguard, document private endpoint/SSH access and72GB budget derivation; validate final exact tuple and held-out suites.",
+  "last_run_pod_a": "candidate-vllm-width15-reasoning-json-024",
+  "last_run_pod_b": "pod-b-fp8-width15-prefillfair-004",
+  "pause_authority": "User: At the next good point, pause the goal; current metrics only, no new work."
 }

@@ -1,5 +1,7 @@
 # Ripple inference optimization goal
 
+Current control state: **paused at the user's explicit request on 2026-11-17 around 05:30 UTC**. Resume only upon a new user instruction. See goal-state.json for the saved checkpoint; do not start new experiments from the historical active-state descriptions below.
+
 Authorized by the user on November 16, 2026. This is the operational prompt for the active goal and its subagents.
 
 Start: 2026-11-16 21:09:59 UTC / November 16, 1:09:59 PM America/Los_Angeles.

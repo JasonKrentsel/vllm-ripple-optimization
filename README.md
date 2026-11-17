@@ -2,7 +2,7 @@
 
 Private working derivative of vLLM at **`2deea9af98f5d26334fa98cde44df2db4a09ba72`**, the source revision of the deployed `0.34.0rc1.dev643+g2deea9af9` wheel. The original upstream README is preserved as `README.upstream.md`. No vLLM core or custom GPU kernel patches have been deployed so far; added deployment, benchmark, research and experimental plugin files live in [`ripple-inference/`](ripple-inference/).
 
-**Status: optimization resumed by the owner at 2026-11-17 03:04 UTC.** This repository preserves progress, including failures and unfinished experiments. It does not claim the optimization goal is complete.
+**Status: paused at the owner's request on 2026-11-17 around 05:30 UTC.** All running experiment batches finished, both inference servers stopped, and results were checkpointed. Both pods remain provisioned and billable. No new experiments or final held-out tests started after the pause request. This repository preserves failures and unfinished work; the optimization goal is not complete.
 
 **Best measured short-output candidate: FP8 draft weights, width15, graph sizes `[1,2,8,16,32]`, native draft attention with BF16 KV.** Target KV remains FP8. The [pinned configuration](ripple-inference/configs/pod-b-fp8-width15-candidate-002.json) passes four feature probes and strict concurrent 128K capacity, with a whole-run sampled peak of **68,357,521,408 bytes**. The comparison below uses the repeated width7 control on the same pod; all actual request payloads match.
 
