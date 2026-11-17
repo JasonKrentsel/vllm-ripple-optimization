@@ -2,7 +2,7 @@
 
 Reproducible deployment and benchmark history for one RTX PRO 6000 Blackwell SM120 GPU. Target: RedHatAI/Ripple-65B-Preview-NVFP4, FP8 target KV, speculative decoding, structured output, tool calls, streaming, and at least two concurrent independent 131072-token contexts under 70,000,000,000 bytes of GPU memory.
 
-Status at 2026-11-17 02:04 UTC: controlled optimization is active, with a deadline of 07:09:59 UTC. **Output tokens per second is the objective. Memory is a pass/fail constraint, not a score.** Long natural reasoning is measured inside the reasoning phase using cumulative server token counts; prefill and final answers are excluded.
+Status: **paused by the owner**. Run015 has completed eight passing speed groups and strict concurrent near128K capacity; staged run016 has not launched. This is a checkpoint of incomplete optimization. **Output tokens per second is the objective. Memory is a pass/fail constraint, not a score.** Long natural reasoning is measured inside the reasoning phase using cumulative server token counts; prefill and final answers are excluded. The canonical private source repository is https://github.com/JasonKrentsel/vllm-ripple-optimization, with this evidence under `ripple-inference/`.
 
 | Experiment | Evidence | Disposition |
 |---|---|---|
@@ -16,7 +16,7 @@ Status at 2026-11-17 02:04 UTC: controlled optimization is active, with a deadli
 | vLLM012 FP8 draft weights | Four features and simultaneous128K capacity passed with zero measured preemptions; correct scheduling97.12 reasoning tokens/s with byte-identical005 answer;68.334GB final peak | Promising4.16% gain; repeatability, broader and held-out speed checks pending |
 | vLLM013 optional reasoning/JSON parser | Ordinary features, natural long reasoning followed by strict JSON, and near128K checksum reasoning/JSON all passed with active speculation | Feature-only trial; ordinary tools retained, explicit prefilled tools excluded; no speed ranking |
 | vLLM014 cold offline rebuild | Fresh environment and empty generated caches; four features, strict simultaneous near128K capacity and correct natural reasoning93.22 tokens/s passed;67.763GB peak | Reproduced baseline behavior; first cold startup987.10s, subsequent warm015 startup36.21s |
-| vLLM015/016 matched matrix | Fifteen started; confirmed per-group prefix reset and strict raw-stream accounting. First general4096-token case capped during reasoning and is excluded | Broader comparison underway; general headroom revision will be applied to both configurations |
+| vLLM015/016 matched matrix | Fifteen completed eight passing speed groups and strict dual near128K capacity, zero measured preemptions, peak68.724GB. The earlier general4096 cap failure is retained;8192 general cases passed | Sixteen staged, not launched; matched FP8-draft comparison pending |
 
 The3.172x claim is one matched, independently correct scheduling problem, with thousands of reasoning tokens on each side. A harder assignment problem hit the16K output cap on vLLM005/006/009/010 and remains unqualified despite reported diagnostic rates. No universal engine winner is established. The initial cross-engine formal comparison remains unavailable because its cache labels differ; descriptive numbers are retained without silently rewriting metadata. SGLang and vLLM differ in draft KV precision/window and dependency stacks.
 
