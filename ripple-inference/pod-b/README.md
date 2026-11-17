@@ -13,3 +13,17 @@ The complete156-file candidate016 replay snapshot is verified and materialized i
 `pod-b-fp8-width15-candidate-002` changes draft width7→15 and adds32 to graph capture sizes; all other serving settings stay fixed. First compare identical prepared general C1/C2 and natural scheduling C1 under the existing cache-reset policy. Retain failures/capped outputs. Required probes include tools/schema/reasoning/streaming and independent near128K C2 capacity below70,000,000,000 bytes. Expand winning comparisons and repeat controls before any promotion; combine with Pod A changes only after an independent combined validation.
 
 Both runs use the existing sampled whole-device guard, private loopback API and fresh private API key. The memory flag is not proof of a hard allocation cap. Secrets, weights, wheels and raw profiler binaries stay outside Git. Exact bootstrap, hardware, inputs and results are archived on this branch; root reviews evidence before merging into main.
+
+## First matched short-workload evidence
+
+The width-7 control and width-15 candidate passed all four feature probes and the exact independent C2 capacity fixture (128,992/128,991 prompt tokens plus 2,048 forced output tokens each). Both have overlapping decode with correlated two-running samples and zero measured preemptions. Width 15's partial checkpoint peaked at 67,776,610,304 bytes, below the 70,000,000,000-byte ceiling.
+
+| Same-Pod-B frozen group | Width 7 | Width 15 | Observed change |
+|---|---:|---:|---:|
+| General short C1, output tokens/s |176.040|268.180|+52.3%|
+| General short C2, aggregate output tokens/s |306.002|465.662|+52.2%|
+| Natural scheduling C1, reasoning tokens/s |96.229|103.005|+7.0%|
+
+All three groups passed exact-answer/oracle, natural-completion, strict stream, cache and memory gates. These are one paired trial per group; output lengths can differ. The general/code definition counts output after the first burst, while reasoning counts only interior reasoning intervals. This is promising short-workload evidence, not a complete winner claim: coding and long-context speed are not yet compared here. Hardware/driver differences still prohibit ranking against Pod A's raw rates.
+
+`results/pod-b-fp8-width15-candidate-002-partial-short` is explicitly a partial checkpoint taken before long-context timing while the server remained ready. The complete stopped control is under `results/pod-b-fp8-width7-control-001`. Exact-source README supplements repair the historical input archive's Markdown omission without changing old TARs or bypassing package hashes; see [CONTROL-001.md](CONTROL-001.md).
