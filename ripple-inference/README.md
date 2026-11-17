@@ -2,7 +2,11 @@
 
 Reproducible deployment and benchmark history for one RTX PRO 6000 Blackwell SM120 GPU. Target: RedHatAI/Ripple-65B-Preview-NVFP4, FP8 target KV, speculative decoding, structured output, tool calls, streaming, and at least two concurrent independent 131072-token contexts under 70,000,000,000 bytes of GPU memory.
 
-Status: **paused by the owner**. Run015 has completed eight passing speed groups and strict concurrent near128K capacity; staged run016 has not launched. This is a checkpoint of incomplete optimization. **Output tokens per second is the objective. Memory is a pass/fail constraint, not a score.** Long natural reasoning is measured inside the reasoning phase using cumulative server token counts; prefill and final answers are excluded. The canonical private source repository is https://github.com/JasonKrentsel/vllm-ripple-optimization, with this evidence under `ripple-inference/`.
+Current deployment: persistent run028, with required serving features and independent dual128K capacity passed on96GB hardware under70GB. See the [72GB deployment guide](DEPLOY-RTX5000-72GB.md), [current repository README](../README.md), and [final checkpoint](results/candidate-vllm-final-width15-028/DEPLOYMENT-CHECKPOINT.md). The owner requested no further agentic measurements and prioritizes output speed; answer grades remain annotations. Pod B is stopped. Actual72GB hardware validation remains outstanding.
+
+## Historical checkpoint through runs015/016
+
+The following table and commentary preserve the earlier checkpoint; its run dispositions are historical, not current deployment status.
 
 | Experiment | Evidence | Disposition |
 |---|---|---|
