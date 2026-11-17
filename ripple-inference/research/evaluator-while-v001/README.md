@@ -44,12 +44,14 @@ The worker path is resolved from the versioned `ripple_bench.py.__file__`, and a
 
 Existing CLI example for the primary GPU owner, with a **fresh** output directory and already frozen final run inputs:
 
+The authoritative task choice and full C1/C2 binding/reset procedure are now in [FINAL-HELDOUT-RUN-V001.md](../FINAL-HELDOUT-RUN-V001.md). Use the previously planned matrix003 headroom fixture (deployed SHA256 `c3c3dcb2a8d266a63af2a97c2deb4242844fc5aff1f1b9073905d7b27d0769c6`). The earlier example used `bench-expanded/tasks.json`, whose heldout IDs/prompts/oracles match but whose general/reasoning caps are lower; that example is retained in Git history and is superseded here.
+
 ```bash
 "$PYTHON" /workspace/ripple-opt/bench-v3-r3-while/ripple_bench.py bench \
   --base-url http://127.0.0.1:8000 --engine vllm --model ripple \
   --api-key-env VLLM_API_KEY \
   --tokenizer /workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4 \
-  --tasks-file /workspace/ripple-opt/bench-expanded/tasks.json \
+  --tasks-file /workspace/ripple-opt/matrix-plan-003/agentic-tasks-headroom.json \
   --split heldout --concurrency 2 --repeats 1 --temperature 0 \
   --max-tokens 8192 --max-turns 8 --timeout 600 \
   --memory-limit-bytes 70000000000 \
