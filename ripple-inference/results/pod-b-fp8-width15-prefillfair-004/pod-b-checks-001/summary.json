@@ -1,0 +1,222 @@
+{
+  "run_id": "pod-b-fp8-width15-prefillfair-004",
+  "controller_sha256": "696d58dc72a952ee534c32737b42740686b5172acc34830e28e9d31b04354c1a",
+  "gpu_uuid": "GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d",
+  "started_unix": 1794892168.2799022,
+  "steps": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/ripple_bench.py",
+        "smoke",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/smoke",
+        "--max-tokens",
+        "2048",
+        "--timeout",
+        "300"
+      ],
+      "started_unix": 1794892168.2801418,
+      "returncode": 0,
+      "finished_unix": 1794892173.0318089
+    },
+    {
+      "name": "capacity-reset",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/reset_owned_prefix.py",
+        "pod-b-fp8-width15-prefillfair-004",
+        "--label",
+        "capacity2048"
+      ],
+      "started_unix": 1794892173.0331304,
+      "returncode": 0,
+      "finished_unix": 1794892175.1882622
+    },
+    {
+      "name": "capacity",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/ripple_bench.py",
+        "capacity",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--memory-limit-bytes",
+        "70000000000",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/capacity",
+        "--max-tokens",
+        "2048",
+        "--timeout",
+        "1800",
+        "--concurrency",
+        "2",
+        "--context-tokens",
+        "131072"
+      ],
+      "started_unix": 1794892175.1894414,
+      "returncode": 0,
+      "finished_unix": 1794892280.4573824
+    },
+    {
+      "name": "capacity-audit",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v3-r2/capacity_evidence.py",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/capacity"
+      ],
+      "started_unix": 1794892280.458987,
+      "returncode": 0,
+      "finished_unix": 1794892280.5368183
+    },
+    {
+      "name": "general-short-c1",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py",
+        "--engine",
+        "vllm",
+        "--stage",
+        "general-short-c1",
+        "--run-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/inputs-manifest.json",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "started_unix": 1794892280.5382636,
+      "returncode": 0,
+      "finished_unix": 1794892302.407942
+    },
+    {
+      "name": "general-short-c1-strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/matrix003-general-short-c1",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/strict-general-short-c1.json"
+      ],
+      "started_unix": 1794892302.408893,
+      "returncode": 0,
+      "finished_unix": 1794892302.4500384
+    },
+    {
+      "name": "general-short-c2",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py",
+        "--engine",
+        "vllm",
+        "--stage",
+        "general-short-c2",
+        "--run-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/inputs-manifest.json",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "started_unix": 1794892302.4508858,
+      "returncode": 0,
+      "finished_unix": 1794892328.6083307
+    },
+    {
+      "name": "general-short-c2-strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/matrix003-general-short-c2",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/strict-general-short-c2.json"
+      ],
+      "started_unix": 1794892328.6097698,
+      "returncode": 0,
+      "finished_unix": 1794892328.6561182
+    },
+    {
+      "name": "reasoning-short-c1",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py",
+        "--engine",
+        "vllm",
+        "--stage",
+        "reasoning-short-c1",
+        "--run-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004",
+        "--server-manifest",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/inputs-manifest.json",
+        "--python",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python"
+      ],
+      "started_unix": 1794892328.6572802,
+      "returncode": 0,
+      "finished_unix": 1794892372.2731106
+    },
+    {
+      "name": "reasoning-short-c1-strict",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py",
+        "--stage-dir",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/matrix003-reasoning-short-c1",
+        "--output",
+        "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/strict-reasoning-short-c1.json"
+      ],
+      "started_unix": 1794892372.2740917,
+      "returncode": 0,
+      "finished_unix": 1794892372.3223917
+    }
+  ],
+  "pass": true,
+  "matrix_only_retry": false,
+  "requested_stages": [
+    "general-short-c1",
+    "general-short-c2",
+    "reasoning-short-c1"
+  ],
+  "server_manifest": "/workspace/ripple-opt/runs/pod-b-fp8-width15-prefillfair-004/inputs-manifest.json",
+  "server_manifest_sha256": "bff7289eca28e53b5058e9f34af4fd9decc947c160bd145e5c169313a95f996a",
+  "capacity_output_tokens": 2048,
+  "scope": "Frozen feature and capacity checks plus three cold-prefix matrix groups. Capacity forces length and is not quality evidence.",
+  "feature_capacity_pass": true,
+  "all_speed_groups_qualified": true,
+  "finished_unix": 1794892372.3231685
+}

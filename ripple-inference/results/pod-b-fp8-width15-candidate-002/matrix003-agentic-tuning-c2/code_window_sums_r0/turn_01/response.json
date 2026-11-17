@@ -1,0 +1,163 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "The bug: range(len(values)) should be range(len(values) - width + 1), and if width > len(values), return []. Also width positive. Let me fix.\n\nNeed to avoid imports, attribute access. Use slicing and sum. Let's write:\n\ndef window_sums(values, width):\n    if width > len(values):\n        return []\n    return [sum(values[i:i + width]) for i in range(len(values) - width + 1)]\n\nThat's fine. Run tests.",
+    "tool_calls": [
+      {
+        "id": "chatcmpl-tool-a82abc28abeb12ee",
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "arguments": "{\"path\": \"code_window_sums.py\", \"content\": \"def window_sums(values, width):\\n    if width > len(values):\\n        return []\\n    return [sum(values[i:i + width]) for i in range(len(values) - width + 1)]\\n\"}"
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794890716.1976979,
+    "wall_finished_unix": 1794890717.2955554,
+    "response_s": 1.0978220240003793,
+    "first_output_delta_s": 0.20898789200055035,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 0.20898789200055035,
+    "first_tool_delta_s": 0.8914966890006326,
+    "tool_call_ready_s": 1.0978220240003793,
+    "last_output_delta_s": 1.0564219799998682,
+    "output_chunk_count": 21,
+    "completion_tokens": 188,
+    "completion_tokens_per_response_second": 171.24815852659106,
+    "generation_span_normalized_tps": 220.66612925789047,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.04604633200051467,
+    "usage": {
+      "prompt_tokens": 623,
+      "total_tokens": 811,
+      "completion_tokens": 188,
+      "completion_tokens_details": {
+        "reasoning_tokens": 101
+      }
+    },
+    "usage_raw": {
+      "prompt_tokens": 623,
+      "total_tokens": 811,
+      "completion_tokens": 188,
+      "completion_tokens_details": {
+        "reasoning_tokens": 101
+      }
+    },
+    "finish_reason": "tool_calls",
+    "usage_validation_errors": [],
+    "final_completion_usage_valid": true,
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 8.545454545454547,
+        "draft_acceptance_rate": 0.503030303030303,
+        "acceptance_histogram": [
+          3,
+          3,
+          0,
+          2,
+          1,
+          1,
+          2,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          7
+        ],
+        "num_spec_steps": 22,
+        "num_accepted_draft_tokens": 166,
+        "num_draft_tokens": 330,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 330
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 8.545454545454547,
+      "draft_acceptance_rate": 0.503030303030303,
+      "acceptance_histogram": [
+        3,
+        3,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7
+      ],
+      "num_spec_steps": 22,
+      "num_accepted_draft_tokens": 166,
+      "num_draft_tokens": 330,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 330
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 101,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage.",
+    "cumulative_output_speed": {
+      "counter_errors": [],
+      "positive_counter_points": 22,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 181,
+        "duration_s": 0.8884092799999053,
+        "tokens_per_second": 203.7349272173511,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": false,
+        "start_s": 0.20898789200055035,
+        "end_s": 1.0973971720004556,
+        "first_count": 7,
+        "last_count": 188
+      },
+      "reasoning_inner": {
+        "available": true,
+        "observed_tokens": 89,
+        "duration_s": 0.5486117969994666,
+        "tokens_per_second": 162.2276452799037,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": false,
+        "start_s": 0.2517793590004658,
+        "end_s": 0.8003911559999324,
+        "first_count": 11,
+        "last_count": 100
+      },
+      "reasoning_only_counter_points": 16,
+      "reasoning_boundary_points_excluded": 2,
+      "reasoning_observed_duration_s": 0.6372478999992381,
+      "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+      "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase.",
+      "strict_validation": "passed",
+      "final_usage_reconciled": true
+    },
+    "measured_post_first_burst_tps": 203.7349272173511,
+    "measured_reasoning_interior_tps": 162.2276452799037,
+    "primary_speed_note": "Use measured cumulative counters above. generation_span_normalized_tps remains a legacy burst-biased estimate for compatibility, not the primary output-speed metric. Speculative counters cover the whole request, not an individual phase."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer. Need parse archive. User asks: \"Independent archive 92501. Use only this archive.\nEARLY_KEY=avrclzwqrtninoasih\nentry 0: ...\n...\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\n...\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive. Retrieve the values of EARLY_KEY, MIDDLE_KEY, LATE_KEY. Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\"\n\nNeed provide values in order. Need be careful: There is weird line around entry 2287: \"entry 2287: name=phccfakythajecjdar\" then \"MIDDLE_KEY=itnflcrrcltyvgzcgi\" then \"qe; count=443636; segment=497760\" then entry 2288. It seems MIDDLE_KEY inserted in middle of entry 2287? Actually line:\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\nMaybe archive has key markers inserted, and entry 2287 name got split? Need retrieve keys exactly. EARLY_KEY=avrclzwqrtninoasih. MIDDLE_KEY=itnflcrrcltyvgzcgi. LATE_KEY=koxkpjgzrrxwknmpvn. Return ANSWER=avrclzwqrtninoasih|itnflcrrcltyvgzcgi|koxkpjgzrrxwknmpvn. Then explain archive record format.\n\nNeed maybe mention entries are lines with entry index, name, count, segment. Keys are markers. Need maybe note MIDDLE_KEY appears between entry 2287 and 2288, splitting entry 2287? Let's inspect: entry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\nThis suggests the archive text has MIDDLE_KEY inserted after \"entry 2287: name=phccfakythajecjdar\" and before \"qe; count=443636; segment=497760\". Wait entry 2287 name should be \"phccfakythajecjdar\" length? Let's count: phccfakythajecjdar = 18? p h c c f a k y t h a j e c j d a r = 18. Then next line \"qe; count=...\" maybe continuation of name? Actually entry format: \"entry N: name=...; count=...; segment=...\" If MIDDLE_KEY inserted in middle of line, it might split the name: \"entry 2287: name=phccfakythajecjdar\" + \"MIDDLE_KEY=...\" + \"qe; count=443636; segment=497760\". So full entry 2287 name would be \"phccfakythajecjdarqe\"? Wait line after key starts \"qe; count=...\" so if concatenated around key, entry 2287: name=phccfakythajecjdarqe; count=443636; segment=497760. But the key line interrupts. The user likely expects just keys. Need maybe explain format: Each record line begins \"entry <index>: name=<20-char lowercase alphanumeric>; count=<integer>; segment=<integer>\". Keys are standalone markers EARLY_KEY, MIDDLE_KEY, LATE_KEY inserted at positions. The archive is independent, use only it. Need answer.\n\nNeed ensure no hidden trick: \"Independent archive 92501. Use only this archive.\" Maybe there are keys embedded. Need retrieve values. They are given. Return in order as ANSWER=value|value|value. Then explain archive record format.\n\nNeed maybe mention MIDDLE_KEY line is inserted between entry 2287 and 2288, causing entry 2287 to be split? Let's verify entry 2287 line: \"entry 2287: name=phccfakythajecjdar\" then MIDDLE_KEY then \"qe; count=443636; segment=497760\". If we remove key line, entry 2287 becomes \"entry 2287: name=phccfakythajecjdarqe; count=443636; segment=497760\". But the archive as presented has key line inserted. The question asks retrieve values of keys. So answer.\n\nNeed maybe explain record format: \"entry <n>: name=<string>; count=<integer>; segment=<integer>\" with n sequential from 0 to 435? Actually entries 0-435? Last entry 435? Wait archive ends at entry 435? Let's check: It lists entry 0 through entry 435? Actually after entry 435? The text ends at entry 435? Let's scroll: Last line \"entry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\" then LATE_KEY. Wait I see entry 435 at end? Let's check: The archive includes entries 0 to 435? Actually I saw entry 435 near end: \"entry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\" then LATE_KEY. Wait earlier I saw entry 435? Let's search mentally: At end:\nentry 434: name=tsbiqbuysrjotfatmjmt; count=887477; segment=878388\nentry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\nLATE_KEY=...\nEnd of archive.\nYes entries 0-435 inclusive = 436 entries. But there are many entries up to 435. Wait I thought 435? Actually the text includes entry 435 at end. Let's verify: The last entry before LATE_KEY is entry 435. Yes.\n\nBut wait the archive text includes entries 0 through 435? It seems yes. But there are entries 0-435, 436 entries. However I noticed entry 2287? Wait if entries only 0-435, how can entry 2287 appear? Ah! I misread: The archive text includes entries 0 through 435? Wait the text I see has entry 2287? Let's re-examine: The user message includes entries 0 to 435? Actually I see \"entry 2287: name=phccfakythajecjdar\" in the middle. That implies entries go up to at least 2287. Wait the text is huge. Let's check: At beginning entry 0... entry 100... entry 200... entry 300... entry 400... entry 435? Wait I saw entry 435 near end? Let's scroll up in the prompt: It starts entry 0, then entry 1... entry 100... entry 200... entry 300... entry 400... entry 435? Actually the prompt includes entries up to 435? Wait I see \"entry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\" near the end? Let's look at the end of the user message: It ends with:\nentry 434: name=tsbiqbuysrjotfatmjmt; count=887477; segment=878388\nentry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\nBut earlier in the middle I saw entry 2287? Wait the prompt is very long. Let's check the sequence: It starts entry 0, then entry 1... entry 100... entry 200... entry 300... entry 400... entry 435? Actually I recall seeing entry 2287 in the middle. Let's search my memory: The text includes \"entry 2287: name=phccfakythajecjdar\" and then MIDDLE_KEY. That means entries go up to at least 2287. But then at the end I see entry 435? Wait maybe I misread the end: The last entries might be entry 435? Let's scroll to the end of the prompt: It ends with:\nentry 434: name=tsbiqbuysrjotfatmjmt; count=887477; segment=878388\nentry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\nBut if entries go to 2287, why end at 435? Wait maybe the prompt is truncated? Let's re-read the user message carefully. It starts with \"Independent archive 92501. Use only this archive.\nEARLY_KEY=avrclzwqrtninoasih\nentry 0: ...\n...\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288: ...\n...\nentry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\nLATE_KEY=...\nEnd of archive"
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794889840.382023,
+    "wall_finished_unix": 1794889946.8366652,
+    "response_s": 106.45458117899989,
+    "first_output_delta_s": 87.26308368199989,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 87.26308368199989,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 106.44845223999982,
+    "output_chunk_count": 348,
+    "completion_tokens": 2048,
+    "completion_tokens_per_response_second": 19.23825144317984,
+    "generation_span_normalized_tps": 106.69589139305013,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.11609913900019819,
+    "usage": {
+      "prompt_tokens": 128992,
+      "total_tokens": 131040,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2045
+      }
+    },
+    "usage_raw": {
+      "prompt_tokens": 128992,
+      "total_tokens": 131040,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2045
+      }
+    },
+    "finish_reason": "length",
+    "usage_validation_errors": [],
+    "final_completion_usage_valid": true,
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 5.868194842406877,
+        "draft_acceptance_rate": 0.32454632282712514,
+        "acceptance_histogram": [
+          73,
+          46,
+          37,
+          35,
+          19,
+          22,
+          16,
+          12,
+          11,
+          7,
+          12,
+          6,
+          4,
+          4,
+          4,
+          41
+        ],
+        "num_spec_steps": 349,
+        "num_accepted_draft_tokens": 1699,
+        "num_draft_tokens": 5235,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 5235
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 5.868194842406877,
+      "draft_acceptance_rate": 0.32454632282712514,
+      "acceptance_histogram": [
+        73,
+        46,
+        37,
+        35,
+        19,
+        22,
+        16,
+        12,
+        11,
+        7,
+        12,
+        6,
+        4,
+        4,
+        4,
+        41
+      ],
+      "num_spec_steps": 349,
+      "num_accepted_draft_tokens": 1699,
+      "num_draft_tokens": 5235,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 5235
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 2045,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage.",
+    "cumulative_output_speed": {
+      "counter_errors": [],
+      "positive_counter_points": 348,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 2038,
+        "duration_s": 19.185368557999936,
+        "tokens_per_second": 106.22678390768743,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 87.26308368199989,
+        "end_s": 106.44845223999982,
+        "first_count": 10,
+        "last_count": 2048,
+        "fixed_window_actual_tokens": 512,
+        "fixed_window_s": 4.18794433200037,
+        "fixed_window_tps": 122.25568427158233,
+        "fixed_window_start_s": 87.26308368199989,
+        "fixed_window_end_s": 91.45102801400026
+      },
+      "reasoning_inner": {
+        "available": true,
+        "observed_tokens": 2028,
+        "duration_s": 19.080136044000028,
+        "tokens_per_second": 106.28855031868225,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": true,
+        "start_s": 87.31096796300017,
+        "end_s": 106.3911040070002,
+        "first_count": 17,
+        "last_count": 2045,
+        "fixed_window_actual_tokens": 522,
+        "fixed_window_s": 4.251830714999869,
+        "fixed_window_tps": 122.77064516196668,
+        "fixed_window_start_s": 87.31096796300017,
+        "fixed_window_end_s": 91.56279867800004
+      },
+      "reasoning_only_counter_points": 348,
+      "reasoning_boundary_points_excluded": 2,
+      "reasoning_observed_duration_s": 19.185368557999936,
+      "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+      "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase.",
+      "strict_validation": "passed",
+      "final_usage_reconciled": true
+    },
+    "measured_post_first_burst_tps": 106.22678390768743,
+    "measured_reasoning_interior_tps": 106.28855031868225,
+    "primary_speed_note": "Use measured cumulative counters above. generation_span_normalized_tps remains a legacy burst-biased estimate for compatibility, not the primary output-speed metric. Speculative counters cover the whole request, not an individual phase."
+  }
+}
