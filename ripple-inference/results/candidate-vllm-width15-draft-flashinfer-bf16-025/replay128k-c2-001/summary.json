@@ -1,0 +1,494 @@
+{
+  "pass": true,
+  "stage": "reasoning-128k-c2",
+  "wrapper_sha256": "b0f71d0ffe20f41033c0a43c40f98ed52b820089ad1e5e60f7f0b43f5f856177",
+  "input_sha256": {
+    "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py": "dae4399cd1d9197a21e050e4b4977fb19c0d14b788abf760767fd48330125579",
+    "/workspace/ripple-opt/cache-control-v002/validate_matrix_streams.py": "e818b511d3b7765f5561abe1c0655ec04c59044a963f5390f805e99c9e349bc3",
+    "/workspace/ripple-opt/runs/candidate-vllm-width15-draft-flashinfer-bf16-025/inputs-manifest.json": "8054992a5f902cb5ce10dffe2bf97cabfbcf825fb6d7b7fc6970b8384fb46c62",
+    "/workspace/ripple-opt/matrix-plan-003/source-manifest.json": "58f1c11ff2b8628d7631606c7a3bb1897480b90e8886e2c277aef0c5489e5411",
+    "/workspace/ripple-opt/prepared/matrix-plan-003/prepared-audit.json": "d7323930bb40e543764922e5a6ef1499351f510a9de122260964a909bebcfefe",
+    "/workspace/ripple-opt/prepared/matrix-plan-003/general/prepared-cases.json": "6bad6bc7dfb4cf6996e35f6afbee6df19a315a7c88d69ceb7bf4f664ed39c6cc",
+    "/workspace/ripple-opt/prepared/matrix-plan-003/coding/prepared-cases.json": "bc2987a9787e4f078f30938bd20b95dda14b74ab31d8d1fd4d0642503aa0dc5e",
+    "/workspace/ripple-opt/prepared/matrix-plan-003/reasoning-short/prepared-cases.json": "2535b9d0795cc442fea0e25c9f28f84e0695cf9aa5fb7380604b16a0f32dd2e0",
+    "/workspace/ripple-opt/prepared/matrix-plan-003/reasoning-long/prepared-cases.json": "03fe183afe65972aa8bafc4982e9558252540e0e2af7e2c7fa7f687db4edd0d6",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/tokenizer_config.json": "3729ca798b171bec7b6dd3eb3d023da4c356530b085a93b998465a73cfab1336",
+    "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4/chat_template.jinja": "877c2dbf365243dda14738ca250b31398059b35ffd91d4ed0ec68be45ca6ebd3"
+  },
+  "cold_label": "matrix002-local-cache-reset-per-group",
+  "replay_label": "matrix003-exact-prompt-replay-no-reset-after-cold",
+  "warm_started": true,
+  "scope": "One cold long pair then exact-prompt replay. No restart or second reset. Sampled memory; external guard and exclusive traffic required. Warm hit evidence is aggregate, not proof that both lanes hit completely.",
+  "cold_cache_pass": true,
+  "cold_counter_transitions": [
+    {
+      "before": "before-idle",
+      "after": "before-reset",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 128.0,
+          "after": 128.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 1662.0,
+          "after": 1662.0,
+          "delta": 0.0,
+          "coverage": "both"
+        }
+      ]
+    },
+    {
+      "before": "before-reset",
+      "after": "after-reset",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 128.0,
+          "after": 128.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 1662.0,
+          "after": 1662.0,
+          "delta": 0.0,
+          "coverage": "both"
+        }
+      ]
+    },
+    {
+      "before": "after-reset",
+      "after": "before-stage",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 128.0,
+          "after": 128.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 1662.0,
+          "after": 1662.0,
+          "delta": 0.0,
+          "coverage": "both"
+        }
+      ]
+    },
+    {
+      "before": "before-stage",
+      "after": "after-stage",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 128.0,
+          "after": 128.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 1662.0,
+          "after": 230749.0,
+          "delta": 229087.0,
+          "coverage": "both"
+        }
+      ]
+    },
+    {
+      "before": "after-stage",
+      "after": "after-stage-settled",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 128.0,
+          "after": 128.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 230749.0,
+          "after": 230749.0,
+          "delta": 0.0,
+          "coverage": "both"
+        }
+      ]
+    }
+  ],
+  "cold": {
+    "strict_sha256": "4dd39342ccf63c7b471110f5f3b697359568a1b2ae0415fa7ec883c6e32c12f7",
+    "sampled_peak_bytes": 67779362816,
+    "primary_aggregate_phase_tps": 92.8470293315678,
+    "requests": [
+      {
+        "lane": 0,
+        "quality": {
+          "status": "pass",
+          "pass": true,
+          "oracle": {
+            "answer": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 6,
+                "F": 9
+              }
+            },
+            "expected": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "pass": true,
+            "reason": "Optimal feasible schedule verified independently",
+            "status": "pass"
+          }
+        },
+        "primary_phase_tps": 72.2329137933302,
+        "completion_tokens": 3841,
+        "first_output_delta_s": 73.77313941600733,
+        "local_prompt_tokens": 114544,
+        "server_prompt_tokens": 114544,
+        "reported_cached_prompt_tokens": null
+      },
+      {
+        "lane": 1,
+        "quality": {
+          "status": "pass",
+          "pass": true,
+          "oracle": {
+            "answer": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "expected": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "pass": true,
+            "reason": "Optimal feasible schedule verified independently",
+            "status": "pass"
+          }
+        },
+        "primary_phase_tps": 51.84428940510186,
+        "completion_tokens": 4842,
+        "first_output_delta_s": 35.9727340239333,
+        "local_prompt_tokens": 114543,
+        "server_prompt_tokens": 114543,
+        "reported_cached_prompt_tokens": null
+      }
+    ]
+  },
+  "cold_payload_sha256": [
+    "458d5c01a355d436dc21280e2c09f489ba973e0ec90e3473ee63fdb00c297642",
+    "39ced42b24b258cc8b69807edc584b36f8c37d186a6a58588b7fdc174de2add0"
+  ],
+  "warm_started_unix": 1794892760.560571,
+  "warm_command": [
+    "bash",
+    "/workspace/ripple-opt/matrix-plan-003/commands.sh",
+    "reasoning-128k-c2"
+  ],
+  "warm_returncode": 0,
+  "warm_finished_unix": 1794892820.8466291,
+  "warm_counter_transitions": [
+    {
+      "before": "before-replay",
+      "after": "after-replay",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 128.0,
+          "after": 228992.0,
+          "delta": 228864.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 230749.0,
+          "after": 459836.0,
+          "delta": 229087.0,
+          "coverage": "both"
+        }
+      ]
+    },
+    {
+      "before": "after-replay",
+      "after": "after-replay-settled",
+      "counter_deltas": [
+        {
+          "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 228992.0,
+          "after": 228992.0,
+          "delta": 0.0,
+          "coverage": "both"
+        },
+        {
+          "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+          "before": 459836.0,
+          "after": 459836.0,
+          "delta": 0.0,
+          "coverage": "both"
+        }
+      ]
+    }
+  ],
+  "post_return_counter_change_observed": false,
+  "post_return_counter_change_note": "Increases after the child returned may be delayed metrics or intervening traffic; exclusive ownership is required. They are not silently attributed to a lane.",
+  "warm_counter_deltas": [
+    {
+      "series": "[\"vllm:external_prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0,
+      "coverage": "both"
+    },
+    {
+      "series": "[\"vllm:external_prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0,
+      "coverage": "both"
+    },
+    {
+      "series": "[\"vllm:prefix_cache_hits_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+      "before": 128.0,
+      "after": 228992.0,
+      "delta": 228864.0,
+      "coverage": "both"
+    },
+    {
+      "series": "[\"vllm:prefix_cache_queries_total\",[[\"engine\",\"0\"],[\"model_name\",\"ripple\"]]]",
+      "before": 230749.0,
+      "after": 459836.0,
+      "delta": 229087.0,
+      "coverage": "both"
+    }
+  ],
+  "process_continuity": "passed",
+  "positive_device_cache_hit_delta_observed": true,
+  "warm": {
+    "strict_sha256": "bbe5ce4d266f05572671554f8396be660ef97ef20e13bc6ad28486aba086f9c4",
+    "sampled_peak_bytes": 67779362816,
+    "primary_aggregate_phase_tps": 152.22385803808214,
+    "requests": [
+      {
+        "lane": 0,
+        "quality": {
+          "status": "pass",
+          "pass": true,
+          "oracle": {
+            "answer": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "expected": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "pass": true,
+            "reason": "Optimal feasible schedule verified independently",
+            "status": "pass"
+          }
+        },
+        "primary_phase_tps": 75.50217266340346,
+        "completion_tokens": 4271,
+        "first_output_delta_s": 0.6164412259822711,
+        "local_prompt_tokens": 114544,
+        "server_prompt_tokens": 114544,
+        "reported_cached_prompt_tokens": null
+      },
+      {
+        "lane": 1,
+        "quality": {
+          "status": "pass",
+          "pass": true,
+          "oracle": {
+            "answer": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "expected": {
+              "makespan": 12,
+              "start_times": {
+                "A": 0,
+                "B": 0,
+                "C": 3,
+                "D": 5,
+                "E": 5,
+                "F": 9
+              }
+            },
+            "pass": true,
+            "reason": "Optimal feasible schedule verified independently",
+            "status": "pass"
+          }
+        },
+        "primary_phase_tps": 82.1523690400461,
+        "completion_tokens": 4333,
+        "first_output_delta_s": 0.6340405179653317,
+        "local_prompt_tokens": 114543,
+        "server_prompt_tokens": 114543,
+        "reported_cached_prompt_tokens": null
+      }
+    ]
+  },
+  "both_lanes_reported_positive_cached_tokens": null,
+  "warm_payload_sha256": [
+    "458d5c01a355d436dc21280e2c09f489ba973e0ec90e3473ee63fdb00c297642",
+    "39ced42b24b258cc8b69807edc584b36f8c37d186a6a58588b7fdc174de2add0"
+  ],
+  "exact_payload_identity_pass": true,
+  "warm_cache_effect_status": "observed_positive_device_hits",
+  "finished_unix": 1794892821.9796727
+}
