@@ -31,6 +31,10 @@ PINS = {
 }
 CACHE_SHA = 'dae4399cd1d9197a21e050e4b4977fb19c0d14b788abf760767fd48330125579'
 RESET_SHA = '87de55c0936c3247e14cb4f4f5f9e57963d6fe8d90b1c20e0d43a2e5e30cb505'
+RESET_PROOFS = {
+    RESET_SHA: 'Exact Python/script/config argument shape, resolved paths and live/recorded config equality.',
+    '1b09084d0449281ab32a5d4bbf1064166f37673c7c108480ff24ed3064957ad8': 'Legacy absolute guard/config argv-membership check and owned ready state; no independent exact-argv/config-content check.',
+}
 SNAPSHOT_SHA = '218d60b3864d80767f74bf87d2cc5241beb09e1137e72943a02d1c121438aafb'
 
 
@@ -125,13 +129,15 @@ def bind_run(run, prepared, lock_path):
     require(state['run_id'] == run.name and type(state['sampled_peak_gpu_memory_bytes']) is int
             and 0 < state['sampled_peak_gpu_memory_bytes'] < 70_000_000_000, 'Whole-run guard memory gate unavailable/failed')
     server_files = manifest_files(read(run / 'inputs-manifest.json'))
-    for name, expected in [('reset_owned_prefix.py', RESET_SHA), ('snapshot_evidence.py', SNAPSHOT_SHA)]:
-        require(expected in {server_files.get(name), supplemental_files.get(name)}, 'Owned helper source binding differs: ' + name)
+    reset_source = supplemental_files.get('reset_owned_prefix.py', server_files.get('reset_owned_prefix.py'))
+    require(reset_source in RESET_PROOFS, 'Unrecognized bound reset helper revision')
+    require(SNAPSHOT_SHA in {server_files.get('snapshot_evidence.py'), supplemental_files.get('snapshot_evidence.py')}, 'Owned snapshot source binding differs')
     return {'pass': True, 'gpu_uuid': gpu, 'gpu_proof': 'Exact bound owner controller checked live UUID before execution; no new GPU query.',
             'controller': report, 'controller_sha256': code_sha, 'config': config,
             'server_sha256': sha(run / 'inputs-manifest.json'), 'supplement_sha256': sha(run / extras[0]),
             'models_lock_sha256': server_files.get('models.lock.json'), 'guard_peak_bytes': state['sampled_peak_gpu_memory_bytes'],
-            'prepared_audit_sha256': sha(audit_path), 'tokenizer_sha256': audit['tokenizer_sha256']}
+            'prepared_audit_sha256': sha(audit_path), 'tokenizer_sha256': audit['tokenizer_sha256'],
+            'reset_driver_sha256': reset_source, 'reset_ownership_proof_scope': RESET_PROOFS[reset_source]}
 
 
 def controls(run, group, bound, cache):
@@ -156,7 +162,8 @@ def controls(run, group, bound, cache):
     reset_dir = run / ('prefix-reset-' + group)
     reset = read(reset_dir / 'summary.json')
     require(reset.get('pass') is True and reset.get('reset_confirmed') is True and reset['run_id'] == run.name
-            and reset['label'] == group and reset['helper_sha256'] == CACHE_SHA and reset.get('driver_sha256') == RESET_SHA, 'Saved idle reset confirmation differs')
+            and reset['label'] == group and reset['helper_sha256'] == CACHE_SHA
+            and reset.get('driver_sha256') == bound['reset_driver_sha256'], 'Saved idle reset confirmation differs')
     require(cache.reset_succeeded('vllm', read(reset_dir / 'reset-response.json')), 'Raw reset response did not confirm success')
     snapshots = []
     hashes = {str((reset_dir / name).relative_to(run)): sha(reset_dir / name) for name in ('summary.json', 'reset-response.json')}
@@ -222,7 +229,9 @@ def stage(run, prepared, group, bound, modules):
             evidence['strict_final_reconciled'] = strict['final_usage_reconciled']
             target = {'4k': 4096, '32k': 32768, '64k': 65536, '114k': 114688}[current['planned'][group]['context']]
             prompt = evidence.get('prompt_tokens')
+            prepared_count = current['planned'][group]['requests'][lane]['local_prompt_tokens']
             evidence['context_count_pass'] = bool(type(prompt) is int and target - 128 <= prompt <= target
+                and type(prepared_count) is int and prompt == prepared_count == evidence.get('local_prompt_tokens')
                 and evidence.get('server_prompt_matches_local') is True and request['max_tokens'] == 4096)
             evidence['hashes'] = {'actual_request_bytes': sha(root / 'request.json'), 'stream': sha(root / 'stream.jsonl'),
                                  **{name + '_utf8': hashlib.sha256((response['message'].get(name) or '').encode()).hexdigest() for name in ('reasoning_content', 'content')}}

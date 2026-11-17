@@ -17,7 +17,8 @@ class ReaderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Existing reviewed original bytes; normalized Git copy is deliberately not accepted.
-        cls.modules = reader.readers(reader.ROOT.parents[2] / 'benchmark/cache-control-v002/run_cold_stage.py')
+        outputs = next(parent for parent in reader.ROOT.parents if parent.name == 'outputs')
+        cls.modules = reader.readers(outputs / 'benchmark/cache-control-v002/run_cold_stage.py')
 
     def test_cross_pod_pair_refused_before_any_archive_read(self):
         args = argparse.Namespace(a='candidate-vllm-width15-persistent-026', b='pod-b-context-width15-candidate-006', pair='a026-a027')
@@ -62,7 +63,7 @@ class ReaderTests(unittest.TestCase):
         save(after / 'snapshot.json', {'run_id': run.name, 'state': state,
              'files': {name: {'sha256': reader.sha(after / name)} for name in ('metrics.txt', 'server.log')},
              'processes': [{'pid': 11, 'start_clock_ticks': 100}, {'pid': 12, 'start_clock_ticks': 101}]})
-        return run, group, {'controller': {'steps': steps}}
+        return run, group, {'controller': {'steps': steps}, 'reset_driver_sha256': reader.RESET_SHA}
 
     def test_raw_reset_and_monotonic_counter_gate(self):
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as temporary:
@@ -94,6 +95,17 @@ class ReaderTests(unittest.TestCase):
             result = reader.controls(run, group, bound, self.modules['cache'])
             self.assertTrue(result['pass'])
             self.assertEqual(result['benchmark_returncode'], 1)
+
+    def test_legacy_reset_must_match_explicit_manifest_binding(self):
+        with tempfile.TemporaryDirectory(dir=Path.cwd()) as temporary:
+            run, group, bound = self.fixture(Path(temporary))
+            legacy = next(digest for digest in reader.RESET_PROOFS if digest != reader.RESET_SHA)
+            path = run / ('prefix-reset-' + group) / 'summary.json'
+            value = reader.read(path); value['driver_sha256'] = legacy; save(path, value)
+            with self.assertRaisesRegex(ValueError, 'confirmation differs'):
+                reader.controls(run, group, bound, self.modules['cache'])
+            bound['reset_driver_sha256'] = legacy
+            self.assertTrue(reader.controls(run, group, bound, self.modules['cache'])['pass'])
 
     def test_existing_archived_stream_and_comparator_integration(self):
         stage = reader.ROOT / 'results/candidate-vllm-draft-fp8-matrix-016/matrix003-coding-short-c1'

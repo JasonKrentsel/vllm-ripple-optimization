@@ -1,6 +1,8 @@
 # Offline meaningful-context comparison plan
 
-This reader prepares same-pod comparisons of A026→A027 and B005→B006. It makes no GPU or network calls. No result from these in-progress matrices is asserted by this package. Eight CPU tests include a real archived016 stream/comparator integration, synthetic counter/PID failure checks, and explicit cross-pod refusal.
+This reader prepares same-pod comparisons of A026→A027 and B005→B006. It makes no GPU or network calls. No paired ranking from these in-progress matrices is asserted by this package. Nine CPU tests include a real archived016 stream/comparator integration, synthetic counter/PID failure checks, and explicit cross-pod refusal.
+
+Independent review cleared reader SHA256 `8d17b294cd3f5292e4deea454e8d5f26b50a1e6155c5aa008bbc83cbcccba624`, reproduced all nine tests, and separately checked that failed outer gates erase provisional qualified ratios. This clearance validates the offline reader; completed A/B archive comparisons remain separate work.
 
 Run after the owners archive complete source/input/control/raw-stream evidence. Supply each run's exact CPU-prepared directory and the reviewed release002 source lock. Prepared copies may be identical, but their audits must match their respective controller bindings. The original input manifests and supplemental source manifests remain separate. A uses `inputs-manifest.context001.json`; B uses `context-inputs-manifest.json`; the reader resolves only the names explicitly bound by each saved controller.
 
@@ -30,6 +32,10 @@ General and coding primary TPS includes generated reasoning and final output aft
 Qualification requires exact prepared/actual request controls, same-pod proof, bound source/model/tokenizer identities, successful cold reset, stable recorded PIDs and counters, complete raw stream/usage evidence, all task checks passing, natural completion, sufficient measured output, C2 output overlap and under-limit memory. A post-stage process snapshot provides start ticks once; the proof is recorded PID continuity, not two independent start-time samples. Memory is a hard constraint and never adds a performance score. A matched failed or missing group stays visible with no qualified ratio. Original frozen comparator ratios are cleared when an outer evidence gate fails.
 
 All 16 original groups remain in the inventory. Natural output length and content may differ across configurations; full-block/aggregate changes can include finite-pair tails. Context buckets contain different deterministic facts, so they support within-bucket configuration comparisons rather than pure same-task context scaling. No raw cross-pod ranking or universal winner is produced.
+
+The B005 checkpoint exercised the real supplemental-manifest and control formats: the reader reproduced eight eligible original groups, six cap-containing groups and two functional-failure groups. This is a single-run format/evidence check, not a paired ranking or final guard observation. The captured server remained ready; later headroom work can change the eventual whole-run peak. The provisional report is retained under `checkpoint005-format-check` with these limits.
+
+B005 uses the earlier reset driver `1b09084d...`, whose ownership check verifies absolute guard/config argument membership and ready state. A's newer `87de55c0...` additionally checks exact argument shape, resolved paths and live/recorded config equality. Both exact source revisions retain identical idle/reset/counter logic. The reader records which proof was used and requires every saved driver hash to match its bound manifest; it does not silently treat legacy ownership evidence as the stronger later proof. Missing snapshot, source, PID or counter evidence still rejects qualification.
 
 ## Larger-cap diagnostic
 
