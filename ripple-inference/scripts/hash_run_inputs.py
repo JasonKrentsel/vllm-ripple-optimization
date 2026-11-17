@@ -25,11 +25,18 @@ snapshot=output.with_name('inputs-snapshot'+suffix+'.tar')
 if output.exists() or snapshot.exists():
     raise FileExistsError('Inputs already frozen for '+args.run_id)
 selected={root/(args.run_id+'.json'),root/'serve_guarded.py',root/'run_authenticated.py',root/'models.lock.json',root/'hash_run_inputs.py'}
+for name in ('reset_owned_prefix.py', 'snapshot_evidence.py', 'stop_run.py', 'launch_profile.py'):
+    selected.update(root.glob(name))
 for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r2',['*.py','origin-manifest.json']),('bench-expanded',['*.py','*.json']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
-                           ('plugins',['**/*.py','**/*.json']),
+                           ('plugins',['**/*.py','**/*.json','**/*.dist-info/METADATA','**/*.dist-info/entry_points.txt']),
+                           ('resume-analysis-v001',['*.py','package-manifest.json']),
+                           ('heldout-long-quality-v001',['*.py','*.json']),
+                           ('prepared/heldout-long-quality-v001',['**/*.json']),
+                           ('sglang-draft-fp8-001',['**/*.py','**/*.json','**/*.jinja']),
+                           ('sglang-prefix-candidates-v001',['**/*.py','**/*.json','**/*.jinja']),
                            ('matrix-plan-002',['*.py','*.json','*.sh']),
                            ('prepared/matrix-plan-002',['**/*.json']),
                            ('matrix-plan-003',['*.py','*.json','*.sh']),
