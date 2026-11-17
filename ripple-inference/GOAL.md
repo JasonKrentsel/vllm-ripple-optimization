@@ -8,6 +8,10 @@ Start: 2026-11-16 21:09:59 UTC / November 16, 1:09:59 PM America/Los_Angeles.
 Historical planning deadline: 2026-11-17 07:09:59 UTC / November 16, 11:09:59 PM America/Los_Angeles. The latest user instruction relaxes this schedule for the accepted steps 1-5.
 Original planning period: ten hours. The user subsequently authorized completion of steps 1-5 and explicitly relaxed the schedule. Complete those controlled comparisons and validation without an artificial cutoff; stop or pause when requested. Do not create a second goal for repeated authorization.
 
+## Latest answer-quality steering
+
+The user clarified on2026-11-17: answer correctness is not the optimization objective or a speed-ranking gate. Keep target/draft quantization fixed. Record answer grades, natural lengths and output caps as annotations; do not spend further work optimizing answers or infer a quality regression solely from a failed answer. This supersedes earlier instructions treating semantic task correctness as a required speed qualification. Source/input equivalence, valid stream/token accounting, required structured-output/tool protocols, real concurrency and the70,000,000,000-byte memory bound remain strict. Preserve old graded reports unchanged and add separately labeled all-output analyses. A capped output can have measured decode TPS but is not a naturally completed task. Do not claim answer equivalence: different trajectories were observed.
+
 ## Objective
 
 Latest scope change on 2026-11-17: the user selected **vLLM only** and pinned the FP8 drafter as the default for further tuning. Preserve SGLang evidence for reference, but do not spend further experiment time on SGLang. Preserve the BF16 draft baseline as a control. The user authorized renting one additional 96GB pod and delegating experiments across both. Pod A is f5dqvqsijhn3ep (root owner); pod B is 3r67e0gprvh2ct (reference_guide owner). Root retains account-level provisioning. Use separate branches/worktrees, preserve controls and merge reviewed winning candidates into main.
