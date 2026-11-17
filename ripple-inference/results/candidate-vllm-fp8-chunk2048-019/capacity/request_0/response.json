@@ -1,0 +1,89 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\nANSWER=avrclzwqrtninoasih|itnflcrrcltyvgzcgi|koxkpjgzrrxwknmpvn\n\nArchive record format: the archive contains standalone key fields (`EARLY_KEY=...`, `MIDDLE_KEY=...`, `LATE_KEY=...`) plus numbered entry records. Each normal entry has the form:\n\n`entry <index>: name=<name>; count=<integer>; segment=<integer>`\n\nThe `name` is a fixed-length string, while `count` and `segment` are numeric fields. The middle key appears inserted between the name and the remaining fields of entry 2287, so that record is split across lines. The late key appears near the end of the archive. The requested values are the three key fields in the",
+    "reasoning_content": "We need answer. Need parse archive. User asks: Independent archive 92501. Use only this archive.\nEARLY_KEY=avrclzwqrtninoasih\nentry 0... many entries...\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\n...\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive. Retrieve values of EARLY_KEY, MIDDLE_KEY, LATE_KEY. Return them in that order as ANSWER=value|value|value. Then explain archive record format.\n\nNeed provide answer. Need be careful: There is weird line \"MIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\" It seems MIDDLE_KEY line got split? Let's inspect. The archive text includes:\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288: ...\nThis is likely due to line wrapping? Wait MIDDLE_KEY=itnflcrrcltyvgzcgi then next line \"qe; count=443636; segment=497760\". Maybe the actual entry 2287 line was \"entry 2287: name=phccfakythajecjdar; count=...; segment=...\" but got interrupted by MIDDLE_KEY inserted? Let's parse: At entry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\nMaybe the archive has a key inserted in middle, and the entry 2287 line is split: \"entry 2287: name=phccfakythajecjdar; count=...; segment=...\"? Wait \"qe; count=443636; segment=497760\" could be tail of entry 2287? Let's see entry 2287 name=phccfakythajecjdar. The line after MIDDLE_KEY is \"qe; count=443636; segment=497760\". If concatenated with previous? \"phccfakythajecjdar\" + \"qe\" = \"phccfakythajecjdarqe\"? But entry names are 20 chars? Let's count phccfakythajecjdar = 18? p h c c f a k y t h a j e c j d a r = 18? Actually 18. Add qe = 20. So entry 2287 name likely \"phccfakythajecjdarqe\" (20 chars). The line break inserted MIDDLE_KEY between name and \"; count\". So MIDDLE_KEY is exactly \"itnflcrrcltyvgzcgi\" (18? let's count i t n f l c r r c l t y v g z c g i = 18? Wait key length maybe 18? EARLY_KEY avrclzwqrtninoasih count 18? a v r c l z w q r t n i n o a s i h = 18. MIDDLE_KEY itnflcrrcltyvgzcgi = 18? i(1)t2 n3 f4 l5 c6 r7 r8 c9 l10 t11 y12 v13 g14 z15 c16 g17 i18. LATE_KEY koxkpjgzrrxwknmpvn = 18? k1 o2 x3 k4 p5 j6 g7 z8 r9 r10 x11 w12 k13 n14 m15 p16 v17 n18. Yes keys length 18.\n\nNeed answer exactly: ANSWER=avrclzwqrtninoasih|itnflcrrcltyvgzcgi|koxkpjgzrrxwknmpvn\n\nThen explain archive record format. Need maybe mention entries have index, name, count, segment. Keys are embedded markers. Need maybe note MIDDLE_KEY line split due to insertion? But final answer should include explanation.\n\nNeed ensure no extra? User asks \"Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\" So final can have first line ANSWER=... then explanation.\n\nNeed maybe mention \"EARLY_KEY, MIDDLE_KEY, LATE_KEY are literal key fields in archive; entries are records with entry N: name=..., count=..., segment=...; keys appear as standalone fields at start/middle/end.\" Also note the MIDDLE_KEY appears interleaved with entry 2287 due to line break? Let's verify if MIDDLE_KEY value is exactly \"itnflcrrcltyvgzcgi\" not including \"qe\". The line \"MIDDLE_KEY=itnflcrrcltyvgzcgi\" then next line \"qe; count=443636; segment=497760\". The \"qe\" likely belongs to entry 2287 name, not key. So key is itnflcrrcltyvgzcgi. Need maybe mention that.\n\nLet's craft final with desired oververbosity 5. Include answer line and explanation. Ensure no markdown? Could use plain text. The answer line exactly.\n\nNeed maybe mention archive record format:\n- Header keys: EARLY_KEY=..., MIDDLE_KEY=..., LATE_KEY=...\n- Entries numbered sequentially from 0 to 4543? Actually last entry 4543? Let's check end: entry 4543: name=oyakpqxzaxqhlsbte then LATE_KEY. Wait last entry 4543? The archive ends at entry 4543? Let's count: It starts entry 0 and goes to entry 4543? The last line before LATE_KEY is \"entry 4543: name=oyakpqxzaxqhlsbte\" then LATE_KEY. Wait there is no count/segment for entry 4543? Let's inspect end:\nentry 4542: name=momnkyuvnuejebyoasse; count=994007; segment=100312\nentry 4543: name=oyakpqxzaxqhlsbte\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\nSo entry 4543 line is incomplete? It has only name, no count/segment. Maybe LATE_KEY inserted before rest? Wait LATE_KEY at end, but entry 4543 line lacks count/segment. Could be because LATE_KEY inserted after name? Actually line \"entry 4543: name=oyakpqxzaxqhlsbte\" then LATE_KEY. Maybe the rest of entry 4543 (count/segment) omitted? Or LATE_KEY is at end and entry 4543 incomplete due to archive truncation? Let's check if there is \"entry 4543: name=oyakpqxzaxqhlsbte; count=...; segment=...\"? The provided text ends:\nentry 4543: name=oyakpqxzaxqhlsbte\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive.\nSo yes entry 4543 incomplete. But not relevant.\n\nNeed maybe explain format: Each entry line has \"entry <index>: name=<20-char string>; count=<integer>; segment=<integer>\". Keys are standalone lines \"KEY=value\". The middle key appears inserted between entry 2287's name and its count/segment, so the entry line is split across lines. The late key appears after entry 4543's name, possibly truncating that record. But maybe don't overcomplicate. The user asks explain archive record format. We can mention keys are metadata markers, entries are records.\n\nNeed ensure answer values exactly. Let's double-check keys:\nEARLY_KEY=avrclzwqrtninoasih\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nLATE_KEY=koxkpjgzrrxwknmpvn\n\nCheck spelling:\nEARLY: avrclzwqrtninoasih. Count: a v r c l z w q r t n i n o a s i h. Yes.\nMIDDLE: itnflcrrcltyvgzcgi. Count: i t n f l c r r c l t y v g z c g i. Yes.\nLATE: koxkpjgzrrxwknmpvn. Count: k o x k p j g z r r x w k n m p v n. Yes.\n\nNeed final. Could include \"ANSWER=avrclzwqrtninoasih|itnflcrrcltyvgzcgi|koxkpjgzrrxwknmpvn\" then explanation.\n\nLet's produce final."
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794889060.391121,
+    "wall_finished_unix": 1794889155.6422439,
+    "response_s": 95.25073655194137,
+    "first_output_delta_s": 38.51679018395953,
+    "first_content_delta_s": 93.5702488119714,
+    "first_reasoning_delta_s": 38.51679018395953,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 95.23539560195059,
+    "output_chunk_count": 423,
+    "completion_tokens": 2048,
+    "completion_tokens_per_response_second": 21.501146071276846,
+    "generation_span_normalized_tps": 36.090450125043,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.8829584060003981,
+    "usage": {
+      "prompt_tokens": 128992,
+      "total_tokens": 131040,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1877
+      }
+    },
+    "finish_reason": "length",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 4.827830188679245,
+        "draft_acceptance_rate": 0.546832884097035,
+        "acceptance_histogram": [
+          68,
+          52,
+          57,
+          30,
+          33,
+          17,
+          19,
+          148
+        ],
+        "num_spec_steps": 424,
+        "num_accepted_draft_tokens": 1623,
+        "num_draft_tokens": 2968,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 2968
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 4.827830188679245,
+      "draft_acceptance_rate": 0.546832884097035,
+      "acceptance_histogram": [
+        68,
+        52,
+        57,
+        30,
+        33,
+        17,
+        19,
+        148
+      ],
+      "num_spec_steps": 424,
+      "num_accepted_draft_tokens": 1623,
+      "num_draft_tokens": 2968,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 2968
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 166,
+    "retokenized_reasoning_tokens": 1877,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
