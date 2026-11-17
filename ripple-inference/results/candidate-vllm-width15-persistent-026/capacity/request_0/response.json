@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer. Need parse archive. User asks: \"Independent archive 92501. Use only this archive.\nEARLY_KEY=avrclzwqrtninoasih\nentry 0: ...\n...\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\n...\nLATE_KEY=koxkpjgzrrxwknmpvn\nEnd of archive. Retrieve the values of EARLY_KEY, MIDDLE_KEY, LATE_KEY. Return them in that order as ANSWER=value|value|value. Then explain the archive record format.\"\n\nNeed provide values in order. Need be careful: There is weird line around entry 2287: \"entry 2287: name=phccfakythajecjdar\" then \"MIDDLE_KEY=itnflcrrcltyvgzcgi\" then \"qe; count=443636; segment=497760\" then entry 2288. It seems MIDDLE_KEY inserted in middle of entry 2287? Actually line:\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\nMaybe archive has key markers inserted, and entry 2287 name got split? Need retrieve keys exactly. EARLY_KEY=avrclzwqrtninoasih. MIDDLE_KEY=itnflcrrcltyvgzcgi. LATE_KEY=koxkpjgzrrxwknmpvn. Return ANSWER=avrclzwqrtninoasih|itnflcrrcltyvgzcgi|koxkpjgzrrxwknmpvn. Then explain archive record format.\n\nNeed maybe mention entries are lines with entry index, name, count, segment. Keys are markers. Need maybe note MIDDLE_KEY appears between entry 2287 and 2288, splitting entry 2287? Let's inspect: entry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288...\nThis suggests the archive text has MIDDLE_KEY inserted after \"entry 2287: name=phccfakythajecjdar\" and before \"qe; count=443636; segment=497760\". Wait entry 2287 name should be \"phccfakythajecjdar\" length? Let's count: phccfakythajecjdar = 18? p h c c f a k y t h a j e c j d a r = 18. Then next line \"qe; count=...\" maybe continuation of name? Actually entry format: \"entry N: name=...; count=...; segment=...\" If MIDDLE_KEY inserted in middle of line, it might split the name: \"entry 2287: name=phccfakythajecjdar\" + \"MIDDLE_KEY=...\" + \"qe; count=443636; segment=497760\". So full entry 2287 name would be \"phccfakythajecjdarqe\"? Wait line after key starts \"qe; count=...\" so if concatenated around key, entry 2287: name=phccfakythajecjdarqe; count=443636; segment=497760. But the key line interrupts. The user likely expects just keys. Need maybe explain format: Each record line begins \"entry <index>: name=<20-char lowercase alphanumeric>; count=<integer>; segment=<integer>\". Keys are standalone markers EARLY_KEY, MIDDLE_KEY, LATE_KEY inserted at positions. The archive is independent, use only it. Need answer.\n\nNeed ensure no hidden trick: \"Independent archive 92501. Use only this archive.\" Maybe there are keys embedded. Need retrieve values. They are given. Return in order as ANSWER=value|value|value. Then explain archive record format.\n\nNeed maybe mention MIDDLE_KEY line is inserted between entry 2287 and 2288, causing entry 2287 to be split? Let's verify entry 2287 line: \"entry 2287: name=phccfakythajecjdar\" then MIDDLE_KEY then \"qe; count=443636; segment=497760\". If we remove key line, entry 2287 becomes \"entry 2287: name=phccfakythajecjdarqe; count=443636; segment=497760\". But the archive as presented has key line inserted. The question asks retrieve values of keys. So answer.\n\nNeed maybe explain record format: \"entry <n>: name=<string>; count=<integer>; segment=<integer>\" with n sequential from 0 to 435? Actually entries 0-435? Last entry 435? Wait archive ends at entry 435? Let's check: It lists entry 0 through entry 435? Actually after entry 435? The text ends at entry 435? Let's scroll: Last line \"entry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\" then LATE_KEY. Wait I see entry 435 at end? Let's check: The archive includes entries 0 to 435? Actually I saw entry 435 near end: \"entry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\" then LATE_KEY. Wait earlier I saw entry 435? Let's search mentally: At end:\nentry 434: name=tsbiqbuysrjotfatmjmt; count=887477; segment=878388\nentry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\nLATE_KEY=...\nEnd of archive.\nYes entries 0-435 inclusive = 436 entries. But there are many entries up to 435. Wait I thought 435? Actually the text includes entry 435 at end. Let's verify: The last entry before LATE_KEY is entry 435. Yes.\n\nBut wait the archive text includes entries 0 through 435? It seems yes. But there are entries 0-435, 436 entries. However I noticed entry 2287? Wait if entries only 0-435, how can entry 2287 appear? Ah! I misread: The archive text includes entries 0 through 435? Wait the text I see has entry 2287? Let's re-examine: The user message includes entries 0 to 435? Actually I see \"entry 2287: name=phccfakythajecjdar\" in the middle? Wait the text after entry 2286? Let's scroll up: The user message includes entries 0 through 435? Wait I see entry 2287? Let's check the provided text: It starts entry 0, entry 1, ... entry 2287? Wait I see \"entry 2287: name=phccfakythajecjdar\" in the middle of the message? Actually the message is huge. Let's look at the sequence: It goes entry 0, 1, 2, ... up to entry 2287? Wait I see \"entry 2287\" in the text? Let's search in the prompt: After entry 2286? The prompt includes:\nentry 2286: name=mtqrmjyowzdvijvevkhl; count=50703; segment=557621\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288: name=igurseszxdavvcnpdtoq; count=398780; segment=454968\n...\nentry 435: name=cttxemmkagvhiaxnprpg; count=149769; segment=518594\nLATE_KEY=...\nWait, that means entries go up to 435? But entry 2287 is greater than 435. There is inconsistency. Let's re-read the prompt carefully. It starts entry 0, entry 1, ... entry 2287? Actually I see entry 2287 in the middle of the text? Let's scroll up in the prompt: The user message includes entries 0 through 435? Wait I see \"entry 2287\" in the text? Let's check the provided text: It has entries 0 to 435? No, I see \"entry 2287\" in the middle? Let's look at the text around MIDDLE_KEY:\n\"entry 2286: name=mtqrmjyowzdvijvevkhl; count=50703; segment=557621\nentry 2287: name=phccfakythajecjdar\nMIDDLE_KEY=itnflcrrcltyvgzcgi\nqe; count=443636; segment=497760\nentry 2288: name=igurseszxdavvcnpdtoq; count=398780; segment=454968\"\nWait, if entries go up to 435, how can entry 2287 exist? Actually the prompt might have entries 0 through 435? Let's count: The text I see after entry 2287 continues to entry 435? That would mean entries 2288 to 435? That's impossible because 2288 > 435. Wait, maybe the entries are not sequential? Let's check the end: \"entry 435"
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794895138.4972203,
+    "wall_finished_unix": 1794895245.641249,
+    "response_s": 107.14396466896869,
+    "first_output_delta_s": 87.19385851093102,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 87.19385851093102,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 107.13064560201019,
+    "output_chunk_count": 368,
+    "completion_tokens": 2048,
+    "completion_tokens_per_response_second": 19.114469082112908,
+    "generation_span_normalized_tps": 102.67451774694139,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.11288643395528197,
+    "usage": {
+      "prompt_tokens": 128992,
+      "total_tokens": 131040,
+      "completion_tokens": 2048,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2045
+      }
+    },
+    "finish_reason": "length",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 5.562162162162162,
+        "draft_acceptance_rate": 0.30414414414414415,
+        "acceptance_histogram": [
+          75,
+          54,
+          41,
+          40,
+          30,
+          19,
+          15,
+          13,
+          13,
+          8,
+          7,
+          4,
+          2,
+          5,
+          3,
+          41
+        ],
+        "num_spec_steps": 370,
+        "num_accepted_draft_tokens": 1688,
+        "num_draft_tokens": 5550,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 5550
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 5.562162162162162,
+      "draft_acceptance_rate": 0.30414414414414415,
+      "acceptance_histogram": [
+        75,
+        54,
+        41,
+        40,
+        30,
+        19,
+        15,
+        13,
+        13,
+        8,
+        7,
+        4,
+        2,
+        5,
+        3,
+        41
+      ],
+      "num_spec_steps": 370,
+      "num_accepted_draft_tokens": 1688,
+      "num_draft_tokens": 5550,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 5550
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 2045,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}

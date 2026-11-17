@@ -1,0 +1,105 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "We need answer only Python source defining invoice; no imports, attributes, decorators, top-level executable code. Need implement invoice(lines, region, member) from repository export. Need infer region object? The prompt: \"Implement invoice(lines, region, member) from this repository export. Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code. Loops including while, indexing, comprehensions and safe builtins are allowed. Do not mutate inputs. lines is a list of [sku,quantity] with nonnegative integer quantities; duplicates combine naturally. Inputs use only SKU00 through SKU11 and regions north,south,west. Other catalog files belong to the wider repository. Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below. subtotal=sum(price*quantity), weight=sum(weight*quantity). Members receive discount=floor(subtotal*member_percent/100), others0. shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight. Return exactly a dict with subtotal,discount,shipping,total where total=subtotal-discount+shipping, all integers.\"\n\nNeed produce Python source defining invoice. Need know how region passed? It says regions north,south,west. \"region.free\", \"region.base\", \"region.unit\" in description. So region likely object/dict? They say \"region.free\" maybe attribute? But no attributes? Wait \"no imports, attributes, decorators\" means in our code cannot use attributes? Hmm \"no imports, attributes, decorators, or top-level executable code.\" This is a constraint for generated code? It says \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" That likely means don't use import statements, don't define classes/attributes? But region.free is attribute access? They mention region.free in spec. Maybe region is a dict? Need parse.\n\nWe need implement invoice(lines, region, member). Inputs use only SKU00 through SKU11 and regions north,south,west. Prices, weights, shipping base/unit/free threshold and member_percent are defined in their files below. We need embed data for SKU00-SKU11 and shipping regions and member_percent. Since no imports, we can define constants inside function or as literals. Need not mutate inputs. Return dict.\n\nNeed decide region representation. The function signature invoice(lines, region, member). region could be string \"north\"/\"south\"/\"west\" or dict/object with base/unit/free. The spec says \"region.free\", \"region.base\", \"region.unit\" maybe region is an object with attributes. But \"no attributes\" constraint? Wait \"no imports, attributes, decorators\" might mean no class attributes? Actually \"attributes\" could mean no attribute access? But spec uses region.free. Hmm.\n\nLet's read carefully: \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" This is typical instruction for code generation tasks: don't include imports, don't use decorators, don't define classes with attributes? Or \"attributes\" might mean no global variables? Actually \"attributes\" in Python could mean object attributes. But they explicitly say region.free in problem statement. Maybe they mean no class attributes? Or no attribute definitions? The phrase \"no imports, attributes, decorators\" likely from benchmark where they want a function only, no imports, no class attributes, no decorators. But using region.free might be allowed if region is passed as object? However if we cannot use attributes, we might need to handle region as dict or string. Let's infer from typical tasks.\n\nThis looks like a code generation benchmark where repository export contains JSON files. The function invoice(lines, region, member) likely expects region as a string? The description: \"regions north,south,west\" and \"region.free\" maybe they mean region is an object with attributes? But in Python, if region is a string, you can't do region.free. They might pass region as a dict? The problem says \"shipping base/unit/free threshold and member_percent are defined in their files below.\" The files are shipping/north.json etc. The function might receive region as a string, and we need to look up shipping data from embedded constants. Or region might be a dict with keys base, unit, free. The phrase \"region.free\" suggests attribute access, but could be pseudo-code.\n\nLet's examine the export: shipping/north.json has {\"region\":\"north\",\"base\":12,\"unit\":3,\"free\":3516}. So region could be a dict like {\"region\":\"north\",\"base\":12,\"unit\":3,\"free\":3516}. Or it could be an object with attributes. The function signature invoice(lines, region, member). If region is a dict, we'd use region[\"free\"]. If region is an object, region.free. The instruction \"no attributes\" might forbid using region.free? But then how to access? Maybe region is passed as a string, and we embed shipping data. The problem says \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" That suggests region is a string like \"north\". Then we need to map region string to base/unit/free. The phrase \"region.free\" in the description might be a conceptual notation, not literal Python attribute access. They say \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" This is pseudo-code. In actual implementation, if region is a string, we'd use a dict mapping.\n\nLet's look at similar tasks from this benchmark. It might be from \"RepoBench\" or \"CodeRepair\"? The instruction \"Independent repository/export 1062814917083. Implement invoice(lines, region, member) from this repository export.\" This is likely a task where you need to write a function based on repository files. The function signature is given. The inputs: lines is a list of [sku,quantity]. region is probably a string (north/south/west). member is boolean? \"Members receive discount... others 0.\" So member is likely boolean. The function should return dict.\n\nWe need embed the catalog data for SKU00-SKU11. The export includes many AUX files, but inputs use only SKU00 through SKU11. So we only need those 12 SKUs. Let's extract their prices and weights:\n\nSKU00: price 617, weight 3\nSKU01: price 645, weight 4\nSKU02: price 398, weight 2\nSKU03: price 408, weight 6\nSKU04: price 410, weight 6\nSKU05: price 538, weight 2\nSKU06: price 544, weight 3\nSKU07: price 872, weight 6\nSKU08: price 702, weight 1\nSKU09: price 682, weight 7\nSKU10: price 475, weight 5\nSKU11: price 895, weight 2\n\nShipping:\nnorth: base 12, unit 3, free 3516\nsouth: base 77, unit 6, free 2191\nwest: base 66, unit 5, free 2517\n\nmember_percent: 7\n\nWe need implement invoice(lines, region, member). lines is list of [sku, quantity]. Duplicates combine naturally. So we can iterate over lines, sum price*quantity and weight*quantity. We need to map SKU to price and weight. Since only SKU00-SKU11, we can use a dict literal inside function or global? \"no top-level executable code\" means we can define function and maybe constants inside function. We can define a dict inside invoice. That's fine.\n\nWe need handle region. If region is a string, we can map to shipping parameters. If region is a dict, we can use region[\"base\"] etc. Which is more likely? The problem says \"regions north,south,west\". It doesn't say region is a string, but \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" That implies region is one of those strings. Also the function signature invoice(lines, region, member) - region is likely a string. The description uses \"region.free\" as if region is an object, but that might be just notation. In many such tasks, region is passed as a string, and you need to look up the shipping data from the repository. Since we are embedding the data, we can map string to dict.\n\nLet's check the export: shipping/north.json has \"region\":\"north\". So the region name is \"north\". The function might receive region as a string \"north\". Then we need to use the shipping data for that region. So we can define a dict mapping region names to (base, unit, free). Or we can define a dict of dicts.\n\nWhat about member? It's likely a boolean. \"Members receive discount... others 0.\" So if member is True, apply discount. Could be a string? Probably boolean.\n\nWe need return exactly a dict with keys subtotal, discount, shipping, total. All integers.\n\nLet's write the function.\n\nWe need to be careful: \"no imports, attributes, decorators, or top-level executable code.\" So we cannot use import math for floor. We can use integer division // for floor since all values are integers. discount = subtotal * member_percent // 100. That's floor for positive numbers. Since subtotal is nonnegative, it's fine.\n\nWe need to not mutate inputs. We just read lines.\n\nImplementation plan:\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (617, 3),\n        \"SKU01\": (645, 4),\n        \"SKU02\": (398, 2),\n        \"SKU03\": (408, 6),\n        \"SKU04\": (410, 6),\n        \"SKU05\": (538, 2),\n        \"SKU06\": (544, 3),\n        \"SKU07\": (872, 6),\n        \"SKU08\": (702, 1),\n        \"SKU09\": (682, 7),\n        \"SKU10\": (475, 5),\n        \"SKU11\": (895, 2),\n    }\n    shipping = {\n        \"north\": (12, 3, 3516),\n        \"south\": (77, 6, 2191),\n        \"west\": (66, 5, 2517),\n    }\n    member_percent = 7\n\n    subtotal = 0\n    weight = 0\n    for sku, qty in lines:\n        price, w = catalog[sku]\n        subtotal += price * qty\n        weight += w * qty\n\n    if member:\n        discount = subtotal * member_percent // 100\n    else:\n        discount = 0\n\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        shipping_cost = 0\n    else:\n        shipping_cost = base + unit * weight\n\n    total = subtotal - discount + shipping_cost\n    return {\n        \"subtotal\": subtotal,\n        \"discount\": discount,\n        \"shipping\": shipping_cost,\n        \"total\": total\n    }\n\nBut wait: the problem says \"shipping is0 if weight is0 or subtotal-discount >= region.free, else region.base + region.unit*weight.\" So if weight is 0, shipping is 0 regardless of subtotal. That's what we did.\n\nCheck if region might be a dict. If region is a dict, we could do region[\"base\"] etc. But the problem says \"regions north,south,west\". It might be that region is passed as a string. Let's see if there's any clue: \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" That phrasing suggests region is one of those strings. Also the function signature invoice(lines, region, member) - region is likely a string. If it were a dict, they would say \"region is a dict with base, unit, free\". So I'll assume region is a string.\n\nWhat about member? Could be a boolean or a string? \"Members receive discount... others 0.\" So member is likely a boolean. We can just use if member:.\n\nWe need to ensure no top-level executable code. So just define the function. No imports. No decorators. No attributes. We use dict literals inside function. That's fine.\n\nBut wait: \"no attributes\" might mean we cannot use attribute access like region.free. We are not using attribute access. We use dict indexing. That's fine.\n\nLet's double-check the data. The export has many AUX files, but we only need SKU00-SKU11. The prices and weights are as extracted. Let's verify each:\n\nSKU00: {\"sku\":\"SKU00\",\"price\":617,\"weight\":3} -> (617,3)\nSKU01: {\"sku\":\"SKU01\",\"price\":645,\"weight\":4} -> (645,4)\nSKU02: {\"sku\":\"SKU02\",\"price\":398,\"weight\":2} -> (398,2)\nSKU03: {\"sku\":\"SKU03\",\"price\":408,\"weight\":6} -> (408,6)\nSKU04: {\"sku\":\"SKU04\",\"price\":410,\"weight\":6} -> (410,6)\nSKU05: {\"sku\":\"SKU05\",\"price\":538,\"weight\":2} -> (538,2)\nSKU06: {\"sku\":\"SKU06\",\"price\":544,\"weight\":3} -> (544,3)\nSKU07: {\"sku\":\"SKU07\",\"price\":872,\"weight\":6} -> (872,6)\nSKU08: {\"sku\":\"SKU08\",\"price\":702,\"weight\":1} -> (702,1)\nSKU09: {\"sku\":\"SKU09\",\"price\":682,\"weight\":7} -> (682,7)\nSKU10: {\"sku\":\"SKU10\",\"price\":475,\"weight\":5} -> (475,5)\nSKU11: {\"sku\":\"SKU11\",\"price\":895,\"weight\":2} -> (895,2)\n\nShipping:\nnorth: base 12, unit 3, free 3516\nsouth: base 77, unit 6, free 2191\nwest: base 66, unit 5, free 2517\n\nmember_percent: 7\n\nAll good.\n\nNow, consider if lines can have duplicates. Our loop sums them naturally.\n\nWhat if lines is empty? subtotal=0, weight=0. discount=0. shipping: weight==0 -> 0. total=0. Return dict with zeros. That's correct.\n\nWhat if member is not boolean but something else? The problem says \"Members receive discount... others 0.\" So member is likely a boolean. We can just use if member:.\n\nWhat if region is not a string but a dict? If the test harness passes region as a dict, our code would fail because shipping[region] would try to use dict as key. But the problem statement says \"regions north,south,west\". It doesn't specify the type. In many such tasks, region is passed as a string. Let's look at the export: shipping/north.json has \"region\":\"north\". So the region name is \"north\". The function might receive region as a string. I'll stick with string.\n\nAlternatively, we could make the function robust to both string and dict. But the instruction says \"no attributes\", so if region is a dict, we can use region[\"base\"] etc. But if region is a string, we need to map. We could do:\n\nif isinstance(region, str):\n    base, unit, free = shipping[region]\nelse:\n    base = region[\"base\"]\n    unit = region[\"unit\"]\n    free = region[\"free\"]\n\nBut that uses isinstance, which is a builtin, allowed? \"safe builtins are allowed\". But it might be overcomplicating. The problem likely expects region as a string. Let's check the wording: \"Inputs use only SKU00 through SKU11 and regions north,south,west.\" This strongly implies region is one of the strings \"north\", \"south\", \"west\". So I'll use string.\n\nAlso, \"member\" might be a boolean. We can just use if member:.\n\nNow, the output must be exactly a dict with keys subtotal, discount, shipping, total. All integers. Our code returns that.\n\nWe need to return only Python source defining invoice. So the final answer should be just the function definition, no extra text. The instruction: \"Return only Python source defining invoice; no imports, attributes, decorators, or top-level executable code.\" So I will output the function definition.\n\nLet's write it cleanly.\n\ndef invoice(lines, region, member):\n    catalog = {\n        \"SKU00\": (617, 3),\n        \"SKU01\": (645, 4),\n        \"SKU02\": (398, 2),\n        \"SKU03\": (408, 6),\n        \"SKU04\": (410, 6),\n        \"SKU05\": (538, 2),\n        \"SKU06\": (544, 3),\n        \"SKU07\": (872, 6),\n        \"SKU08\": (702, 1),\n        \"SKU09\": (682, 7),\n        \"SKU10\": (475, 5),\n        \"SKU11\": (895, 2),\n    }\n    shipping = {\n        \"north\": (12, 3, 3516),\n        \"south\": (77, 6, 2191),\n        \"west\": (66, 5, 2517),\n    }\n    member_percent = 7\n\n    subtotal = 0\n    weight = 0\n    for sku, qty in lines:\n        price, w = catalog[sku]\n        subtotal += price * qty\n        weight += w * qty\n\n    if member:\n        discount = subtotal * member_percent // 100\n    else:\n        discount = 0\n\n    base, unit, free = shipping[region]\n    if weight == 0 or subtotal - discount >= free:\n        shipping_cost = 0\n    else:\n        shipping_cost = base + unit * weight\n\n    total = subtotal - discount + shipping_cost\n    return {\n        \"subtotal\": subtotal,\n        \"discount\": discount,\n        \"shipping\": shipping_cost,\n        \"total\": total\n    }\n\nCheck if any variable name conflicts with builtins? No.\n\nIs there any issue with \"no attributes\"? We are not using attributes. We use dict indexing. That's fine.\n\nWhat about \"no top-level executable code\"? We only define the function. That's fine.\n\nI think this is correct.\n\nLet's consider if the region might be passed as a dict. If the test harness passes region as a dict like {\"region\":\"north\",\"base\":12,\"unit\":3,\"free\":3516}, then our code would fail. But the problem says \"regions north,south,west\". It doesn't say \"region is a dict\". In many similar tasks, the region is passed as a string. For example, in the export, the shipping files are named north.json, south.json, west.json. The function signature invoice(lines, region, member) likely takes region as a string. I'll assume that.\n\nIf I wanted to be safe, I could handle both. But the instruction says \"no attributes\", so if region is a dict, we can use region[\"base\"] etc. But if region is a string, we need to map. We could do:\n\nif isinstance(region, str):\n    base, unit, free = shipping[region]\nelse:\n    base = region"
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794895984.054358,
+    "wall_finished_unix": 1794896011.1657956,
+    "response_s": 27.111321188975126,
+    "first_output_delta_s": 0.868173860013485,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 0.868173860013485,
+    "first_tool_delta_s": null,
+    "tool_call_ready_s": null,
+    "last_output_delta_s": 27.11010161100421,
+    "output_chunk_count": 633,
+    "completion_tokens": 4096,
+    "completion_tokens_per_response_second": 151.08079652221622,
+    "generation_span_normalized_tps": 156.04798697936354,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.05603790900204331,
+    "usage": {
+      "prompt_tokens": 4077,
+      "total_tokens": 8173,
+      "completion_tokens": 4096,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4093
+      }
+    },
+    "finish_reason": "length",
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 6.472353870458136,
+        "draft_acceptance_rate": 0.3648235913638757,
+        "acceptance_histogram": [
+          85,
+          92,
+          73,
+          56,
+          55,
+          44,
+          26,
+          21,
+          20,
+          19,
+          14,
+          8,
+          10,
+          4,
+          6,
+          100
+        ],
+        "num_spec_steps": 633,
+        "num_accepted_draft_tokens": 3464,
+        "num_draft_tokens": 9495,
+        "num_spec_tokens": 15,
+        "num_verified_draft_tokens": 9495
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 6.472353870458136,
+      "draft_acceptance_rate": 0.3648235913638757,
+      "acceptance_histogram": [
+        85,
+        92,
+        73,
+        56,
+        55,
+        44,
+        26,
+        21,
+        20,
+        19,
+        14,
+        8,
+        10,
+        4,
+        6,
+        100
+      ],
+      "num_spec_steps": 633,
+      "num_accepted_draft_tokens": 3464,
+      "num_draft_tokens": 9495,
+      "num_spec_tokens": 15,
+      "num_verified_draft_tokens": 9495
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 4093,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage."
+  }
+}
