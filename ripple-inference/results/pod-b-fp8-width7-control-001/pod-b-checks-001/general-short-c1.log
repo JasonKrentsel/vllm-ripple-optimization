@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py", line 346, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py", line 339, in main
+    report, out = execute(args)
+                  ^^^^^^^^^^^^^
+  File "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py", line 198, in execute
+    verify_package(root, plan)
+  File "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py", line 184, in verify_package
+    if sha(plan / relative) != expected:
+       ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ripple-opt/cache-control-v002/run_cold_stage.py", line 43, in sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/ripple-opt/matrix-plan-003/README.md'
