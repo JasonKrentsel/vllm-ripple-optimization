@@ -22,6 +22,7 @@ def collect_runtime_dependencies(root):
          'root_source_sha256', 'package_sha256'),
         ('context-sweep-v001/context-matrix-v001/source-lock.json',
          'files', None),
+        ('final-validation-v001/source-lock.json', 'files', None),
     )
     for name, root_field, package_field in manifests:
         manifest_path = root / name
@@ -84,6 +85,7 @@ for directory,patterns in [('bench',['*.py']),('bench-v2',['*.py']),('bench-v3-r
                            ('bench-v3-r3-while',['*.py','*.json','README.md','.gitattributes']),
                            ('context-sweep-v001',['**/*.py','**/*.json','**/*.md','**/.gitattributes']),
                            ('prepared/context-matrix-v001',['**/*.json']),
+                           ('final-validation-v001',['*.py','*.json','*.md']),
                            ('speed-bench',['*.py']),('reasoning-cases',['*.py','*.json']),
                            ('reasoning-cases-v2',['*.py','*.json']),('profile-tools',['*.py','*.json']),
                            ('long-quality',['*.py']),('long-quality-v2',['*.py']),('feature-probes',['*.py']),
