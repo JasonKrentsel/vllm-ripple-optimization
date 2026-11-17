@@ -2,6 +2,8 @@
 
 This package is a read-only analysis of saved experiments. It never calls an inference endpoint, executes generated code/tools, changes a server, or edits the canonical repository.
 
+The completed comparison is in `AGENTIC-015-016.md/.json`, backed by `paired-agentic015-016-reviewed/report.json`. Coding improves 6.56% at C1 and 10.75% aggregate at C2; reasoning improves 5.12% at C1 and 2.06% aggregate at C2. These category comparisons require the separately recorded effective server/model/template/default equivalence. All four full suites remain 10/12 and unqualified for an overall ranking. The unchanged C1 trajectories match after ignoring only runtime tool-call IDs; C2 trajectories differ. The fixed-pair matrix below has mixed C2 results, so this is not a universal FP8-draft winner claim.
+
 ## Clean 015 agentic baseline
 
 Both suites finish **10/12**. Coding and reasoning pass 4/4 each; general passes 2/4. Neither complete suite qualifies for an overall speed ranking.
@@ -37,9 +39,9 @@ Whole-request draft counts remain separate from reasoning timing:
 
 Counts are present for all 24 requests per suite. They do not establish phase-specific acceptance or speculation speedup.
 
-## Reader and future 016 comparison
+## Reader and completed 016 comparison
 
-`read_agentic.py` reuses pinned `bench-v3-r2/compare_runs.py`, strict stream analysis and category aggregation. It retains missing archives as `not_yet_archived`, malformed evidence as unavailable, and all failed tasks. The latest baseline-only result is `baseline015-final/report.json` and `.md`; earlier intermediate analyses remain preserved. The reader supports the same saved 016 paths once the primary copies them locally:
+`read_agentic.py` reuses pinned `bench-v3-r2/compare_runs.py`, strict stream analysis and category aggregation. It retains missing archives as `not_yet_archived`, malformed evidence as unavailable, and all failed tasks. The completed result is `paired-agentic015-016-reviewed/report.json` and `.md`; baseline-only and earlier intermediate analyses remain preserved. The exact command used these paths with a fresh output directory:
 
 ```powershell
 python outputs/benchmark/agentic015016-analysis-v001/read_agentic.py --baseline outputs/vllm-ripple/ripple-inference/results/baseline-vllm-matrix-015 --candidate outputs/vllm-ripple/ripple-inference/results/candidate-vllm-draft-fp8-matrix-016 --harness-dir outputs/vllm-ripple/ripple-inference/bench-v3-r2 --tasks-file outputs/benchmark/matrix-plan-003/agentic-tasks-headroom.json --cache-helper outputs/benchmark/cache-control-v002/run_cold_stage.py --output NEW_ANALYSIS_DIRECTORY
@@ -49,7 +51,7 @@ Use a fresh output directory. The original task/helper paths deliberately preser
 
 Across deployments, the unchanged comparator requires shared initial prompts/tool schemas/sampling/task/measurement identities. Each run's full generated tool-feedback chain is checked internally; later trajectories may legitimately differ. Exact request transcript and tool-input/result sequence equality is reported separately, together with completion lengths. Category ratios require both category quality/accounting/memory controls. General/full-suite ratios stay unavailable when those gates fail. The agentic manifests do not bind a server-input manifest, so **server/model/template/default equivalence is an explicit external prerequisite** rather than a fabricated hash proof. Source/input compatibility by itself does not validate a running engine.
 
-Seven focused CPU tests cover tool-call/result binding, initial file state and write effects, missing versus invalid data, quality/control ratio suppression, nonfinite diagnostics, and strict no-interpolation overlap windows. The two real 015 suites additionally pass the full offline raw-stream and tool-history audit. No benchmark code was modified.
+Eight focused CPU tests cover tool-call/result binding, initial file state and write effects, missing versus invalid data, cache-helper runtime errors, quality/control ratio suppression, nonfinite diagnostics, and strict no-interpolation overlap windows. All four real 015/016 suites additionally pass the full offline audit of 96 raw streams and tool histories. `summarize_agentic.py` formats the completed report and compares request/assistant-message hashes with only runtime tool-call IDs removed. Quality uses saved frozen-harness validators; the reader does not independently execute generated code/oracles or reconstruct response text from SSE. No benchmark code was modified.
 
 ## Full matrix and overlap addenda
 

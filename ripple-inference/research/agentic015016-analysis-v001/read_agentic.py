@@ -223,7 +223,7 @@ def inventory(root, concurrency, tasks_file, modules, helper):
             fields = ("num_spec_steps", "num_draft_tokens", "num_verified_draft_tokens", "num_accepted_draft_tokens")
             result["whole_request_speculation"][category] = {field: sum(row[field] for row in counts) if counts and all(type(row.get(field)) is int for row in counts) else None for field in fields}
             result["whole_request_speculation"][category].update(turns=len(metrics), turns_with_counters=sum(bool(row) for row in counts), scope="Whole request, never a phase")
-    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError) as error:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError, RuntimeError) as error:
         result.update(status="incomplete_or_invalid", controls_pass=False)
         result["issues"].append(type(error).__name__ + ": " + str(error))
     return result

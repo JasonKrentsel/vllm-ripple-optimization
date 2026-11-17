@@ -140,7 +140,7 @@ def main():
             data = row[side]; phase = data["phases"][row["primary_phase"]]
             rates = "/".join(f"{item['tokens_per_second']:.2f}" if item["available"] else "unavailable" for item in phase["lane_inside_shared_window"])
             lines.append(f"|{row['stage']} / {row['primary_phase']}|{side}|{'/'.join(map(str,data['completion_tokens']))}|{phase['both_span_seconds']:.3f}/{phase['union_span_seconds']:.3f}|{100*phase['both_fraction_of_union']:.1f}%|{phase['one_span_lead_seconds']:.3f}/{phase['one_span_tail_seconds']:.3f}|{rates}|")
-    lines += ["", result["limitations"], "", "Both all-output and reasoning-only phase views are retained in JSON, including the exact observed token deltas, measured interval coverage and hashes. Rates inside a shared interval can cover slightly different endpoint observations for each lane; no artificial synchronization or interpolation was added. Whole-output length and generation path can differ between015 and016 despite identical inputs."]
+    lines += ["", result["limitations"], "", "Both all-output and reasoning-only phase views are retained in JSON, including the exact observed token deltas, measured interval coverage and hashes. Rates inside a shared interval can cover slightly different endpoint observations for each lane; no artificial synchronization or interpolation was added. Whole-output length and generation path can differ between 015 and 016 despite identical inputs."]
     (HERE / "C2-OVERLAP-015-016.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"c2_pairs": len(rows), "raw_streams_validated": len(rows)*4}))
 
