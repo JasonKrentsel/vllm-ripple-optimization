@@ -4,9 +4,19 @@ Private working derivative of vLLM at **`2deea9af98f5d26334fa98cde44df2db4a09ba7
 
 **Status: optimization resumed by the owner at 2026-11-17 03:04 UTC.** This repository preserves progress, including failures and unfinished experiments. It does not claim the optimization goal is complete.
 
-**Best measured general-output candidate: FP8 draft, width15, graph sizes `[1,2,8,16,32]`.** On pod B, the [pinned width15 configuration](ripple-inference/configs/pod-b-fp8-width15-candidate-002.json) produced **268.18 tokens/sec at C1 and 465.66 aggregate at C2**, versus 176.04 and 306.00 for the same-pod width7 control, about 52% higher. The saved general responses, four feature probes, strict concurrent 128K capacity test and memory guard passed. Whole-run sampled peak was 68,357,521,408 bytes. See the [independent comparison](ripple-inference/research/pod-b-width15-partial-analysis-v001/README.md) and [complete run evidence](ripple-inference/results/pod-b-fp8-width15-candidate-002/).
+**Best measured short-output candidate: FP8 draft weights, width15, graph sizes `[1,2,8,16,32]`, native draft attention with BF16 KV.** Target KV remains FP8. The [pinned configuration](ripple-inference/configs/pod-b-fp8-width15-candidate-002.json) passes four feature probes and strict concurrent 128K capacity, with a whole-run sampled peak of **68,357,521,408 bytes**. The comparison below uses the repeated width7 control on the same pod; all actual request payloads match.
 
-This is a workload-specific candidate, not a universal replacement for reference 016. Output trajectories differ; the change includes graph32 coverage. Real-agentic results were 10/12 at C1 and9/12 at C2: two general tasks failed, and one C2 reasoning task exhausted its 8192-token cap without a final answer. The frozen code evaluator also rejected a permitted `while` loop; versioned semantic revalidation is being recorded separately. Matched long-context controls, final held-out validation and an unattended service configuration remain pending.
+| Qualified workload | Width7 output TPS | Width15 output TPS | Change |
+|---|---:|---:|---:|
+| General C1 | 176.27 | 268.18 | +52.1% |
+| General C2 aggregate | 305.24 | 465.66 | +52.6% |
+| Reasoning C1, reasoning block only | 96.19 | 103.01 | +7.1% |
+| Coding C1 | 118.37 | 132.39 | +11.8% |
+| Coding C2 aggregate, corrected evaluator | 212.00 | 247.22 | +16.6% |
+
+See the [complete independent comparison](ripple-inference/research/pod-b-width15-complete-analysis-v001/README.md), [same-pod A replication](ripple-inference/research/023-width15-poda-analysis-v001/README.md), and [raw candidate evidence](ripple-inference/results/pod-b-fp8-width15-candidate-002/). The permitted `while` correction revalidates both configurations equally and preserves original failed gates. General and coding figures include reasoning and final output; only the reasoning row isolates that block.
+
+This is a scoped candidate, not a universal replacement for reference016. Generated trajectories differ. Long aggregate gains are small or driven by changed output overlap, and individual long reasoning rates do not consistently improve. Real-agentic suites remain 10/12 at C1 and 9/12 at C2: two general tasks fail, and one C2 reasoning task exhausts its8192-token cap. A separate pod A coding C1 run also caps. Final held-out validation and an unattended final service remain pending. Wider drafting and graph coverage are a combined deployment change, not an isolated kernel speedup.
 
 ## Goal and hardware
 
