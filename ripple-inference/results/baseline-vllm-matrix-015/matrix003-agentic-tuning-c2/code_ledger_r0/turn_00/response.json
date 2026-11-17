@@ -1,0 +1,143 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Let me start by reading the file.",
+    "tool_calls": [
+      {
+        "id": "chatcmpl-tool-9b471a6e4c5d4af4",
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "arguments": "{\"path\": \"code_ledger.py\"}"
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "engine": "vllm",
+    "wall_started_unix": 1794884940.9708698,
+    "wall_finished_unix": 1794884941.42714,
+    "response_s": 0.45624107704497874,
+    "first_output_delta_s": 0.23649865202605724,
+    "first_content_delta_s": null,
+    "first_reasoning_delta_s": 0.23649865202605724,
+    "first_tool_delta_s": 0.3242382670287043,
+    "tool_call_ready_s": 0.45624107704497874,
+    "last_output_delta_s": 0.41023102204781026,
+    "output_chunk_count": 4,
+    "completion_tokens": 42,
+    "completion_tokens_per_response_second": 92.05659488625881,
+    "generation_span_normalized_tps": 235.99516886154487,
+    "generation_span_metric_note": "Uses (server completion_tokens-1)/(last-first output delta). Burst SSE makes this an estimate, not per-token device timing.",
+    "max_output_chunk_gap_s": 0.08773961500264704,
+    "usage": {
+      "prompt_tokens": 531,
+      "total_tokens": 573,
+      "completion_tokens": 42,
+      "completion_tokens_details": {
+        "reasoning_tokens": 8
+      }
+    },
+    "usage_raw": {
+      "prompt_tokens": 531,
+      "total_tokens": 573,
+      "completion_tokens": 42,
+      "completion_tokens_details": {
+        "reasoning_tokens": 8
+      }
+    },
+    "finish_reason": "tool_calls",
+    "usage_validation_errors": [],
+    "final_completion_usage_valid": true,
+    "server_metrics": {
+      "speculative_decoding": {
+        "mean_acceptance_length": 5.857142857142857,
+        "draft_acceptance_rate": 0.6938775510204082,
+        "acceptance_histogram": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          4
+        ],
+        "num_spec_steps": 7,
+        "num_accepted_draft_tokens": 34,
+        "num_draft_tokens": 49,
+        "num_spec_tokens": 7,
+        "num_verified_draft_tokens": 49
+      }
+    },
+    "speculative_decoding": {
+      "mean_acceptance_length": 5.857142857142857,
+      "draft_acceptance_rate": 0.6938775510204082,
+      "acceptance_histogram": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      "num_spec_steps": 7,
+      "num_accepted_draft_tokens": 34,
+      "num_draft_tokens": 49,
+      "num_spec_tokens": 7,
+      "num_verified_draft_tokens": 49
+    },
+    "speculative_decoding_normalization": {
+      "engine": "vllm",
+      "status": "validated",
+      "source": "metrics.speculative_decoding",
+      "proposal_denominator_kind": "server_reported_proposals",
+      "accepted_semantics": "vLLM server-reported accepted draft count; retain server-revision semantics",
+      "missing_fields": []
+    },
+    "speculation_active": true,
+    "sglext_raw": [],
+    "saw_done": true,
+    "error": null,
+    "retokenized_content_tokens": 0,
+    "retokenized_reasoning_tokens": 8,
+    "retokenization_note": "Separate text re-encoding excludes hidden delimiters and tool serialization; not necessarily additive to server usage.",
+    "cumulative_output_speed": {
+      "counter_errors": [],
+      "positive_counter_points": 5,
+      "post_first_burst": {
+        "available": true,
+        "observed_tokens": 31,
+        "duration_s": 0.21931835205759853,
+        "tokens_per_second": 141.3470405425015,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": false,
+        "start_s": 0.23649865202605724,
+        "end_s": 0.4558170040836558,
+        "first_count": 11,
+        "last_count": 42
+      },
+      "reasoning_inner": {
+        "available": false,
+        "observed_tokens": 0,
+        "duration_s": null,
+        "tokens_per_second": null,
+        "fixed_target_tokens": 512,
+        "fixed_window_complete": false
+      },
+      "reasoning_only_counter_points": 1,
+      "reasoning_boundary_points_excluded": 1,
+      "reasoning_observed_duration_s": null,
+      "definition": "Cumulative completion-count deltas / client event time. Equal counts are deduplicated; first burst is fully excluded. Reasoning excludes mixed semantic counts and first/last reasoning-only counter points.",
+      "limitations": "Client-observed counter delivery timing, not device kernel timing. Parser buffering and reasoning boundary bursts remain explicit. No whole-request speculative counters are attributed to a phase.",
+      "strict_validation": "passed",
+      "final_usage_reconciled": true
+    },
+    "measured_post_first_burst_tps": 141.3470405425015,
+    "measured_reasoning_interior_tps": null,
+    "primary_speed_note": "Use measured cumulative counters above. generation_span_normalized_tps remains a legacy burst-biased estimate for compatibility, not the primary output-speed metric. Speculative counters cover the whole request, not an individual phase."
+  }
+}
