@@ -8,6 +8,42 @@ from pathlib import Path
 import re
 import time
 
+
+def validate_owned_supervisor(root, run_id, state, proc_root=Path('/proc')):
+    """Verify exact live Python/script/config ownership before an operation."""
+    pid = state.get('supervisor_pid')
+    if type(pid) is not int or pid <= 0 or state.get('run_id') != run_id:
+        raise RuntimeError('Recorded supervisor identity does not match run')
+    proc = proc_root / str(pid)
+    raw = (proc / 'cmdline').read_bytes()
+    argv = [os.fsdecode(value) for value in raw[:-1].split(b'\0')]
+    if not raw.endswith(b'\0') or len(argv) != 3 or not all(argv):
+        raise RuntimeError('Expected exactly Python, guard script and config')
+    cwd = Path(os.readlink(proc / 'cwd')).resolve(strict=True)
+
+    def resolved(argument):
+        path = Path(argument)
+        return (path if path.is_absolute() else cwd / path).resolve(strict=True)
+
+    interpreter = Path(os.readlink(proc / 'exe')).resolve(strict=True)
+    if (not re.fullmatch(r'python(?:\d+(?:\.\d+)*)?(?:\.exe)?',
+                         interpreter.name, flags=re.IGNORECASE)
+            or resolved(argv[0]) != interpreter):
+        raise RuntimeError('Live interpreter does not match Python argv')
+    expected_script = (root / 'serve_guarded.py').resolve(strict=True)
+    expected_config = (root / (run_id + '.json')).resolve(strict=True)
+    if resolved(argv[1]) != expected_script or resolved(argv[2]) != expected_config:
+        raise RuntimeError('Live script/config do not belong to this run')
+    live = json.loads(expected_config.read_text(encoding='utf-8'))
+    recorded = json.loads(
+        (root / 'runs' / run_id / 'config.json').read_text(encoding='utf-8'))
+    if (not isinstance(live, dict) or not isinstance(recorded, dict)
+            or live.get('run_id') != run_id or recorded.get('run_id') != run_id
+            or json.dumps(live, sort_keys=True, allow_nan=False)
+            != json.dumps(recorded, sort_keys=True, allow_nan=False)):
+        raise RuntimeError('Live config differs from recorded run config')
+
+
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('run_id')
 p.add_argument('--label', required=True)
@@ -26,9 +62,7 @@ state = json.loads((run/'state.json').read_text())
 cfg = json.loads((run/'config.json').read_text())
 if state['run_id'] != a.run_id or state['phase'] != 'ready':
     raise RuntimeError('Owned run is not ready')
-argv = (Path('/proc')/str(state['supervisor_pid'])/'cmdline').read_bytes().split(b'\0')
-if str(root/'serve_guarded.py').encode() not in argv or str(root/(a.run_id+'.json')).encode() not in argv:
-    raise RuntimeError('Supervisor does not match the recorded run')
+validate_owned_supervisor(root, a.run_id, state)
 key = os.environ['VLLM_API_KEY']
 http = cache.LocalHTTP(cfg['base_url'],key)
 out = run/('prefix-reset-'+a.label)
