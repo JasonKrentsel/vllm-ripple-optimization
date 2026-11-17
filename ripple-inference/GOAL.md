@@ -5,8 +5,8 @@ Current control state: **resumed by explicit user instruction at2026-11-17 05:50
 Authorized by the user on November 16, 2026. This is the operational prompt for the active goal and its subagents.
 
 Start: 2026-11-16 21:09:59 UTC / November 16, 1:09:59 PM America/Los_Angeles.
-Deadline: 2026-11-17 07:09:59 UTC / November 16, 11:09:59 PM America/Los_Angeles.
-Maximum working period: ten hours. Stop earlier if the user requests it. Do not create a second goal for repeated authorization.
+Historical planning deadline: 2026-11-17 07:09:59 UTC / November 16, 11:09:59 PM America/Los_Angeles. The latest user instruction relaxes this schedule for the accepted steps 1-5.
+Original planning period: ten hours. The user subsequently authorized completion of steps 1-5 and explicitly relaxed the schedule. Complete those controlled comparisons and validation without an artificial cutoff; stop or pause when requested. Do not create a second goal for repeated authorization.
 
 ## Objective
 
@@ -44,7 +44,7 @@ Use the existing pod f5dqvqsijhn3ep. Read its current connection details before 
 
 Latest user authorization permits explicit per-pod delegation. Root owns pod A; the assigned pod B agent owns its server lifecycle and GPU scheduling. Subagents are explicitly authorized. Parallelize source research, harness implementation, and analysis; serialize GPU benchmark runs on this single device. Assign nonoverlapping file ownership and integrate reviewed results. Prioritize fast feedback and bounded experiments without weakening correctness.
 
-Suggested time allocation: first hour compatibility and inventory; second hour isolated bring-up and functional/capacity checks; hours 2–4 matched baselines; hour 4–5 profiling and engine selection; hours 5–8 targeted tuning; hour 8–9 a justified kernel improvement or further tuning; final hour held-out validation, stress checks, and handoff. Adjust to evidence while respecting the deadline.
+Suggested time allocation: first hour compatibility and inventory; second hour isolated bring-up and functional/capacity checks; hours 2–4 matched baselines; hour 4–5 profiling and engine selection; hours 5–8 targeted tuning; hour 8–9 a justified kernel improvement or further tuning; final hour held-out validation, stress checks, and handoff. Adjust to evidence under the latest user-authorized flexible schedule.
 
 Benchmark fixed, reproducible tasks for general responses, reasoning, repository coding with executable tests, real tool loops, structured outputs, and long-context retrieval/reasoning. Use a local sandbox tool harness; tools must actually execute and feed results back. Keep client, tokenizer, template, sampling, inputs, tool responses, and output limits matched. Report cold and warm prefix-cache scenarios separately. Keep a held-out validation set.
 
@@ -58,7 +58,7 @@ Maintain compatibility evidence, baseline manifest, exact commands, environment/
 
 Distinguish configuration proposals, source inspection, measured results, and estimates. Record everything needed to reproduce a claim. Report meaningful progress, failures, and decisions; avoid repeated unchanged status. Continue authorized work without routine permission questions. Ask only for genuinely missing user-only information or a material change outside the authorized scope.
 
-At the deadline stop launching experiments and produce a self-contained handoff: achieved requirements, best measured configuration(s), baseline comparison, remaining blockers, billing resources, and next steps. Never mark the technical objective achieved if mandatory validation remains incomplete.
+After completing the accepted experiment sequence, produce a self-contained handoff: achieved requirements, best measured configuration(s), baseline comparison, remaining blockers, billing resources, and next steps. Never mark the technical objective achieved if mandatory validation remains incomplete.
 
 ## Current status at initialization
 
