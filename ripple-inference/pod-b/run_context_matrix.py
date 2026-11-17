@@ -7,6 +7,7 @@ import subprocess
 import time
 
 ROOT = Path('/workspace/ripple-opt')
+PACKAGE_ROOT = ROOT / 'context-sweep-v001'
 PYTHON = ROOT / 'venvs/vllm-offline-check-001/bin/python'
 GPU = 'GPU-24e0b34a-47c3-c754-8cbb-d7e7f8730d6d'
 
@@ -22,7 +23,7 @@ def main():
     parser.add_argument('--prepared-audit-sha256', required=True)
     args = parser.parse_args()
     run = ROOT / 'runs' / args.run_id
-    package = ROOT / 'context-matrix-v001'
+    package = PACKAGE_ROOT / 'context-matrix-v001'
     prepared = ROOT / 'prepared/context-matrix-v001'
     out = run / 'context-controller-001'
     if out.exists():
@@ -48,8 +49,8 @@ def main():
         if digest(lock_path) != args.source_lock_sha256 or digest(audit_path) != args.prepared_audit_sha256:
             raise RuntimeError('Frozen package or prepared audit changed')
         for relative, expected in json.loads(lock_path.read_text())['files'].items():
-            path = (ROOT / relative).resolve()
-            if not path.is_relative_to(ROOT) or digest(path) != expected:
+            path = (PACKAGE_ROOT / relative).resolve()
+            if not path.is_relative_to(PACKAGE_ROOT) or digest(path) != expected:
                 raise RuntimeError('Source lock mismatch: ' + relative)
         audit = json.loads(audit_path.read_text())
         for relative, expected in audit['prepared_sha256'].items():
@@ -68,6 +69,7 @@ def main():
     out.mkdir()
     (out / 'controller.py').write_bytes(Path(__file__).read_bytes())
     report = {'run_id': args.run_id, 'bindings_sha256': bindings, 'source_lock_sha256': args.source_lock_sha256,
+              'isolated_package_root': str(PACKAGE_ROOT),
               'prepared_audit_sha256': args.prepared_audit_sha256, 'groups_planned': groups, 'steps': [],
               'completed': False, 'scope': 'Full sequential tuning matrix. Natural output only. Keep every failure/cap; command completion does not imply speed qualification.'}
 
