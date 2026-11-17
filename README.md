@@ -2,6 +2,14 @@
 
 **Deploy on a generic Ubuntu host with Docker and an RTX PRO 5000 Blackwell 72 GB:** follow [DEPLOY-RTX5000-72GB.md](ripple-inference/DEPLOY-RTX5000-72GB.md). Use its automatic actual-CUDA-memory sizing launcher; do not copy the 96 GB card's `0.655` fraction.
 
+From the repository root, with Docker Compose and the NVIDIA Container Toolkit installed:
+
+```bash
+docker compose up --build -d
+```
+
+Use `RIPPLE_PROFILE=fair docker compose up -d` for two long-context requests, or the default `standard` for single-stream reasoning/code. Profile changes reuse the image and persistent model/cache volumes. The [Compose guide](ripple-inference/deployment/docker-v001/README.md) covers startup, API access and shutdown. First startup downloads approximately52GB of pinned model weights; build installs the pinned environment.
+
 The current balanced deployment is [run028](ripple-inference/configs/candidate-vllm-final-width15-028.json). It is running on Pod A with a persistent memory guard. Streaming, JSON-schema output, actual tool execution, reasoning/history and two independent near-128K requests passed. Recorded whole-device peak: **68,613,373,952 bytes**, below the **70,000,000,000-byte** limit. Actual RTX PRO5000 72 GB execution has not been tested; the guide makes sizing automatic and provides target-hardware acceptance checks. It does not claim unseen-hardware certification.
 
 ## Configuration

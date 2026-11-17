@@ -11,6 +11,18 @@ The profiles both use Red Hat NVFP4 target weights, FP8 E4M3 target KV, DFlash2 
 
 These are workload choices, not a universal speed ranking. The measured long C2 coding workload favored `fair`; answer grades and capped outputs remain visible in the evidence. The profiles have identical weights, precision, speculation and parsers. See the [final evidence](results/candidate-vllm-final-width15-028/) and [memory calculator](research/72gb-portability-v001/).
 
+## Recommended: Docker Compose
+
+On the Ubuntu host, install Docker Engine with Compose v2, the NVIDIA driver and the NVIDIA Container Toolkit, then run from this repository root:
+
+```bash
+docker compose up --build -d
+```
+
+For concurrent long-context serving, use `RIPPLE_PROFILE=fair docker compose up --build -d`. The default is `standard`. The Dockerfile restores the exact runtime/environment, and first startup downloads the pinned models to persistent volumes. No manual Python, environment or model installation is needed. See the [complete Compose guide](deployment/docker-v001/README.md) for API keys, volumes, profile changes and shutdown.
+
+The sections below preserve the manual restore procedure for inspecting or operating the same runtime outside Compose. With Compose, use `docker compose exec vllm bash` to enter the running container; its immutable deployment tools are under `/opt/ripple/portable` and the historical runtime is at `/workspace/ripple-opt`.
+
 ## 1. Start the pinned Linux environment
 
 On the Ubuntu host, install Docker, a compatible NVIDIA driver, and the [NVIDIA Container Toolkit configured for Docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html). Confirm `nvidia-smi` works on the host and Docker can access the GPU before proceeding. Use a dedicated single visible SM120 GPU and the recorded image below. The image is publicly distributed under Runpod’s name but runs as a normal Docker container: no Runpod account, API, or service is needed.
