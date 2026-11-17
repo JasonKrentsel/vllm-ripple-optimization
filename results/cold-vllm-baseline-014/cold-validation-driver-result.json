@@ -1,0 +1,74 @@
+{
+  "driver_sha256": "daf42a4df4a37f364913f3b932e1481ca2543ac1881323975818901c13214420",
+  "steps": [
+    {
+      "name": "smoke",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v2/ripple_bench.py",
+        "smoke",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--max-tokens",
+        "512",
+        "--output",
+        "/workspace/ripple-opt/runs/cold-vllm-baseline-014/smoke"
+      ],
+      "returncode": 0,
+      "started_unix": 1794880259.990891,
+      "finished_unix": 1794880265.002678
+    },
+    {
+      "name": "capacity",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/run_authenticated.py",
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v2/ripple_bench.py",
+        "capacity",
+        "--engine",
+        "vllm",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--model",
+        "ripple",
+        "--api-key-env",
+        "VLLM_API_KEY",
+        "--tokenizer",
+        "/workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4",
+        "--concurrency",
+        "2",
+        "--context-tokens",
+        "131072",
+        "--max-tokens",
+        "2048",
+        "--output",
+        "/workspace/ripple-opt/runs/cold-vllm-baseline-014/capacity"
+      ],
+      "returncode": 0,
+      "started_unix": 1794880265.0035856,
+      "finished_unix": 1794880380.2952943
+    },
+    {
+      "name": "capacity-audit",
+      "argv": [
+        "/workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python",
+        "/workspace/ripple-opt/bench-v2/capacity_evidence.py",
+        "/workspace/ripple-opt/runs/cold-vllm-baseline-014/capacity"
+      ],
+      "returncode": 0,
+      "started_unix": 1794880380.2967393,
+      "finished_unix": 1794880380.3602104
+    }
+  ]
+}
