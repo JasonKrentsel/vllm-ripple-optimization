@@ -38,7 +38,7 @@ Representative measurements on Pod A's RTX PRO6000 96 GB:
 
 The [fair-prefill configuration](ripple-inference/configs/candidate-vllm-width15-prefillfair-027.json) changes the batch budget to2048 and long-prefill threshold to1024. It improves concurrent long-general output through better overlap, with a TTFT tradeoff and slower results on some single-stream coding/reasoning cases. It is a separate launch profile, not automatic per-request switching. Natural output lengths differ; these are finite workload measurements, not universal kernel speedups or RTX5000 performance estimates.
 
-Read the full same-pod [width7→15 comparison](ripple-inference/research/context-pair-b005-b006-v001/README.md) and [standard→fair-prefill comparison](ripple-inference/research/context-pair-a026-a027-v001/README.md). All failures, capped outputs, raw streams and evaluator revisions are retained.
+The [all-output speed view](ripple-inference/research/all-output-speed-v001/README.md) follows the latest answer-grade-as-annotation policy and retains capped-output labels. Read the full same-pod [width7→15 comparison](ripple-inference/research/context-pair-b005-b006-v001/README.md) and [standard→fair-prefill comparison](ripple-inference/research/context-pair-a026-a027-v001/README.md). All failures, capped outputs, raw streams and evaluator revisions are retained.
 
 ## Reproduction and operation
 

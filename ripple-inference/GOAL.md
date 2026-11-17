@@ -1,6 +1,6 @@
 # Ripple inference optimization goal
 
-Current control state: **resumed by explicit user instruction at2026-11-17 05:50 UTC**. Execute approved steps1–5: meaningful general/code contexts4K,32K,64K,114K atC1/C2; compare width7, width15 and combined prefill; investigate caps under matched conditions; final capacity/features/heldout; persistent pinned deployment and release second experimental pod after evidence preservation. User: You have time, do not be super set on the schedule. Remove the internal 06:40 cutoff and fixed 25-minute reservation; prioritize complete matched comparisons and validation. The original deadline is retained as a historical planning reference.
+Current control state: **deployment handoff completed on2026-11-17**. The owner requested no further agentic measurement and prioritized the RTX PRO5000 Blackwell72GB deployment guide and main-branch release. The pinned standard/fair portable launcher and guide are now prepared and independently CPU-reviewed. Pod A's persistent028 service passed serving/protocol, independent dual128K capacity and sampled70GB memory checks; Pod B is stopped. Actual72GB hardware execution remains untested. No additional optimization or benchmarks are scheduled by this handoff; continue only under a subsequent user request. Answer grades remain annotations under the latest instruction.
 
 Authorized by the user on November 16, 2026. This is the operational prompt for the active goal and its subagents.
 
