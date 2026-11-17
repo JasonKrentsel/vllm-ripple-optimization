@@ -21,3 +21,9 @@ The frozen plugin's comment and staging manifest still say experimental/unaccept
 Before new benchmark traffic, freeze a **new complete named input snapshot** including the new matrix/controller packages, versioned While worker, all nested source-lock dependencies and actual unchanged serving config/model lock. Preserve the initial190-file snapshot. The existing collector closes the earlier matrix/held-out manifests; each newly introduced package must be explicitly covered as well. Exact source hashes, model revisions and review limits are in `review.json`.
 
 Guard sampling is not a hardware allocation ceiling. No final capacity, quality, speed, held-out or72GB-card reliability claim is implied by this source review.
+
+## Deployed026 addenda
+
+The subsequently copied initial026 manifest matches the reviewed config, persistent guard, model lock, vLLM dependency lock and original7149-byte CRLF plugin. `026-DEPLOYED-MANIFEST.json` retains each check and the verified newline reconstruction where applicable. Its source commit is the expected `6d4d61e378dcb17314c54a4c0653d6c83d1077b8`.
+
+The complete026 input TAR was then independently checked: SHA `9b33ccd0934e224441f2c1b1d82fcf5c07bc8295e037ee33154eeb8e46771f1a`, all190 listed file sizes and hashes, exact member set, and no duplicate/link/unlisted members. `026-TAR-VERIFIED.json` records this read-only verification. The earlier pending-archive statements remain historical review context; this initial snapshot identity is now verified. Later benchmark packages still require their own complete named snapshot before use.
