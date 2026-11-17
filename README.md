@@ -4,6 +4,10 @@ Private working derivative of vLLM at **`2deea9af98f5d26334fa98cde44df2db4a09ba7
 
 **Status: optimization resumed by the owner at 2026-11-17 03:04 UTC.** This repository preserves progress, including failures and unfinished experiments. It does not claim the optimization goal is complete.
 
+**Best measured general-output candidate: FP8 draft, width15, graph sizes `[1,2,8,16,32]`.** On pod B, the [pinned width15 configuration](ripple-inference/configs/pod-b-fp8-width15-candidate-002.json) produced **268.18 tokens/sec at C1 and 465.66 aggregate at C2**, versus176.04 and306.00 for the same-pod width7 control, about52% higher. The saved general responses, four feature probes, strict concurrent128K capacity test and memory guard passed. Whole-run sampled peak was68,357,521,408 bytes. See the [independent comparison](ripple-inference/research/pod-b-width15-partial-analysis-v001/README.md) and [complete run evidence](ripple-inference/results/pod-b-fp8-width15-candidate-002/).
+
+This is a workload-specific candidate, not a universal replacement for reference016. Output trajectories differ; the change includes graph32 coverage. Real-agentic results were10/12 at C1 and9/12 at C2: two general tasks failed, and one C2 reasoning task exhausted its8192-token cap without a final answer. The frozen code evaluator also rejected a permitted `while` loop; versioned semantic revalidation is being recorded separately. Matched long-context controls, final held-out validation and an unattended service configuration remain pending.
+
 ## Goal and hardware
 
 Maximize measured output tokens per second for general responses, coding and long natural reasoning, at concurrency one and two. GPU memory is a pass/fail constraint, not the optimization score. Required capabilities: FP8 target KV, accelerating speculative decoding, JSON-schema output, tool calling, streaming, multi-turn reasoning, and two simultaneous independent requests with **131,072 total tokens each** (input plus output).
