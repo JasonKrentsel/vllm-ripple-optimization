@@ -1,13 +1,92 @@
 # Ripple NVFP4 inference: pinned vLLM deployment
 
-**Deploy on Ubuntu with Docker and an RTX PRO 5000 Blackwell 72 GB.** Install the NVIDIA Container Toolkit, then run from the repository root:
+Run Ripple on an x86-64 Ubuntu machine with Docker and a supported NVIDIA GPU. The root `compose.yaml` exposes the vLLM arguments and defaults to fair prefill for two concurrent long-context requests. [Compose configuration](compose.yaml)
+
+## Deploy on a new computer
+
+### 1. Prepare the Ubuntu host
+
+- Install an NVIDIA driver that supports your GPU and the pinned CUDA 13.2 container. Check that `nvidia-smi` sees your GPU on the host. [NVIDIA driver installation](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/)
+- Install Docker Engine with Buildx and the Compose v2 plugin. [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository)
+- Install the NVIDIA Container Toolkit so Docker can pass the GPU through to the container. [NVIDIA Container Toolkit on Ubuntu](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#with-apt-ubuntu-debian)
+- Have Git and `curl` available, plus internet access to GitHub, the container registry, the Python package indexes, and Hugging Face. Allow about 200 GB of free space where Docker stores its images and volumes, plus room for the build cache.
+
+Configure the NVIDIA runtime for a standard system Docker installation, then verify that both the host and a container see the GPU. [NVIDIA Docker configuration](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-docker)
 
 ```bash
+nvidia-smi
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+docker compose version
+docker run --rm --gpus all ubuntu:24.04 nvidia-smi
+```
+
+If your account requires `sudo` to use Docker, prepend it to the Docker commands throughout this guide.
+
+### 2. Clone the private repository
+
+Use a GitHub account with access to this repo. If Git can already authenticate over HTTPS, go straight to `git clone`. Otherwise, install the GitHub CLI and run the two authentication commands below. [GitHub CLI installation](https://github.com/cli/cli#installation) · [Configure Git credentials with `gh`](https://cli.github.com/manual/gh_auth_setup-git)
+
+```bash
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
+```
+
+Clone `main`, then enter the directory containing `compose.yaml` and `Dockerfile`.
+
+```bash
+git clone --branch main --single-branch \
+  https://github.com/JasonKrentsel/vllm-ripple-optimization.git
+cd vllm-ripple-optimization
+```
+
+The default configuration uses **GPU 0** and binds the API to the host's loopback address on port **8000**. To choose a different GPU, copy `.env.example` to `.env` and set `RIPPLE_GPU_ID` to its index or UUID from `nvidia-smi -L`. You can also set `VLLM_API_KEY` in that local `.env` file to enable bearer-token authentication. Leave the defaults for a first run on a single-GPU host.
+
+### 3. Build, start, and follow the logs
+
+```bash
+docker compose config --quiet
 docker compose up --build -d
 docker compose logs -f vllm
 ```
 
-The root [compose.yaml](compose.yaml) exposes the editable `vllm serve` arguments. It defaults to fair prefill for two concurrent long-context requests. The image uses the pinned vLLM runtime, and the first start downloads about 52 GB of pinned weights. Later starts reuse the model and kernel cache volumes. Use the [Compose guide](ripple-inference/deployment/docker-v001/README.md) for GPU selection, authentication, and shutdown.
+The build prepares the container image with the pinned Python environment, vLLM wheel, and runtime files. On first start, the entrypoint downloads and hash-checks about **52 GB** of target and draft weights, then vLLM compiles GPU kernels. A cold start can take tens of minutes. Wait for `Application startup complete` in the logs. Pressing Ctrl+C in the log viewer leaves the detached server running. Docker stores the weights and kernel caches in the named `models` and `kernel-cache` volumes for later starts.
+
+### 4. Verify and connect to vLLM
+
+Run these from the deployment machine. The first request lists the served models and the second asks `ripple` to generate a short reply.
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/models
+
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"ripple","messages":[{"role":"user","content":"Reply with exactly READY."}],"max_tokens":128}'
+```
+
+If you configured `VLLM_API_KEY`, send it in the `Authorization: Bearer <key>` header on both requests. In an OpenAI-compatible client, set the base URL to `http://127.0.0.1:8000/v1` and the model to `ripple`. From another computer, open an SSH tunnel to the Ubuntu host and use that same base URL locally.
+
+```bash
+ssh -N -L 8000:127.0.0.1:8000 user@deployment-host
+```
+
+### Docker Compose commands explained
+
+Run these from the cloned repository root. [Docker Compose `up`](https://docs.docker.com/reference/cli/docker/compose/up/) · [Docker Compose `down`](https://docs.docker.com/reference/cli/docker/compose/down/)
+
+| Command | What it does |
+|---|---|
+| `docker compose config --quiet` | Validates the Compose file and variable substitutions. |
+| `docker compose up --build -d` | Builds the image using the root `Dockerfile`, then creates or updates the `vllm` service. `-d` runs it in the background. Use this for the first deploy or after pulling Dockerfile or runtime changes. |
+| `docker compose logs -f vllm` | Shows the service logs and follows new output. Use `--tail=100` to limit how much history you see. |
+| `docker compose ps -a` | Shows whether the service is running or exited. If it exited, inspect `docker compose logs --tail=100 vllm` before retrying. |
+| `docker compose up -d` | Starts the service or recreates it when its configuration changes. Use this after editing the `command:` list or GPU selection. Model and cache volumes are reused. |
+| `docker compose stop vllm` | Stops the service and keeps its container and volumes. `docker compose start vllm` starts that same container again. |
+| `docker compose down` | Stops and removes the service container. It keeps the image and the named model and cache volumes. |
+
+To update a checkout, run `git pull --ff-only` and then `docker compose up --build -d`. To tune vLLM, edit `command:` in the root `compose.yaml` and run `docker compose up -d`. The `--gpu-memory-utilization=0.864` default is sized for roughly 72 GiB visible to CUDA. Use plain `docker compose down` to keep the downloads. Adding `-v` deletes both named volumes, so the next launch downloads the weights and rebuilds the kernel cache.
+
+The fair-prefill launch and chat request passed on an RTX PRO 6000 96 GB in RunPod using the exact Compose arguments inside the pinned base image. Compose parsing was checked separately. The full Docker build and startup on the destination machine remain to be verified. [RunPod validation record](https://github.com/JasonKrentsel/vllm-ripple-optimization/pull/2)
 
 The archived [run028](ripple-inference/configs/candidate-vllm-final-width15-028.json) passed streaming, JSON-schema output, tool execution, reasoning history, and two independent near-128K requests on a 96 GB SM120 card. Its sampled whole-device peak was 68,613,373,952 bytes. The direct Compose command uses vLLM's ordinary memory sizing.
 
