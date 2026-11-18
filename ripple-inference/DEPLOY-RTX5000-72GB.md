@@ -1,27 +1,21 @@
 # Deploy Ripple on one RTX PRO 5000 Blackwell 72 GB
 
-Use the **72 GB variant**, not the 48 GB card with a similar name. NVIDIA lists both on its [RTX PRO 5000 product page](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/). This guide restores the measured final vLLM deployment and translates its absolute memory budget to the destination GPU. **Serving was tested on 96 GB SM120 cards; an actual 72 GB card has not been tested.** The launcher checks the destination, and the final feature/concurrency checks below determine whether that installation is ready.
+Use the 72 GB variant and a dedicated GPU. The root Docker Compose service uses Red Hat NVFP4 target weights, FP8 E4M3 target KV, and DFlash2 with 15 proposed tokens, FP8 per-channel draft weights and BF16 draft KV. Defaults allow two requests with up to 131,072 total tokens each. [RTX PRO 5000 product page](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/)
 
-The profiles both use Red Hat NVFP4 target weights, FP8 E4M3 target KV, DFlash2 with 15 proposed tokens, FP8 per-channel draft weights and native BF16 draft KV. They serve two requests with a **131,072-token total input-plus-output limit each**, normal tools and structured output. There are no core vLLM or CUDA kernel patches; the pinned Python reasoning-parser plugin is included.
+## Docker Compose
 
-| Profile | Choose for | Difference |
-|---|---|---|
-| `standard` | Single-request reasoning/code and the final028 reference | Batch token budget 1,024 |
-| `fair` | Two long requests sharing the GPU | Exact027 scheduler settings: batch 2,048; long-prefill threshold 1,024 |
-
-These are workload choices, not a universal speed ranking. The measured long C2 coding workload favored `fair`; answer grades and capped outputs remain visible in the evidence. The profiles have identical weights, precision, speculation and parsers. See the [final evidence](results/candidate-vllm-final-width15-028/) and [memory calculator](research/72gb-portability-v001/).
-
-## Recommended: Docker Compose
-
-On the Ubuntu host, install Docker Engine with Compose v2, the NVIDIA driver and the NVIDIA Container Toolkit, then run from this repository root:
+On the Ubuntu host, install Docker Engine with Compose v2, the NVIDIA driver and the NVIDIA Container Toolkit. Run from the repository root:
 
 ```bash
 docker compose up --build -d
+docker compose logs -f vllm
 ```
 
-For concurrent long-context serving, use `RIPPLE_PROFILE=fair docker compose up --build -d`. The default is `standard`. The Dockerfile restores the exact runtime/environment, and first startup downloads the pinned models to persistent volumes. No manual Python, environment or model installation is needed. See the [complete Compose guide](deployment/docker-v001/README.md) for API keys, volumes, profile changes and shutdown.
+Edit the root `compose.yaml` to change the model, batching, context, memory utilization or other vLLM arguments. The defaults use the fair-prefill settings from run027. `--gpu-memory-utilization=0.864` is intended for approximately 72 GiB visible to CUDA. vLLM runs in the foreground under Docker. [Compose guide](deployment/docker-v001/README.md)
 
-The sections below preserve the manual restore procedure for inspecting or operating the same runtime outside Compose. With Compose, use `docker compose exec vllm bash` to enter the running container; its immutable deployment tools are under `/opt/ripple/portable` and the historical runtime is at `/workspace/ripple-opt`.
+## Manual reproduction of the guarded benchmark environment
+
+The steps below reproduce the older guarded setup and its benchmark checks. Use the Compose steps above for normal deployment.
 
 ## 1. Start the pinned Linux environment
 

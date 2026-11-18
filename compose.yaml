@@ -1,18 +1,14 @@
 services:
   vllm:
     image: ripple-vllm:local
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     platform: linux/amd64
     init: true
     network_mode: host
     ipc: host
-    # Fail closed on a memory/preflight error; avoid an automatic GPU crash loop.
-    restart: "no"
     stop_grace_period: 45s
     environment:
-      RIPPLE_PROFILE: ${RIPPLE_PROFILE:-standard}
+      VLLM_API_KEY: ${VLLM_API_KEY:-}
     deploy:
       resources:
         reservations:
@@ -23,20 +19,38 @@ services:
     volumes:
       - models:/workspace/models
       - kernel-cache:/workspace/ripple-opt/cold-serving-check-001
-      - runs:/workspace/ripple-opt/runs
-      - deployments:/workspace/ripple-opt/deployments
-      - secrets:/workspace/ripple-opt/secrets
-    healthcheck:
-      test: ["CMD", "/usr/bin/python3.12", "/opt/ripple/docker/healthcheck.py"]
-      interval: 30s
-      timeout: 10s
-      # First start downloads ~52 GB and may spend ~15+ minutes compiling kernels.
-      start_period: 2h
-      retries: 3
+    command:
+      - serve
+      - /workspace/models/RedHatAI/Ripple-65B-Preview-NVFP4
+      - --served-model-name=ripple
+      - --host=127.0.0.1
+      - --port=8000
+      - --tensor-parallel-size=1
+      - --max-model-len=131072
+      - --max-num-seqs=2
+      - --max-num-batched-tokens=2048
+      - --long-prefill-token-threshold=1024
+      - --gpu-memory-utilization=0.864
+      - --kv-cache-dtype=fp8_e4m3
+      - --enable-prefix-caching
+      - --enable-hybrid-kv-cache-manager
+      - --enable-auto-tool-choice
+      - --tool-call-parser=ripple
+      - --reasoning-parser=ripple_prefill_experimental
+      - --reasoning-parser-plugin=/workspace/ripple-opt/plugins/ripple-prefill-v003/ripple_prefill_reasoning.py
+      - '--structured-outputs-config={"backend":"xgrammar"}'
+      - '--compilation-config={"cudagraph_capture_sizes":[1,2,8,16,32]}'
+      - --speculative-config
+      - >-
+        {"method":"dflash",
+         "model":"/workspace/models/ricursiveAI/Ripple-65B-Preview-DFlash2",
+         "num_speculative_tokens":15,
+         "kv_cache_dtype":"bfloat16",
+         "quantization":"fp8_per_channel"}
+      - --per-request-spec-decode-metrics=summary
+      - --no-enable-scale-out
+      - --no-log-error-stack
 
 volumes:
   models:
   kernel-cache:
-  runs:
-  deployments:
-  secrets:
