@@ -6,9 +6,7 @@ ENV UV_PYTHON_DOWNLOADS=never PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1
 
 # No GPU is needed during the build. Restore the tested runtime bytes and wheels.
 RUN /usr/bin/python3.12 -c 'import sys; assert sys.version_info[:3] == (3,12,3), sys.version' \
-    && curl -LsSf https://astral.sh/uv/0.13.4/install.sh -o /tmp/install-uv.sh \
-    && UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh /tmp/install-uv.sh \
-    && echo 'de77a01a86452cc465a734257b5a2073d41115d1b8bbfe84ac636af53851b499  /usr/local/bin/uv' | sha256sum -c -
+    && echo 'de77a01a86452cc465a734257b5a2073d41115d1b8bbfe84ac636af53851b499  /usr/bin/uv' | sha256sum -c -
 
 COPY ripple-inference/results/candidate-vllm-final-width15-028/inputs-manifest.json /opt/ripple/epoch/inputs-manifest.json
 COPY ripple-inference/results/candidate-vllm-final-width15-028/inputs-snapshot.tar /opt/ripple/epoch/inputs-snapshot.tar
@@ -19,7 +17,7 @@ COPY ripple-inference/deployment/rtx5000-72gb-v001/vendor/restore_models.py /opt
 COPY ripple-inference/scripts/rebuild_environment.py /opt/ripple/rebuild_environment.py
 RUN /usr/bin/python3.12 /opt/ripple/materialize.py \
       --manifest /opt/ripple/epoch/inputs-manifest.json --destination /workspace/ripple-opt \
-    && /usr/bin/python3.12 /opt/ripple/rebuild_environment.py \
+    && PATH=/usr/bin:/bin /usr/bin/python3.12 /opt/ripple/rebuild_environment.py \
       --lock /workspace/ripple-opt/environment/vllm-cu132-2deea9af9/requirements.lock \
       --environment /workspace/ripple-opt/venvs/vllm-offline-check-001 --python /usr/bin/python3.12 \
     && /workspace/ripple-opt/venvs/vllm-offline-check-001/bin/python -I -B \
