@@ -1,20 +1,19 @@
 # Ripple NVFP4 inference: pinned vLLM deployment
 
-**Deploy on a generic Ubuntu host with Docker and an RTX PRO 5000 Blackwell 72 GB:** follow [DEPLOY-RTX5000-72GB.md](ripple-inference/DEPLOY-RTX5000-72GB.md). Use its automatic actual-CUDA-memory sizing launcher; do not copy the 96 GB card's `0.655` fraction.
-
-From the repository root, with Docker Compose and the NVIDIA Container Toolkit installed:
+**Deploy on Ubuntu with Docker and an RTX PRO 5000 Blackwell 72 GB.** Install the NVIDIA Container Toolkit, then run from the repository root:
 
 ```bash
 docker compose up --build -d
+docker compose logs -f vllm
 ```
 
-Use `RIPPLE_PROFILE=fair docker compose up -d` for two long-context requests, or the default `standard` for single-stream reasoning/code. Profile changes reuse the image and persistent model/cache volumes. The [Compose guide](ripple-inference/deployment/docker-v001/README.md) covers startup, API access and shutdown. First startup downloads approximately52GB of pinned model weights; build installs the pinned environment.
+The root [compose.yaml](compose.yaml) exposes the editable `vllm serve` arguments. It defaults to fair prefill for two concurrent long-context requests. The image uses the pinned vLLM runtime, and the first start downloads about 52 GB of pinned weights. Later starts reuse the model and kernel cache volumes. Use the [Compose guide](ripple-inference/deployment/docker-v001/README.md) for GPU selection, authentication, and shutdown.
 
-The current balanced deployment is [run028](ripple-inference/configs/candidate-vllm-final-width15-028.json). It is running on Pod A with a persistent memory guard. Streaming, JSON-schema output, actual tool execution, reasoning/history and two independent near-128K requests passed. Recorded whole-device peak: **68,613,373,952 bytes**, below the **70,000,000,000-byte** limit. Actual RTX PRO5000 72 GB execution has not been tested; the guide makes sizing automatic and provides target-hardware acceptance checks. It does not claim unseen-hardware certification.
+The archived [run028](ripple-inference/configs/candidate-vllm-final-width15-028.json) passed streaming, JSON-schema output, tool execution, reasoning history, and two independent near-128K requests on a 96 GB SM120 card. Its sampled whole-device peak was 68,613,373,952 bytes. The direct Compose command uses vLLM's ordinary memory sizing.
 
 ## Configuration
 
-| Setting | Balanced default |
+| Setting | Compose default |
 |---|---|
 | Target | `RedHatAI/Ripple-65B-Preview-NVFP4@b23d6f294102d2266a77f166bd0a35574579810b` |
 | Target format | Red Hat mixed NVFP4 MLP / FP8 attention projections, unchanged |
@@ -23,7 +22,7 @@ The current balanced deployment is [run028](ripple-inference/configs/candidate-v
 | Speculation | DFlash width15, online `fp8_per_channel` draft weights |
 | Draft attention / KV | Native attention / BF16 KV |
 | Context / active requests |131072 total tokens per request /2 |
-| Batched-token budget |1024 |
+| Batched-token budget / long-prefill threshold |2048 / 1024 |
 | Graph capture sizes |1,2,8,16,32 |
 | Service |OpenAI-compatible `ripple`, private loopback port8000, no runtime expiry |
 
@@ -44,7 +43,7 @@ Representative measurements on Pod A's RTX PRO6000 96 GB:
 |Natural utility reasoning block only |131.77TPS |121.18TPS |
 |General114K, two requests, aggregate,16384 output budget |106.22TPS |253.14TPS |
 
-The [fair-prefill configuration](ripple-inference/configs/candidate-vllm-width15-prefillfair-027.json) changes the batch budget to2048 and long-prefill threshold to1024. It improves concurrent long-general output through better overlap, with a TTFT tradeoff and slower results on some single-stream coding/reasoning cases. It is a separate launch profile, not automatic per-request switching. Natural output lengths differ; these are finite workload measurements, not universal kernel speedups or RTX5000 performance estimates.
+The [fair-prefill configuration](ripple-inference/configs/candidate-vllm-width15-prefillfair-027.json) changes the batch budget to2048 and long-prefill threshold to1024. It improves concurrent long-general output through better overlap, with a TTFT tradeoff and slower results on some single-stream coding/reasoning cases. Both benchmark configurations used a fixed scheduler for the whole run. Natural output lengths differ; these are finite workload measurements, not universal kernel speedups or RTX5000 performance estimates.
 
 The [all-output speed view](ripple-inference/research/all-output-speed-v001/README.md) follows the latest answer-grade-as-annotation policy and retains capped-output labels. Read the full same-pod [width7→15 comparison](ripple-inference/research/context-pair-b005-b006-v001/README.md) and [standard→fair-prefill comparison](ripple-inference/research/context-pair-a026-a027-v001/README.md). All failures, capped outputs, raw streams and evaluator revisions are retained.
 
@@ -52,9 +51,7 @@ The [all-output speed view](ripple-inference/research/all-output-speed-v001/READ
 
 The [final028 checkpoint](ripple-inference/results/candidate-vllm-final-width15-028/DEPLOYMENT-CHECKPOINT.md) contains a complete319-file input epoch. Its manifest SHA256 is `445bc3df2321643b648d265cfb0b7fde7539bec70a86fe3e2da54b16f77cd626`; archive SHA256 is `ee72dc09c1a56de39bcdd6d153c602d80cfd27aca0a4d1ed5eedff7f8ebb8530`. All six nested source manifests closed and restored byte-for-byte. Use this epoch for the final deployment; older baseline archives remain historical references.
 
-The72GB guide covers a fresh pinned environment, exact model-file restoration, automatic sizing, launch and feature/capacity smoke checks. The preserved engine sizing budget is66,794,182,411 bytes. The [audited calculation](ripple-inference/research/72gb-portability-v001/README.md) retains the extensible KV allocator; explicit KV-byte/block overrides change that tested path. The100ms whole-device guard is sampled protection, not a hardware allocation limit.
-
-Pod A `f5dqvqsijhn3ep` remains running at the last read rate of **$2.69/hour**. Connect privately with SSH forwarding to `127.0.0.1:8000`; the remote API key is `/workspace/ripple-opt/secrets/api.key` and is excluded from Git. Keep loopback binding because benchmark administrative routes are not all protected by OpenAI API-key middleware. Pod B was [stopped after verified backups](ripple-inference/pod-b/RELEASE-READBACK.json).
+The [manual reproduction guide](ripple-inference/DEPLOY-RTX5000-72GB.md) covers the historical guarded launch and its feature and capacity checks. The preserved engine sizing budget is66,794,182,411 bytes. The [audited calculation](ripple-inference/research/72gb-portability-v001/README.md) retains the extensible KV allocator; explicit KV-byte/block overrides change that tested path. The100ms whole-device guard is sampled protection, not a hardware allocation limit.
 
 Weights, image layers, host driver, CUDA build tools and wheel archives remain required external artifacts. The repository pins them; it does not contain all those large bytes. Cold rebuild014 passed on the recorded96GB hardware. Generated caches are optional, hardware/path-dependent speedups rather than portable guarantees.
 
